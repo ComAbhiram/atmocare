@@ -27,10 +27,11 @@ A pending decision pauses only the module that depends on it. Everything else co
 
 | Item | Current handling | Owner action |
 |---|---|---|
-| Video testimonials show placeholder names and stock avatars in the approved HTML | Not imported; tiles render without names | Supply real names/roles and consent, or approve the placeholders |
-| Home "Best Sellers" and "Featured" sections | Hidden, because their chosen products are drafts | Publish those products (with verified prices) or choose others |
-| 39 HTML-only products are drafts | No sheet price, so not published | Confirm prices and stock in the sheet |
-| "Save N%" figure | Calculated from real regular and sale prices, rounded down | Confirm rounding down is acceptable |
+| Video testimonials | Names, roles and photos imported from the approved HTML (owner decision 2026-12-17) | None |
+| Home "Best Sellers" and "Featured" | Show the approved HTML picks (owner decision 2026-12-17) | Change in Home page fields when wanted |
+| 43 products had no spreadsheet price | Published at a placeholder price of AED 1, flagged `_atmocare_placeholder_price` (owner decision 2026-12-17). LAUNCH GATE: replace every placeholder price | Supply real prices |
+| Drafts kept: Armani, Reed Diffusers (probable duplicates of Armani Opulenza / Reed Diffuser), Bloom, Splendor (priced, but no product images) | Draft | Confirm duplicates; supply images |
+| "Save N%" figure | Calculated from regular and sale prices, rounded down (e.g. 28.65% shows as 28%) | None; kept as default |
 
 ## Deferred future integrations (out of current scope)
 
@@ -46,3 +47,4 @@ Credentials for these are never stored in the repo, docs, Graphify, memory or lo
 - Replace the temporary shipping zone and enable the approved tax setup.
 - Remove development `noindex` (`blog_public`) only at launch with approval.
 - Configure SMTP for production email.
+- Replace all AED 1 placeholder prices (`wp post list --post_type=product --meta_key=_atmocare_placeholder_price`).

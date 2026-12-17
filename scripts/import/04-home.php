@@ -143,10 +143,22 @@ foreach ( $x->query( './/*[@data-testi-track]/*', $s ) as $el ) {
 	$focus = $img && preg_match( '/object-position:\s*([\d%]+ [\d%]+)/', $img->getAttribute( 'style' ), $m ) ? $m[1] : '';
 	if ( str_contains( $el->getAttribute( 'class' ), 'testi-quote' ) ) {
 		$by      = atmo_node( $x, './/figcaption', $el );
-		$tiles[] = array( 'type' => 'quote', 'quote' => atmo_text( $x, './/blockquote', $el ), 'name' => atmo_text( $x, './/strong', $by ), 'role' => atmo_text( $x, './/strong/following-sibling::span', $by ) );
+		$avatar  = atmo_node( $x, './/img', $by );
+		$tiles[] = array( 'type' => 'quote', 'quote' => atmo_text( $x, './/blockquote', $el ), 'name' => atmo_text( $x, './/strong', $by ), 'role' => atmo_text( $x, './/strong/following-sibling::span', $by ), 'avatar' => $avatar ? atmo_media( $avatar->getAttribute( 'src' ) ) : '' );
 	} elseif ( str_contains( $el->getAttribute( 'class' ), 'testi-tile--video' ) ) {
 		$video   = atmo_node( $x, './video', $el );
-		$tiles[] = array( 'type' => 'video', 'video' => $video ? atmo_media( $video->getAttribute( 'src' ) ) : '', 'image' => $img ? atmo_media( $img->getAttribute( 'src' ) ) : '', 'focus' => $focus );
+		$by      = atmo_node( $x, './/*[' . $c( 'testi-tile__by' ) . ']', $el );
+		$avatar  = $by ? atmo_node( $x, './/img', $by ) : null;
+		// Names, roles and photos as written in the approved HTML (owner approved, 2026-12-17).
+		$tiles[] = array(
+			'type'   => 'video',
+			'video'  => $video ? atmo_media( $video->getAttribute( 'src' ) ) : '',
+			'image'  => $img ? atmo_media( $img->getAttribute( 'src' ) ) : '',
+			'focus'  => $focus,
+			'name'   => $by ? atmo_text( $x, './/strong', $by ) : '',
+			'role'   => $by ? atmo_text( $x, './/strong/following-sibling::span', $by ) : '',
+			'avatar' => $avatar ? atmo_media( $avatar->getAttribute( 'src' ) ) : '',
+		);
 	} else {
 		$tiles[] = array( 'type' => 'photo', 'image' => $img ? atmo_media( $img->getAttribute( 'src' ) ) : '', 'focus' => $focus );
 	}

@@ -30,3 +30,4 @@
 .card-rail__controls { display: flex; gap: .5rem; justify-content: flex-end; margin-top: 1rem; }
 .card-rail .swiper-button-disabled { opacity: .35; cursor: default; }
 .icon--flip { transform: scaleX(-1); }
+.hero__media picture { display: contents; }

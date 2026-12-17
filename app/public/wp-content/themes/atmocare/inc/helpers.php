@@ -195,3 +195,86 @@ add_filter(
 		return $args;
 	}
 );
+
+/**
+ * Print a button link from an SCF link value; prints nothing when the link is empty.
+ *
+ * @param mixed  $value SCF link array.
+ * @param string $class Button classes, e.g. 'btn btn--brand'.
+ * @param bool   $arrow Append the arrow icon.
+ */
+function atmocare_button( $value, string $class = 'btn btn--primary', bool $arrow = true ): void {
+	$link = atmocare_link( $value );
+	if ( ! $link || '' === $link['title'] ) {
+		return;
+	}
+	printf(
+		'<a class="%s" %s>%s%s</a>',
+		esc_attr( $class ),
+		atmocare_link_attrs( $link ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper.
+		esc_html( $link['title'] ),
+		$arrow ? ' ' . atmocare_icon( 'i-arrow', 'icon icon--sm' ) : '' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	);
+}
+
+/**
+ * Print the standard section heading (eyebrow, title, text) when it has a title.
+ *
+ * @param string $prefix  Field prefix, e.g. 'best' reads best_eyebrow, best_title, best_text.
+ * @param string $id      ID for the heading element (referenced by aria-labelledby).
+ * @param string $class   Extra classes on .section-heading.
+ * @param mixed  $post_id Field source (post ID or 'option').
+ */
+function atmocare_section_heading( string $prefix, string $id, string $class = '', $post_id = false ): void {
+	$title = atmocare_text( "{$prefix}_title", $post_id );
+	if ( '' === $title ) {
+		return;
+	}
+	$eyebrow = atmocare_text( "{$prefix}_eyebrow", $post_id );
+	$text    = atmocare_text( "{$prefix}_text", $post_id );
+	?>
+	<div class="section-heading <?php echo esc_attr( $class ); ?>">
+		<?php if ( $eyebrow ) : ?>
+			<span class="section-heading__eyebrow"><?php echo esc_html( $eyebrow ); ?></span>
+		<?php endif; ?>
+		<h2 class="section-heading__title" id="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $title ); ?></h2>
+		<?php if ( $text ) : ?>
+			<p class="section-heading__text"><?php echo esc_html( $text ); ?></p>
+		<?php endif; ?>
+	</div>
+	<?php
+}
+
+/**
+ * Render product cards (the shared WooCommerce card) for a list of product IDs, skipping anything not published.
+ *
+ * @param int[] $ids    Product IDs in display order.
+ * @param array $images Optional map product ID => attachment ID used instead of the product photo (lifestyle cards).
+ * @return string[] Card HTML, one per visible product.
+ */
+function atmocare_product_cards( array $ids, array $images = array() ): array {
+	if ( ! function_exists( 'wc_get_product' ) ) {
+		return array();
+	}
+	$cards = array();
+	foreach ( $ids as $id ) {
+		$product = wc_get_product( $id );
+		if ( ! $product || 'publish' !== $product->get_status() || ! $product->is_visible() ) {
+			continue;
+		}
+		$GLOBALS['post']    = get_post( $product->get_id() ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride
+		$GLOBALS['product'] = $product; // phpcs:ignore WordPress.WP.GlobalVariablesOverride
+		setup_postdata( $GLOBALS['post'] );
+		ob_start();
+		wc_get_template(
+			'content-product.php',
+			array(
+				'card_image_id' => (int) ( $images[ $id ] ?? 0 ),
+				'card_class'    => isset( $images[ $id ] ) ? 'shop-card--lifestyle' : '',
+			)
+		);
+		$cards[] = ob_get_clean();
+	}
+	wp_reset_postdata();
+	return $cards;
+}

@@ -130,3 +130,95 @@ function atmo_field( string $name, $value, $post_id ): void {
 		update_field( $name, $value, $post_id );
 	}
 }
+
+/**
+ * Map an HTML href from the approved site to its WordPress URL. Unknown hrefs are returned unchanged.
+ *
+ * @param string $href Href as written in the HTML.
+ */
+function atmo_url( string $href ): string {
+	if ( '' === $href || '#' === $href[0] || preg_match( '#^(https?:|mailto:|tel:)#', $href ) ) {
+		return $href;
+	}
+	$parts = wp_parse_url( $href );
+	$file  = basename( $parts['path'] ?? '' );
+	parse_str( $parts['query'] ?? '', $q );
+	$cats = array( 'diffusers' => 'scent-solutions', 'oils' => 'aromatic-oils' );
+	if ( 'shop.html' === $file ) {
+		if ( isset( $q['category'], $cats[ $q['category'] ] ) ) {
+			return (string) get_term_link( $cats[ $q['category'] ], 'product_cat' );
+		}
+		return add_query_arg( array_intersect_key( $q, array_flip( array( 'show' ) ) ), wc_get_page_permalink( 'shop' ) );
+	}
+	if ( 'index.html' === $file ) {
+		return home_url( '/' );
+	}
+	if ( 'blog.html' === $file ) {
+		return (string) get_permalink( (int) get_option( 'page_for_posts' ) );
+	}
+	if ( 'blog-detail.html' === $file && ! empty( $q['slug'] ) ) {
+		return home_url( '/' . sanitize_title( $q['slug'] ) . '/' );
+	}
+	if ( str_starts_with( $file, 'product-' ) ) {
+		return home_url( '/product/' . substr( $file, 8, -5 ) . '/' );
+	}
+	$page = get_page_by_path( basename( $file, '.html' ) );
+	return $page ? (string) get_permalink( $page ) : $href;
+}
+
+/** SCF link value from an <a> element. */
+function atmo_link( ?DOMElement $a ): array {
+	return $a ? array( 'url' => atmo_url( $a->getAttribute( 'href' ) ), 'title' => trim( preg_replace( '/\s+/', ' ', $a->textContent ) ), 'target' => '' ) : array();
+}
+
+/** Load an HTML file of the approved site into an XPath helper. */
+function atmo_xpath( string $file ): DOMXPath {
+	$doc = new DOMDocument();
+	libxml_use_internal_errors( true );
+	$doc->loadHTML( '<?xml encoding="utf-8"?>' . file_get_contents( ATMO_SRC . $file ) );
+	libxml_clear_errors();
+	return new DOMXPath( $doc );
+}
+
+/** Trimmed, whitespace-collapsed text of the first node matching $query (relative to $context). */
+function atmo_text( DOMXPath $x, string $query, ?DOMNode $context = null ): string {
+	$n = $x->query( $query, $context )->item( 0 );
+	return $n ? trim( preg_replace( '/\s+/u', ' ', $n->textContent ) ) : '';
+}
+
+/** First node matching $query. */
+function atmo_node( DOMXPath $x, string $query, ?DOMNode $context = null ): ?DOMElement {
+	$n = $x->query( $query, $context )->item( 0 );
+	return $n instanceof DOMElement ? $n : null;
+}
+
+/** XPath class test. */
+function atmo_cls( string $class ): string {
+	return "contains(concat(' ', normalize-space(@class), ' '), ' {$class} ')";
+}
+
+/** Product ID for an approved-HTML product URL (product-<slug>.html), any status. */
+function atmo_product_id( string $href ): int {
+	$p = get_posts( array( 'post_type' => 'product', 'post_status' => 'any', 'fields' => 'ids', 'numberposts' => 1, 'meta_key' => '_atmocare_source', 'meta_value' => 'html:' . basename( $href ) ) ); // phpcs:ignore
+	return $p ? (int) $p[0] : 0;
+}
+
+/** Prefill the closing banner fields from a page's .final-cta. */
+function atmo_cta( DOMXPath $x, $post_id ): void {
+	$cta = atmo_node( $x, '//section[' . atmo_cls( 'final-cta' ) . ']' );
+	if ( ! $cta ) {
+		return;
+	}
+	$img = atmo_node( $x, './/img', $cta );
+	atmo_field( 'cta_image', $img ? atmo_media( $img->getAttribute( 'src' ) ) : 0, $post_id );
+	atmo_field( 'cta_eyebrow', atmo_text( $x, './/*[' . atmo_cls( 'section-heading__eyebrow' ) . ']', $cta ), $post_id );
+	atmo_field( 'cta_title', atmo_text( $x, './/h2', $cta ), $post_id );
+	atmo_field( 'cta_text', atmo_text( $x, './/*[' . atmo_cls( 'section-heading__text' ) . ']', $cta ), $post_id );
+	$links = $x->query( './/a[' . atmo_cls( 'btn' ) . ']', $cta );
+	if ( 1 === $links->length ) {
+		atmo_field( 'cta_button_primary', atmo_link( $links->item( 0 ) ), $post_id );
+	} else {
+		atmo_field( 'cta_button_primary', atmo_link( $links->item( 0 ) ), $post_id );
+		atmo_field( 'cta_button_secondary', atmo_link( $links->item( 1 ) ), $post_id );
+	}
+}

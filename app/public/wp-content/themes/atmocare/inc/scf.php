@@ -90,6 +90,55 @@ function atmocare_f_tab( string $group, string $name, string $label ): array {
 	return atmocare_f( $group, 'tab', "tab_{$name}", $label, array( 'placement' => 'top' ) );
 }
 
+/**
+ * Section heading fields: eyebrow, title and optional intro text.
+ *
+ * @param string $group   Group slug.
+ * @param string $section Section slug (field prefix).
+ * @param bool   $text    Include the intro text field.
+ */
+function atmocare_f_heading( string $group, string $section, bool $text = false ): array {
+	$fields = array(
+		atmocare_f( $group, 'text', "{$section}_eyebrow", __( 'Small label above the heading', 'atmocare' ), array( 'instructions' => __( 'Optional. Empty hides it.', 'atmocare' ) ) ),
+		atmocare_f( $group, 'text', "{$section}_title", __( 'Heading', 'atmocare' ) ),
+	);
+	if ( $text ) {
+		$fields[] = atmocare_f( $group, 'textarea', "{$section}_text", __( 'Intro text', 'atmocare' ), array( 'rows' => 3, 'new_lines' => '', 'instructions' => __( 'Optional. One or two sentences.', 'atmocare' ) ) );
+	}
+	return $fields;
+}
+
+/**
+ * Link field (URL, text, new tab) returned as an array; empty hides the button.
+ *
+ * @param string $group Group slug.
+ * @param string $name  Field name.
+ * @param string $label Label.
+ */
+function atmocare_f_link( string $group, string $name, string $label ): array {
+	return atmocare_f( $group, 'link', $name, $label, array( 'return_format' => 'array', 'instructions' => __( 'Leave empty to hide the button.', 'atmocare' ) ) );
+}
+
+/**
+ * Closing call-to-action band (background photo, heading, up to two buttons), used at the end of several pages.
+ *
+ * @param string $group Group slug.
+ */
+function atmocare_f_cta( string $group ): array {
+	return array_merge(
+		array(
+			atmocare_f_tab( $group, 'cta', __( 'Closing banner', 'atmocare' ) ),
+			atmocare_f_visible( $group, 'cta', __( 'closing banner', 'atmocare' ) ),
+			atmocare_f_image( $group, 'cta_image', __( 'Background photo', 'atmocare' ), __( 'Recommended 2560 × 680 px (about 4:1), minimum 1600 px wide. JPEG or WebP under 300 KB. A dark overlay sits on the left; keep the subject on the right. Phones crop the sides.', 'atmocare' ) ),
+		),
+		atmocare_f_heading( $group, 'cta', true ),
+		array(
+			atmocare_f_link( $group, 'cta_button_primary', __( 'Main button', 'atmocare' ) ),
+			atmocare_f_link( $group, 'cta_button_secondary', __( 'Second button', 'atmocare' ) ),
+		)
+	);
+}
+
 add_action(
 	'acf/init',
 	function () {

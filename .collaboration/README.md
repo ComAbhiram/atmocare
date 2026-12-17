@@ -47,3 +47,25 @@ Conclusions:
 - The fixed overhead is about 11.4k tokens per call and is almost fully cached when calls follow closely. Uncached cost is mostly the task itself.
 - Resume is the right choice for follow-ups inside one package: the files Astra already read stay in its history, so they aren't fetched and paid for again. Start a fresh session for a new package, so old history isn't re-sent.
 - Delegate only grouped packages (several files or a feature), never one-line fixes. Reviews take a targeted diff, not the whole tree.
+
+## Modes (default: economy)
+
+Set `MODE` in `mode.env`. The runner enforces the limits; going over them needs the owner's approval (`ASTRA_OVERRIDE=1`).
+
+| Mode | Astra used for | Runs per rolling 5 h | Parallel | Max effort | Reviews |
+|---|---|---|---|---|---|
+| economy | Large independent packages and hard problems only; Claude does routine work | 2 | 1 | medium | Deterministic checks (php -l, node --check, curl, Playwright, self-checks); one targeted AI review only for high-risk code |
+| balanced | Selected independent packages in parallel | 4 | 2 | high | One targeted review for important changes |
+| performance | Urgent deadlines, only on owner request | 8 | 2 | high | As needed |
+
+Exact five-hour and weekly allowance percentages are not available through a supported non-interactive interface for either agent, so budgets are invocation counts. Nothing polls account pages or spends tokens to check availability; a usage-limit error is detected from the run itself (exit 75).
+
+Prompts for Astra: task, acceptance criteria, exact file paths and the few standards excerpts that apply. Never the project history. `prompts/_rules.md` is added automatically.
+
+## Fallback when Claude is unavailable (assessment, not implemented)
+
+Feasible without a third model or API billing, but only for work that is already fully specified:
+- A Windows Task Scheduler job (or a manual `scripts/astra.sh run`) could start the next **ready** package from `TASK_BOARD.md` in its own worktree, using an approved prompt file written by Claude in advance.
+- Safe because: ownership and allowed paths are in the prompt; the worktree isolates changes; the runner's budget, gate and lock still apply; Astra never merges, pushes or touches pending decisions; Claude reviews and merges when it returns.
+- Limits: nothing decides *what* to do next except the pre-written queue, so it only helps for queued packages; a scheduled job also uses the Codex allowance while nobody is watching.
+- Proposed minimal form: a `queue/` folder of approved prompt files plus a 20-line script that runs the first one when Claude's state file says unavailable. Not built: needs owner approval.

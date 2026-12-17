@@ -40,5 +40,6 @@
 node_modules/
 .DS_Store
 Thumbs.db
-/.collaboration/prompts/
+/.collaboration/prompts/*
+!/.collaboration/prompts/_rules.md
 /.collaboration/runs-*.out

@@ -62,6 +62,26 @@ gate() {
   esac
 }
 
+# Mode budgets (.collaboration/mode.env). Exact subscription usage is not available through a supported
+# non-interactive interface, so the budget is an invocation count over a rolling 5-hour window taken from
+# usage.tsv. ASTRA_OVERRIDE=1 bypasses it; Claude sets that only when the owner approves.
+budget() { # $1 effort -> prints the effort to use, or exits 75 when over budget
+  local mode=economy runs=2 par=1 cap=medium
+  [ -f "$COLLAB/mode.env" ] && . "$COLLAB/mode.env" && mode="${MODE:-economy}"
+  case "$mode" in balanced) runs=4 par=2 cap=high ;; performance) runs=8 par=2 cap=high ;; esac
+  local since used active; since=$(date -u -d "@$(( $(now) - 18000 ))" +%FT%TZ)
+  used=$(awk -F'\t' -v s="$since" 'NR>1 && $1>=s && $2 !~ /^selftest/' "$USAGE" | wc -l)
+  active=$(find "$RUNS" -maxdepth 1 -name '.*.lock' 2>/dev/null | wc -l)
+  if [ "${ASTRA_OVERRIDE:-0}" != 1 ]; then
+    [ "$used" -ge "$runs" ] && { echo "astra.sh: $mode budget reached ($used/$runs runs in 5 h) — not called. Claude continues." >&2; exit 75; }
+    [ "$active" -ge "$par" ] && { echo "astra.sh: $mode allows $par parallel run(s) — not called." >&2; exit 75; }
+  fi
+  if [ "$cap" = medium ] && [ "$1" = high ]; then echo "astra.sh: $mode caps effort at medium." >&2; echo medium; else echo "$1"; fi
+}
+# Short context rules prepended to every prompt (measured 2026-12-17: whole-file reads of HTML pages and
+# standards documents made up most of the ~390k characters of tool output in each failed package run).
+with_rules() { cat "$COLLAB/prompts/_rules.md" "$1" 2>/dev/null || cat "$1"; }
+
 # Extract usage numbers from the JSONL event stream (sums every turn.completed).
 usage_of() {
   awk -F'"usage":' '/"turn.completed"/{print $2}' "$1" | awk '
@@ -128,16 +148,16 @@ case "$cmd" in
     case "$kind" in review) sb=read-only ;; impl) sb=workspace-write ;; *) die "kind must be review|impl" ;; esac
     case "$effort" in low|medium|high) ;; *) die "effort must be low|medium|high" ;; esac
     [ -d "$work" ] || die "workdir not found: $work"; [ -f "$prompt" ] || die "prompt file not found: $prompt"
-    gate
+    gate; effort=$(budget "$effort") || exit 75
     d="$RUNS/$task"; lock "$task"
-    mkdir -p "$d"; rm -f "$d/cancelled" "$d/result.md" "$d/availability"; cp "$prompt" "$d/prompt.md" || die "cannot copy prompt"
+    mkdir -p "$d"; rm -f "$d/cancelled" "$d/result.md" "$d/availability"; with_rules "$prompt" > "$d/prompt.md" || die "cannot copy prompt"
     execute "$d" "$kind" "$effort" exec "${LEAN[@]}" -c model_reasoning_effort="$effort" -s "$sb" -C "$work" -o "$d/result.md" - ;;
   resume)
     [ $# -eq 3 ] || die "resume <task-id> <low|medium|high> <prompt-file>"
     task="$1" effort="$2" prompt="$3"; d="$RUNS/$task"
     [ -f "$d/thread_id" ] || die "no recorded Astra session for task $task"
     [ -f "$prompt" ] || die "prompt file not found: $prompt"; lock "$task"
-    gate; rm -f "$d/cancelled" "$d/result.md" "$d/availability"; cp "$prompt" "$d/prompt.md" || die "cannot copy prompt"
+    gate; effort=$(budget "$effort") || exit 75; rm -f "$d/cancelled" "$d/result.md" "$d/availability"; cp "$prompt" "$d/prompt.md" || die "cannot copy prompt"
     # sandbox and workdir are inherited from the original session
     execute "$d" resume "$effort" exec resume "${LEAN[@]}" -c model_reasoning_effort="$effort" -o "$d/result.md" "$(cat "$d/thread_id")" - ;;
   cancel)

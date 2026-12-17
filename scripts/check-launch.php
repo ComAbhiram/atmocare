@@ -1,7 +1,9 @@
 <?php
 /**
- * Launch gate for the catalogue. Writes docs/CATALOGUE_GAPS.md (placeholder prices, missing images,
- * suspected duplicates, drafts) and fails while any AED 1 placeholder price remains.
+ * Launch gate. Writes docs/CATALOGUE_GAPS.md (placeholder prices, missing images, suspected duplicates, drafts,
+ * provisional policy pages, store configuration) and fails while any launch blocker remains:
+ * AED 1 placeholder prices, provisional policy pages, the temporary test shipping zone/rates, VAT not confirmed
+ * (set option atmocare_vat_confirmed = yes once the owner's VAT decision is configured), or QA test orders.
  * Run: bash scripts/wp.sh eval-file scripts/check-launch.php
  *
  * @package Atmocare
@@ -30,6 +32,22 @@ foreach ( get_pages( array( 'meta_key' => '_wp_page_template', 'meta_value' => '
 		$legal[] = $lp->post_title;
 	}
 }
+// Store configuration blockers.
+$config = array();
+foreach ( WC_Shipping_Zones::get_zones() as $zone ) {
+	$titles = array_map( static fn( $m ) => $m->get_title(), $zone['shipping_methods'] );
+	if ( preg_match( '/temporary|test/i', $zone['zone_name'] . ' ' . implode( ' ', $titles ) ) ) {
+		$config[] = 'Shipping zone "' . $zone['zone_name'] . '" is the temporary test configuration (rates not approved)';
+	}
+}
+if ( 'yes' !== get_option( 'atmocare_vat_confirmed' ) ) {
+	$config[] = 'VAT treatment not confirmed by the owner (taxes are ' . ( wc_tax_enabled() ? 'enabled' : 'disabled' ) . '); set option atmocare_vat_confirmed = yes once configured';
+}
+$tests = wc_get_orders( array( 'limit' => -1, 'return' => 'ids', 'status' => array_keys( wc_get_order_statuses() ), 'billing_email' => '' ) );
+$tests = array_filter( $tests, static fn( $oid ) => preg_match( '/@example\.(test|com)$/i', (string) wc_get_order( $oid )->get_billing_email() ) );
+if ( $tests ) {
+	$config[] = count( $tests ) . ' QA test orders (billing email @example.test) are still in the database: #' . implode( ', #', $tests );
+}
 $dupes = array_filter( $by_name, static fn( $names ) => count( $names ) > 1 );
 $list  = static fn( array $a ) => $a ? '- ' . implode( "\n- ", $a ) : '- None';
 
@@ -39,12 +57,13 @@ $md .= '## Products without a main image (' . count( $no_image ) . ")\n\n" . $li
 $md .= '## Similar names, check they are different products (' . count( $dupes ) . " groups)\n\n" . $list( array_map( static fn( $g ) => implode( ' / ', $g ), $dupes ) ) . "\n\n";
 $md .= '## Not published (' . count( $drafts ) . ")\n\n" . $list( $drafts ) . "\n\n";
 $md .= '## Policy pages not approved by the client — launch blocked until empty (' . count( $legal ) . ")\n\n" . $list( $legal ) . "\n";
+$md .= "\n## Store configuration — launch blocked until empty (" . count( $config ) . ")\n\n" . $list( $config ) . "\n";
 file_put_contents( dirname( __DIR__ ) . '/docs/CATALOGUE_GAPS.md', $md );
 
 if ( $legal ) {
 	WP_CLI::warning( count( $legal ) . ' policy pages are still provisional (Policy page > Review status).' );
 }
-if ( $placeholder || $legal ) {
-	WP_CLI::error( count( $placeholder ) . ' products still have the AED 1 placeholder price, ' . count( $legal ) . ' policy pages are provisional. Launch is blocked. See docs/CATALOGUE_GAPS.md.' );
+if ( $placeholder || $legal || $config ) {
+	WP_CLI::error( count( $placeholder ) . ' products still have the AED 1 placeholder price, ' . count( $legal ) . ' policy pages are provisional, ' . count( $config ) . ' store configuration blockers. Launch is blocked. See docs/CATALOGUE_GAPS.md.' );
 }
-WP_CLI::success( 'No placeholder prices. See docs/CATALOGUE_GAPS.md for remaining gaps.' );
+WP_CLI::success( 'No launch blockers. See docs/CATALOGUE_GAPS.md for remaining gaps.' );

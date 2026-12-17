@@ -15,6 +15,12 @@ Open this project from `D:\wp sites\atmocare` (Local by Flywheel site root). Git
 - `.collaboration/` — Claude–Astra task board, handoffs, status. Runner: `scripts/astra.sh` (see `.collaboration/README.md`).
 
 ## Decisions in force
-- SCF (not ACF Pro). Native WooCommerce products; colour variants are WooCommerce variations.
-- Approved HTML is the design source of truth. No redesign without approval.
-- Astra (GPT-6 Astra via Codex CLI) works on grouped work packages only. If Astra is unavailable, Claude continues alone. Never use the manual usage-limit reset, fast mode or paid API billing.
+Full log: `docs/DECISIONS.md` (authoritative; read it each session). Key points:
+- SCF only (not ACF Pro). Native WooCommerce variable products for colours, keeping the HTML swatch design.
+- Approved HTML is the design source of truth. Custom sliders become Swiper with the same look. The approved `smoothscroll.js` is added.
+- Never invent product data, prices, stock or business rules. The mega menu is built from product categories, never hardcoded.
+- Astra (GPT-6 Astra via Codex CLI) gets large work packages only. Reviews are limited to 2 rounds. If Astra is unavailable, Claude continues alone. Never use the manual usage-limit reset, fast mode or paid API billing.
+
+## Memory and knowledge
+- Durable project memory is in this repo: `docs/PROJECT_STATUS.md`, `docs/DECISIONS.md`, `docs/IMPLEMENTATION_PLAN.md`, `.collaboration/`. Do not rely on Claude memory stored for other folders.
+- Graphify output goes in `graphify-out/` at this root (git-ignored, local). It is created after the theme foundation exists (Phase 2).

@@ -14,7 +14,7 @@ Discovery complete; implementation plan awaiting owner approval (`docs/IMPLEMENT
 - 2026-12-17 HTML master QA checklist recovered from the owner's `HTML DESIGN CHECK LIST.docx` → `docs/reference/HTML_MASTER_QA_CHECKLIST.md`. Field validation checklist proposed (not recovered).
 
 ## Pending
-- Owner approval of the plan and answers to Q1–Q16 (Section 12 of the plan).
+- Owner answers to the open questions (Q1–Q7, Q9–Q11, Q14–Q16). Collaboration setup and the decisions in `docs/DECISIONS.md` are approved.
 - Then Phase 0 (backup, WooCommerce + SCF install).
 
 ## Blockers / open decisions

@@ -240,6 +240,8 @@ Failover: if Astra is unavailable, the runner exits 75 and records the reset tim
 
 ## 12. Missing requirements and clarifications
 
+✅ = answered by the owner on 2026-12-17 (see `docs/DECISIONS.md`): Q8 mobile falls back to desktop, Q12 Swiper yes, Q13 SmoothScroll yes.
+
 | # | Question | Default if no answer |
 |---|---|---|
 | Q1 | **Product source of truth.** HTML has 47 products. The sheet has 16 (Spark, Spark Pro, Mistral Pro, Splendor, Bloom, Car Mist, Fabric Spray, Perfumes are not in the HTML; most HTML oils are not in the sheet). Prices differ (e.g. Glimmer HTML AED 650 vs sheet 349/249). Import the union? Which price wins? | Import the union. The sheet price wins where both exist. Missing descriptions are prefilled from the HTML |
@@ -249,12 +251,12 @@ Failover: if Astra is unavailable, the runner exits 75 and records the reset tim
 | Q5 | Guest checkout only (HTML), or also account creation? | Guest checkout on, registration optional |
 | Q6 | My Account pages (orders, addresses, password reset): needed? No HTML design exists | Native WooCommerce account pages styled with the site tokens |
 | Q7 | Wishlist (in the brief, not in the HTML) | Not built |
-| Q8 | Hero mobile images: none supplied. Standard requires desktop and mobile fields | Fields created. Mobile falls back to desktop until images are supplied |
+| Q8 ✅ | Hero mobile images: none supplied. Standard requires desktop and mobile fields | Fields created. Mobile falls back to desktop until images are supplied |
 | Q9 | Review photo uploads (HTML form has 2 photo slots): needed? WooCommerce reviews don't support photos | Text and rating reviews only. Photo slots removed |
 | Q10 | Mega menu: categories from `product_cat` automatically, or a hand-built menu? Keep Bestseller, Sale and Shop All beside "Categories"? Any design reference? | Automatic from `product_cat`. Keep the other items |
 | Q11 | SEO plugin preference (Yoast or Rank Math)? | Rank Math (free) |
-| Q12 | Sliders: approve migrating the HTML's custom sliders to Swiper (standard) while keeping the same look? | Yes, migrate |
-| Q13 | SmoothScroll: approve adding the approved `smoothscroll.js` (standard; not in the HTML)? | Yes, add |
+| Q12 ✅ | Sliders: approve migrating the HTML's custom sliders to Swiper (standard) while keeping the same look? | Yes, migrate |
+| Q13 ✅ | SmoothScroll: approve adding the approved `smoothscroll.js` (standard; not in the HTML)? | Yes, add |
 | Q14 | Contact form captcha: keep the simple code captcha, or use Google reCAPTCHA / Cloudflare Turnstile? Recipient email? | Honeypot plus time trap, code captcha kept, recipient `info@atmocare.com` |
 | Q15 | Field validation checklist: approve `docs/reference/FIELD_VALIDATION_CHECKLIST_PROPOSED.md` or supply the original | Use the proposed one once approved |
 | Q16 | `atmocare-core` plugin for the CPT (survives theme changes), or everything in the theme? | Small plugin |

@@ -135,7 +135,7 @@ acf_add_local_field_group(
 			),
 			atmocare_f_heading( $g, 'about' ),
 			array(
-				atmocare_f( $g, 'textarea', 'about_text', __( 'Text', 'atmocare' ), array( 'rows' => 5, 'new_lines' => '' ) ),
+				atmocare_f( $g, 'textarea', 'about_body', __( 'Text', 'atmocare' ), array( 'rows' => 5, 'new_lines' => '' ) ),
 				atmocare_f_link( $g, 'about_button', __( 'Button', 'atmocare' ) ),
 				atmocare_f( $g, 'file', 'about_video', __( 'Video', 'atmocare' ), array( 'return_format' => 'id', 'mime_types' => 'mp4,webm', 'instructions' => __( 'Optional. Silent looping MP4 (H.264), portrait 4:5, about 1080 × 1350 px, under 6 MB. Plays muted. Empty = the poster photo is shown.', 'atmocare' ) ) ),
 				atmocare_f_image( $g, 'about_poster', __( 'Poster photo', 'atmocare' ), __( 'Recommended 1080 × 1350 px (4:5 portrait). JPEG or WebP under 200 KB. Shown before the video loads, or instead of it.', 'atmocare' ) ),

@@ -12,6 +12,9 @@ foreach ( array( 'about', 'clients', 'contact', 'scent-contracting' ) as $atmoca
 	$atmocare_banner_pages[] = array( array( 'param' => 'page_template', 'operator' => '==', 'value' => "page-templates/{$atmocare_tpl}.php" ) );
 }
 $atmocare_banner_pages[] = array( array( 'param' => 'page_type', 'operator' => '==', 'value' => 'posts_page' ) );
+if ( function_exists( 'wc_get_page_id' ) && wc_get_page_id( 'shop' ) > 0 ) {
+	$atmocare_banner_pages[] = array( array( 'param' => 'page', 'operator' => '==', 'value' => (string) wc_get_page_id( 'shop' ) ) );
+}
 
 acf_add_local_field_group(
 	array(

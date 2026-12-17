@@ -93,7 +93,7 @@ atmo_field( 'featured_items', array_values( array_filter( $rows, fn( $r ) => $r[
 // About.
 $s = atmo_node( $x, '//section[@id="about"]' );
 $heading( 'about', $s );
-atmo_field( 'about_text', atmo_text( $x, './/*[' . $c( 'about__text' ) . ']', $s ), $home );
+atmo_field( 'about_body', atmo_text( $x, './/*[' . $c( 'about__text' ) . ']', $s ), $home );
 atmo_field( 'about_button', atmo_link( atmo_node( $x, './/a[' . $c( 'btn' ) . ']', $s ) ), $home );
 $video = atmo_node( $x, './/video', $s );
 atmo_field( 'about_video', atmo_media( $video->getAttribute( 'src' ) ), $home );
@@ -102,7 +102,7 @@ atmo_field( 'about_media_label', $video->getAttribute( 'aria-label' ), $home );
 atmo_field( 'about_stat_number', trim( atmo_node( $x, './/*[' . $c( 'about__stat-num' ) . ']', $s )->firstChild->textContent ), $home );
 atmo_field( 'about_stat_suffix', atmo_text( $x, './/*[' . $c( 'about__stat-plus' ) . ']', $s ), $home );
 atmo_field( 'about_stat_unit', atmo_text( $x, './/*[' . $c( 'about__stat-unit' ) . ']', $s ), $home );
-atmo_field( 'about_stat_ring', atmo_text( $x, './/*[local-name()="textPath"]', $s ), $home );
+atmo_field( 'about_stat_ring', atmo_text( $x, './/*[local-name()="textpath" or local-name()="textPath"]', $s ), $home );
 atmo_field( 'about_stat_label', atmo_text( $x, './/*[' . $c( 'about__stat' ) . ']/*[' . $c( 'visually-hidden' ) . ']', $s ), $home );
 
 // Why choose (the visible panel row).
@@ -167,6 +167,14 @@ atmo_field( 'clients_logos', array_values( array_filter( $logos ) ), 'option' );
 $s = atmo_node( $x, '//section[@id="blog"]' );
 $heading( 'blog', $s );
 atmo_field( 'blog_button', atmo_link( atmo_node( $x, './/a[' . $c( 'btn' ) . ']', $s ) ), $home );
+$ids = array();
+foreach ( $x->query( './/h3[' . $c( 'story__title' ) . ']/a', $s ) as $a ) {
+	$post = get_page_by_path( sanitize_title( wp_parse_args( wp_parse_url( $a->getAttribute( 'href' ), PHP_URL_QUERY ) )['slug'] ?? '' ), OBJECT, 'post' );
+	if ( $post ) {
+		$ids[] = $post->ID;
+	}
+}
+atmo_field( 'blog_posts', $ids, $home );
 
 atmo_cta( $x, $home );
 

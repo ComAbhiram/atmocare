@@ -44,6 +44,7 @@ acf_add_local_field_group(
 		'location' => array( array( array( 'param' => 'post_type', 'operator' => '==', 'value' => 'product' ) ) ),
 		'position' => 'normal',
 		'fields'   => array(
+			atmocare_f_image( $g, 'card_image', __( 'Product card photo', 'atmocare' ), __( 'Optional. Cut-out product on a transparent background, trimmed tight, about 600 px tall (PNG or WebP under 120 KB). Used on product cards; empty = the main product image.', 'atmocare' ), array( 'mime_types' => 'png,webp' ) ),
 			atmocare_f( $g, 'text', 'product_subtitle', __( 'Product line', 'atmocare' ), array( 'instructions' => __( 'Short line above the product name and on product cards, e.g. "Scent Diffuser · Medium Area". Leave empty to hide it.', 'atmocare' ) ) ),
 			atmocare_f(
 				$g,
@@ -57,7 +58,20 @@ acf_add_local_field_group(
 						'bestseller' => __( 'Bestseller', 'atmocare' ),
 					),
 					'allow_null'   => 0,
-					'instructions' => __( 'The Sale badge appears automatically when a sale price is set.', 'atmocare' ),
+					'instructions' => __( 'Shown on product cards and the main product photo. When a sale price is set, "Save N%" appears automatically.', 'atmocare' ),
+				)
+			),
+			atmocare_f(
+				$g,
+				'repeater',
+				'product_features',
+				__( 'Key features', 'atmocare' ),
+				array(
+					'instructions' => __( 'Optional short points shown as a ticked two-column list under the description. Keep each under about 40 characters. The tagline above the description is the product\'s Short description.', 'atmocare' ),
+					'layout'       => 'table',
+					'button_label' => __( 'Add feature', 'atmocare' ),
+					'max'          => 10,
+					'sub_fields'   => array( atmocare_f( "{$g}_feature", 'text', 'feature_text', __( 'Feature', 'atmocare' ), array( 'required' => 1, 'maxlength' => 80 ) ) ),
 				)
 			),
 			atmocare_f_tab( $g, 'notes', __( 'Fragrance Notes', 'atmocare' ) ),

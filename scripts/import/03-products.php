@@ -104,8 +104,11 @@ foreach ( $records as $r ) {
 		$product->set_status( $status ); // Status set on first import only: an editor's later publish/unpublish stands.
 		$product->set_slug( $h ? $h['slug'] : sanitize_title( $name ) );
 	}
-	if ( $h ) {
+	// Copy fields fill only when empty, so editor changes survive a re-run.
+	if ( $h && '' === trim( $product->get_description() ) ) {
 		$product->set_description( implode( "\n\n", array_map( 'esc_html', $h['description'] ) ) );
+	}
+	if ( $h && '' === trim( $product->get_short_description() ) ) {
 		$product->set_short_description( esc_html( $h['tagline'] ) );
 	}
 	if ( ! $colours ) {
@@ -217,6 +220,12 @@ foreach ( $records as $r ) {
 		if ( $notes ) {
 			atmo_field( "fragrance_{$tier}", array_map( fn( $n ) => array( 'note_name' => $n['name'], 'note_image' => $n['image'] ? atmo_media( $n['image'], '' ) : '' ), $notes ), $id );
 		}
+	}
+	if ( ! empty( $h['shop']['card_image'] ) ) {
+		atmo_field( 'card_image', atmo_media( $h['shop']['card_image'], $name ), $id );
+	}
+	if ( ! empty( $h['features'] ) ) {
+		atmo_field( 'product_features', array_map( fn( $f ) => array( 'feature_text' => $f ), $h['features'] ), $id );
 	}
 	if ( ! empty( $h['specs'] ) ) {
 		atmo_field( 'specifications', array_map( fn( $sp ) => array( 'spec_label' => $sp['label'], 'spec_value' => $sp['value'] ), $h['specs'] ), $id );

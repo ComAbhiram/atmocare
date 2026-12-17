@@ -49,6 +49,7 @@ def parse_html(path):
         category=crumbs[2] if len(crumbs) > 2 else '',
         type_line=text(one(r'<p class="pd-info__type[^"]*">(.*?)</p>', info)),
         tagline=text(one(r'<p class="pd-info__tagline">(.*?)</p>', desc)),
+        features=[text(f) for f in re.findall(r'</svg>(.*?)</li>', one(r'<ul class="pd-features"[^>]*>(.*?)</ul>', t))],
         description=[text(p) for p in re.findall(r'<p>(.*?)</p>', desc)],
         mock_price_now=money(one(r'<span class="shop-card__now">(.*?)</span>\s*(?:<s|</p>)', info)),
         mock_price_was=money(one(r'<s class="shop-card__was">(.*?)</s>', info)),
@@ -89,6 +90,7 @@ def shop_cards():
         data = dict(re.findall(r'data-([a-z]+)="([^"]*)"', m.group(1)))
         href = one(r'<h3 class="shop-card__title"><a href="([^"]+)"', m.group(2))
         if href:
+            data['card_image'] = one(r'<img[^>]*src="([^"]+)"', m.group(2)) or ''
             out[href] = data
     return out
 

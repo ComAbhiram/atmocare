@@ -1,0 +1,70 @@
+/* WordPress-only adapters. Approved product layout rules remain in style.css. */
+.atmocare-product [hidden] { display: none !important; }
+.atmocare-product .pd__inner:not(:has(.pd-gallery)) { grid-template-columns: minmax(0, 1fr); }
+.atmocare-product .pd-info { min-width: 0; }
+.atmocare-product .pd-info__top .pd-share { margin-left: auto; }
+.atmocare-product .pd-info__price { flex-wrap: wrap; }
+.atmocare-product .pd-info__price > ins { order: -2; text-decoration: none; background: none; }
+.atmocare-product .pd-info__price > del { order: -1; }
+.atmocare-product .pd-info__price .shop-card__now { color: inherit; }
+.atmocare-product .pd-info__price .woocommerce-price-suffix { font-size: .75em; }
+.atmocare-product .pd-info__desc :is(h2, h3, h4) { margin-block: 1.25em .6em; line-height: 1.2; color: var(--ink); }
+.atmocare-product .pd-info__desc :is(ul, ol) { padding-left: 1.25em; margin-block: 1em; }
+.atmocare-product .pd-info__desc li + li { margin-top: .4em; }
+.atmocare-product .pd-info__desc a { text-decoration: underline; }
+.atmocare-product :is(.pd-info__desc, .pd-specs__row dd, .review-card__text) { overflow-wrap: anywhere; }
+.atmocare-product .pd-buy .variations,
+.atmocare-product .woocommerce-variation-add-to-cart { display: grid; gap: 1.5rem; }
+.atmocare-product .pd-buy .variations select { max-width: 100%; padding: .6rem; border: 1px solid var(--line); background: #fff; font: inherit; }
+.atmocare-product .reset_variations { justify-self: start; color: var(--muted); font-size: var(--fs-xs); text-decoration: underline; }
+.atmocare-product .pd-swatch input:disabled { cursor: not-allowed; }
+.atmocare-product .pd-swatch input:disabled + .pd-swatch__dot { opacity: .35; background-image: linear-gradient(135deg, transparent 47%, var(--muted) 48%, var(--muted) 52%, transparent 53%); }
+.atmocare-product .pd-buy .btn:disabled { opacity: .45; cursor: not-allowed; }
+.atmocare-product .quantity.qty { width: fit-content; }
+.atmocare-product input.qty__input { display: block; border: 0; border-radius: 0; }
+.atmocare-product .woocommerce-variation-price { display: none; } /* The live price occupies the approved position above the description. */
+.atmocare-product .woocommerce-variation-description { margin-block: 0 1rem; }
+.atmocare-product .woocommerce-variation-availability:not(:empty) { margin-bottom: 1rem; }
+.atmocare-product .stock { font-size: var(--fs-sm); }
+.atmocare-product .out-of-stock { color: #9b2424; }
+.atmocare-product .pd-product-rail { --card-min: 16rem; }
+.atmocare-product .woocommerce-Reviews-title { font-size: var(--fs-sm); font-weight: 400; }
+.atmocare-product .commentlist { margin: 0; padding: 0; list-style: none; }
+.atmocare-product .pd-review-rail { --card-min: 28rem; min-width: 0; }
+.atmocare-product .pd-review-rail .swiper-slide { min-width: 0; }
+.atmocare-product .pd-review-rail .card-rail__controls { margin: 0; }
+.atmocare-product .pd-review-rail .pd-reviews__dots { margin-top: 1rem; }
+.atmocare-product .pd-review-rail[data-carousel="static"] .pd-reviews__dots { display: none; }
+.atmocare-product .pd-review-rail .pd-reviews__dot.is-active { width: 3.5rem; background: var(--ink); }
+.atmocare-product .commentlist .children { margin-top: 1rem; padding-left: 1rem; list-style: none; }
+.atmocare-product .commentlist .review-card { min-width: 0; width: 100%; }
+.atmocare-product .review-card__head .avatar { width: 2.75rem; height: 2.75rem; border-radius: 50%; }
+.atmocare-product .review-card__by .meta { display: flex; flex-wrap: wrap; column-gap: .4em; }
+.atmocare-product .review-card__by .woocommerce-review__author { font-weight: 400; }
+.atmocare-product .review-card__by .woocommerce-review__published-date { color: var(--muted); font-size: var(--fs-xs); }
+.atmocare-product .review-card__text p + p { margin-top: .75rem; }
+.atmocare-product .pd-review-form .comment-reply-title { display: block; margin-bottom: .75rem; color: var(--ink); font-size: 1.5rem; font-weight: 400; }
+.atmocare-product .pd-review-form form { display: grid; gap: 1rem; }
+.atmocare-product .pd-review-form form p { margin: 0; }
+.atmocare-product .pd-review-form label { display: block; margin-bottom: .5rem; font-size: var(--fs-sm); }
+.atmocare-product .pd-review-form .pd-rate__star { margin: .5rem 0 0; }
+.atmocare-product .pd-review-form :is(input[type="text"], input[type="email"], textarea, select) { width: 100%; padding: .85rem 1rem; border: 1px solid var(--line); border-radius: calc(var(--radius) - 4px); background: #fff; color: var(--ink); font: inherit; }
+.atmocare-product .pd-review-form textarea { min-height: 8rem; resize: vertical; }
+.atmocare-product .pd-review-form .comment-form-cookies-consent label { display: inline; }
+.atmocare-product .pd-review-form .form-submit input { cursor: pointer; }
+.atmocare-product .pd-review-form .stars a { display: inline-block; width: 1.7rem; font-size: 0; text-decoration: none; color: var(--muted); }
+.atmocare-product .pd-review-form .stars a::before { content: '★'; font-size: 1.4rem; }
+.atmocare-product .pd-review-form .stars :is(a.active, a:hover),
+.atmocare-product .pd-review-form .stars a:has(~ a.active) { color: var(--brand-purple); }
+.atmocare-product .star-rating { position: relative; width: 5.5em; height: 1.3em; overflow: hidden; font-size: 1rem; letter-spacing: .1em; line-height: 1.3; }
+.atmocare-product .star-rating::before { content: '★★★★★'; color: var(--line); }
+.atmocare-product .star-rating > span { position: absolute; inset: 0 auto auto 0; height: 1.3em; overflow: hidden; padding-top: 1.3em; }
+.atmocare-product .star-rating > span::before { content: '★★★★★'; position: absolute; top: 0; left: 0; color: var(--brand-purple); }
+.atmocare-product .woocommerce-pagination ul { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; padding: 0; }
+.atmocare-product :is(.woocommerce-error, .woocommerce-message, .woocommerce-info) { max-width: var(--container, 80rem); margin: 1rem auto; padding: 1rem; }
+.atmocare-product :is(.pd-review-form input, .pd-review-form textarea, .pd-review-form select, .reset_variations):focus-visible { outline: 2px solid var(--brand-purple); outline-offset: 3px; }
+@media (max-width: 640px) {
+  .atmocare-product .pd-share__list { max-width: calc(100vw - 5rem); flex-wrap: wrap; border-radius: 1rem; }
+}
+/* WooCommerce gives the buy form the class "cart", which the approved CSS uses for the cart page section. */
+.pd-buy.cart { padding-block: 0; }

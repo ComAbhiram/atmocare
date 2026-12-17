@@ -15,7 +15,7 @@ $atmocare_video  = wp_get_attachment_url( (int) atmocare_field( 'about_video', $
 $atmocare_poster = atmocare_image_id( atmocare_field( 'about_poster', $atmocare_pid ) );
 $atmocare_label  = atmocare_text( 'about_media_label', $atmocare_pid );
 $atmocare_num    = atmocare_text( 'about_stat_number', $atmocare_pid );
-$atmocare_text   = atmocare_text( 'about_text', $atmocare_pid );
+$atmocare_text   = atmocare_text( 'about_body', $atmocare_pid );
 ?>
 <section class="section" id="about" aria-labelledby="about-title">
 	<div class="container">

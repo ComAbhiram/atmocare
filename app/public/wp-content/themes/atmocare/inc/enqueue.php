@@ -67,3 +67,13 @@ function atmocare_enqueue_rails(): void {
 	wp_enqueue_style( 'swiper' );
 	wp_enqueue_script( 'atmocare-rails' );
 }
+
+// Policy pages: highlights the section being read in "On this page".
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		if ( is_page_template( 'page-templates/legal.php' ) ) {
+			wp_enqueue_script( 'atmocare-legal', get_theme_file_uri( 'assets/js/legal.js' ), array(), atmocare_asset_version( 'assets/js/legal.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
+		}
+	}
+);

@@ -52,3 +52,4 @@ Credentials for these are never stored in the repo, docs, Graphify, memory or lo
 - Remove development `noindex` (`blog_public`) only at launch with approval.
 - Configure SMTP for production email.
 - Replace all AED 1 placeholder prices. `bash scripts/wp.sh eval-file scripts/check-launch.php` must pass (it fails while any remain) and refreshes `docs/CATALOGUE_GAPS.md`.
+- Client approval of the four policy pages (text copied from the approved HTML, marked provisional; it mentions VAT "as indicated at checkout" and third-party payment providers, which must match the final VAT and payment decisions). Set Policy page > Review status to Approved; the launch check fails until then.

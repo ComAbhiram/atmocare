@@ -17,5 +17,17 @@ Durable record of owner decisions. It lives in the repo so every session and age
 | 2026-12-17 | Product category mega menu is built dynamically from product categories. No categories hardcoded in the theme | owner |
 | 2026-12-17 | Never invent product information, prices, stock quantities or business rules | owner |
 | 2026-12-17 | `docs/reference/HTML_MASTER_QA_CHECKLIST.md` is the owner's original (from the HTML zip). The field validation checklist is still a proposal | Claude (recorded) |
+| 2026-12-17 | Phase 0 and all non-blocked development authorised. Pending business decisions pause only the affected module (tracked in `docs/PENDING_DECISIONS.md`) | owner |
+| 2026-12-17 | Q1: spreadsheet = source of truth for matched products' commercial data (names, prices); HTML = source of truth for design. Reconcile without duplicates; empty sheet cells never overwrite valid data; HTML-only products imported as **drafts** until verified; nothing invented or published unverified. Reconciliation report required | owner |
+| 2026-12-17 | Q2: six WooCommerce product categories (Scent Solutions, Aromatic Oils, Home Fragrance, Car Fragrance, Other Aromatic Products, Perfumes), all managed in WooCommerce. Scent Contracting is the only service page: a dynamic SCF page, **not** a product category and **no** service CPT | owner |
+| 2026-12-17 | Q3: Cash on Delivery is the only payment method (native WooCommerce COD). Mamo Pay, Tabby and Stripe are deferred future integrations: no plugins, dashboards, keys, widgets or research now. Checkout stays on native gateway hooks so they can be added later | owner |
+| 2026-12-17 | Q4: currency AED, UAE operations. VAT treatment and shipping rates not confirmed: nothing invented, temporary test settings clearly labelled (see `docs/PENDING_DECISIONS.md`) | owner |
+| 2026-12-17 | Q5: guest checkout approved (registered checkout also supported) | owner |
+| 2026-12-17 | Q6: native WooCommerce My Account (login, registration, password reset, dashboard, orders, addresses, account details, logout), styled to the site. No account plugins | owner |
+| 2026-12-17 | Q7: no wishlist. No page, plugin or data. Wishlist icons/links removed where present (the HTML only carries an unused `i-heart` sprite symbol) | owner |
+| 2026-12-17 | Colour variations: Colour attribute, per-colour image, price and stock where supplied; unavailable variations handled; invalid ones cannot be added to the cart | owner |
+| 2026-12-17 | Mega menu: visual mock-up for approval before the final appearance; other work continues meanwhile. Behance is not used for redesign inspiration (approved HTML); Magnific only for genuinely new assets | owner |
+| 2026-12-17 | Cart and checkout use the classic shortcode pages (`[woocommerce_cart]`, `[woocommerce_checkout]`) so the approved HTML design can be reproduced with template overrides; gateway extensions support classic checkout | Claude (engineering) |
+| 2026-12-17 | Testing browsers: Chrome, Edge and Safari where real environments exist; untested ones reported as untested | owner |
 
-Open: plan Section 12, Q1–Q7, Q9–Q11, Q14–Q16.
+Open decisions: `docs/PENDING_DECISIONS.md`.

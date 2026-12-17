@@ -1,0 +1,69 @@
+<?php
+/**
+ * Front-end assets. One registered handle per library; page scripts are added by the templates that need them.
+ *
+ * @package Atmocare
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Asset URL with a cache-busting version based on the file's modification time.
+ */
+function atmocare_asset_version( string $relative ): string {
+	$path = get_theme_file_path( $relative );
+	return is_readable( $path ) ? (string) filemtime( $path ) : ATMOCARE_VERSION;
+}
+
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		$footer_defer = array(
+			'strategy'  => 'defer',
+			'in_footer' => true,
+		);
+
+		// Swiper 14.5.0, vendored once (Document 17, Section 3). Enqueued by templates that render a rail.
+		wp_register_style( 'swiper', get_theme_file_uri( 'assets/vendor/swiper/swiper-bundle.min.css' ), array(), '14.5.0' );
+		wp_register_script( 'swiper', get_theme_file_uri( 'assets/vendor/swiper/swiper-bundle.min.js' ), array(), '14.5.0', $footer_defer );
+
+		wp_enqueue_style( 'atmocare', get_theme_file_uri( 'assets/css/style.css' ), array(), atmocare_asset_version( 'assets/css/style.css' ) );
+		wp_enqueue_style( 'atmocare-wp', get_theme_file_uri( 'assets/css/wordpress.css' ), array( 'atmocare' ), atmocare_asset_version( 'assets/css/wordpress.css' ) );
+
+		// Approved master SmoothScroll.js, unchanged, loaded once before the main script (Document 17, Section 8).
+		wp_enqueue_script( 'atmocare-smoothscroll', get_theme_file_uri( 'assets/js/smoothscroll.js' ), array(), '1.0.0', $footer_defer );
+		wp_enqueue_script( 'atmocare-main', get_theme_file_uri( 'assets/js/main.js' ), array( 'atmocare-smoothscroll' ), atmocare_asset_version( 'assets/js/main.js' ), $footer_defer );
+		wp_localize_script(
+			'atmocare-main',
+			'atmocareData',
+			array(
+				'searchEndpoint' => esc_url_raw( rest_url( 'wc/store/v1/products' ) ),
+				'shopUrl'        => function_exists( 'wc_get_page_permalink' ) ? esc_url_raw( wc_get_page_permalink( 'shop' ) ) : esc_url_raw( home_url( '/' ) ),
+				'currency'       => function_exists( 'get_woocommerce_currency' ) ? get_woocommerce_currency() : 'AED',
+			)
+		);
+
+		// Card-rail initializer: depends on Swiper, enqueued on demand via atmocare_enqueue_rails().
+		wp_register_script( 'atmocare-rails', get_theme_file_uri( 'assets/js/rails.js' ), array( 'swiper', 'atmocare-main' ), atmocare_asset_version( 'assets/js/rails.js' ), $footer_defer );
+	}
+);
+
+// The HTML preloads its two body weights; keep that.
+add_action(
+	'wp_head',
+	function () {
+		foreach ( array( 'Regular', 'Light' ) as $weight ) {
+			printf( '<link rel="preload" href="%s" as="font" type="font/otf" crossorigin>' . "\n", esc_url( get_theme_file_uri( "assets/fonts/NeueMontreal-{$weight}.otf" ) ) );
+		}
+		echo "<script>document.documentElement.classList.add('js');</script>\n";
+	},
+	2
+);
+
+/**
+ * Load Swiper and the shared rail initializer. Call from a template that renders a rail with 2+ items.
+ */
+function atmocare_enqueue_rails(): void {
+	wp_enqueue_style( 'swiper' );
+	wp_enqueue_script( 'atmocare-rails' );
+}

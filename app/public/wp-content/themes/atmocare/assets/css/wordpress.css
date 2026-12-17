@@ -1,0 +1,17 @@
+/* WordPress-only additions. Everything visual comes from style.css (the approved HTML stylesheet). */
+
+/* Admin bar: keep the sticky header below it. */
+.admin-bar .site-header { top: var(--wp-admin--admin-bar--height, 0px); }
+
+/* Editor-generated content inside template-owned containers (Document 07, Section 15). */
+.entry-content > * + * { margin-block-start: 1em; }
+.entry-content :where(h2, h3, h4) { line-height: 1.2; }
+.entry-content :where(ul, ol) { padding-inline-start: 1.25em; }
+.entry-content img { max-width: 100%; height: auto; }
+.entry-content a { text-decoration: underline; }
+
+/* Core alignment classes the editor can produce. */
+.alignleft { float: left; margin: 0 1.5em 1em 0; }
+.alignright { float: right; margin: 0 0 1em 1.5em; }
+.aligncenter { display: block; margin-inline: auto; }
+.screen-reader-text { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px); white-space: nowrap; }

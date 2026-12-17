@@ -1,0 +1,71 @@
+<?php
+/**
+ * Menu data for templates. Menus are rendered with the approved HTML markup instead of wp_nav_menu()'s
+ * default list classes, so the existing CSS applies unchanged.
+ *
+ * @package Atmocare
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Top-level items of the menu assigned to a location, with current-page state resolved.
+ *
+ * @param string $location Theme menu location.
+ * @return array<int, array{title:string,url:string,current:bool,target:string,classes:array}>
+ */
+function atmocare_menu_items( string $location ): array {
+	$locations = get_nav_menu_locations();
+	if ( empty( $locations[ $location ] ) ) {
+		return array();
+	}
+	$items = wp_get_nav_menu_items( $locations[ $location ], array( 'update_post_term_cache' => false ) );
+	if ( ! $items ) {
+		return array();
+	}
+	_wp_menu_item_classes_by_context( $items );
+	$items = apply_filters( 'wp_nav_menu_objects', $items, (object) array( 'theme_location' => $location ) );
+
+	$out = array();
+	foreach ( $items as $item ) {
+		if ( (int) $item->menu_item_parent ) {
+			continue; // These menus are flat in the approved design.
+		}
+		$out[] = array(
+			'title'   => (string) $item->title,
+			'url'     => (string) $item->url,
+			'current' => in_array( 'current-menu-item', (array) $item->classes, true ),
+			'target'  => '_blank' === $item->target ? '_blank' : '',
+			'classes' => array_filter( (array) $item->classes ),
+		);
+	}
+	return $out;
+}
+
+/**
+ * Print one <a> for a menu item (escaped).
+ *
+ * @param array $item From atmocare_menu_items().
+ */
+function atmocare_menu_link( array $item ): void {
+	printf(
+		'<a href="%s"%s%s>%s</a>',
+		esc_url( $item['url'] ),
+		$item['current'] ? ' aria-current="page"' : '',
+		'_blank' === $item['target'] ? ' target="_blank" rel="noopener"' : '',
+		esc_html( $item['title'] )
+	);
+}
+
+/**
+ * Print a menu as <li><a></a></li> items.
+ *
+ * @param string $location Theme menu location.
+ */
+function atmocare_menu_list( string $location ): void {
+	foreach ( atmocare_menu_items( $location ) as $item ) {
+		echo '<li>';
+		atmocare_menu_link( $item );
+		echo '</li>';
+	}
+}

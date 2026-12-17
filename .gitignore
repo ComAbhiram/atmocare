@@ -43,3 +43,7 @@ Thumbs.db
 /.collaboration/prompts/*
 !/.collaboration/prompts/_rules.md
 /.collaboration/runs-*.out
+# Fallback scheduler runtime state
+/.collaboration/fallback.env
+/.collaboration/queue/fallback.log
+/.collaboration/queue/running/

@@ -30,7 +30,7 @@ A pending decision pauses only the module that depends on it. Everything else co
 | Video testimonials | Names, roles and photos imported from the approved HTML (owner decision 2026-12-17) | None |
 | Home "Best Sellers" and "Featured" | Show the approved HTML picks (owner decision 2026-12-17) | Change in Home page fields when wanted |
 | 43 products had no spreadsheet price | Published at a placeholder price of AED 1, flagged `_atmocare_placeholder_price` (owner decision 2026-12-17). LAUNCH GATE: replace every placeholder price | Supply real prices |
-| Drafts kept: Armani, Reed Diffusers (probable duplicates of Armani Opulenza / Reed Diffuser), Bloom, Splendor (priced, but no product images) | Draft | Confirm duplicates; supply images |
+| Drafts kept: Armani and Reed Diffusers (spreadsheet rows matched to the HTML pages Armani Opulenza and Reed Diffuser by similar name only), Bloom and Splendor (priced, but no product images) | Draft | Confirm the two name matches; supply images |
 | "Save N%" figure | Calculated from regular and sale prices, rounded down (e.g. 28.65% shows as 28%) | None; kept as default |
 
 ## Deferred future integrations (out of current scope)
@@ -47,4 +47,4 @@ Credentials for these are never stored in the repo, docs, Graphify, memory or lo
 - Replace the temporary shipping zone and enable the approved tax setup.
 - Remove development `noindex` (`blog_public`) only at launch with approval.
 - Configure SMTP for production email.
-- Replace all AED 1 placeholder prices (`wp post list --post_type=product --meta_key=_atmocare_placeholder_price`).
+- Replace all AED 1 placeholder prices. `bash scripts/wp.sh eval-file scripts/check-launch.php` must pass (it fails while any remain) and refreshes `docs/CATALOGUE_GAPS.md`.

@@ -62,10 +62,35 @@ Exact five-hour and weekly allowance percentages are not available through a sup
 
 Prompts for Astra: task, acceptance criteria, exact file paths and the few standards excerpts that apply. Never the project history. `prompts/_rules.md` is added automatically.
 
-## Fallback when Claude is unavailable (assessment, not implemented)
+## Fallback when Claude is unavailable (`scripts/fallback.sh`, approved 2026-12-17)
 
-Feasible without a third model or API billing, but only for work that is already fully specified:
-- A Windows Task Scheduler job (or a manual `scripts/astra.sh run`) could start the next **ready** package from `TASK_BOARD.md` in its own worktree, using an approved prompt file written by Claude in advance.
-- Safe because: ownership and allowed paths are in the prompt; the worktree isolates changes; the runner's budget, gate and lock still apply; Astra never merges, pushes or touches pending decisions; Claude reviews and merges when it returns.
-- Limits: nothing decides *what* to do next except the pre-written queue, so it only helps for queued packages; a scheduled job also uses the Codex allowance while nobody is watching.
-- Proposed minimal form: a `queue/` folder of approved prompt files plus a 20-line script that runs the first one when Claude's state file says unavailable. Not built: needs owner approval.
+Deterministic scheduler, no AI. Disabled by default. Astra runs only prepared, approved tasks from `queue/ready/` while Claude is unavailable; Claude reviews and merges everything.
+
+| Situation | What happens |
+|---|---|
+| Astra unavailable | Claude continues (runner exit 75) |
+| Claude unavailable | With fallback enabled, the next ready task whose dependencies are done runs in its own worktree `worktrees/fb-<id>` on branch `fallback/<id>` |
+| Both unavailable | Nothing is called; queue and branches stay as they are |
+| Astra allowance back | Next tick runs the next task (budget permitting) |
+
+Claude counts as unavailable when marked (`claude-limited`) or when its session transcripts for this project have not changed for 20 minutes. That is an idle signal: it cannot tell a usage limit from Claude simply not being used, so only approved, independent tasks are queued.
+
+Limits come from `mode.env` and are shared with Claude's own Astra calls (economy: 2 runs per rolling 5 h, 1 at a time, effort medium). The budget is a safeguard, not a measure of the real allowance. A real usage-limit error blocks all calls until the reported reset; failed tasks are never retried automatically.
+
+Controls (run from the project folder in Git Bash, or in Claude Code as `! bash scripts/fallback.sh <command>`):
+
+| Command | Effect |
+|---|---|
+| `enable` / `disable` | allow / forbid fallback runs |
+| `start` / `stop` | start / stop the hidden background loop (checks every 10 min). `stop` also ends a running task and returns it to `ready`; partial work stays in its worktree |
+| `pause` / `resume` | hold / release the queue |
+| `claude-limited [minutes]` / `claude-back` | mark Claude unavailable / available by hand |
+| `status` | states, queue, background loop |
+
+The loop is a normal process for this project only: it ends at sign-out or reboot. No startup task or service exists.
+
+Queue: `queue/TEMPLATE.md` lists the required sections; tasks missing one, or without `Approved: yes`, are skipped. Each task's `Files:` list is enforced: changes outside it send the task to `failed/` (work kept on its branch, never merged). Moving a file from `ready/` to `running/` is the lock.
+
+Recovery when Claude returns: `bash scripts/fallback.sh status`, then for each task in `review/`: `git diff main...fallback/<id>`, run the task's tests, merge or fix, run any importer, then `bash scripts/fallback.sh done <id>`. Remove the worktree with `git worktree remove .collaboration/worktrees/fb-<id>` once merged. This step is manual: Claude does it at the start of its next session.
+
+Self-test (simulated Astra and Claude, temporary repo, no model calls): `bash scripts/test-fallback.sh` (18 checks).

@@ -5,8 +5,9 @@ Open this project from `D:\wp sites\atmocare` (Local by Flywheel site root). Git
 ## Session start
 1. Confirm the Caveman and Ponytail banners (global `~/.claude/CLAUDE.md`, Section 0).
 2. Read `docs/PROJECT_STATUS.md` (current state and exact next step), then `.collaboration/TASK_BOARD.md` and `.collaboration/COLLABORATION_STATUS.md`.
-3. Query Graphify (`graphify-out/`) before broad exploration once the graph exists.
-4. Standards library: `D:\Claude-Engineering\Website-Engineering-System\` — load only the standards for the current phase (selection is in `docs/IMPLEMENTATION_PLAN.md`, "Standards by phase"). The same rule summary Astra uses is in `AGENTS.md`.
+3. Run `bash scripts/fallback.sh status`. If anything is in `review/` or `failed/`, recover it first (procedure in `.collaboration/README.md`, "Fallback"). Collaboration mode is in `.collaboration/mode.env` (default economy). Before stopping work, keep at least one approved task in `.collaboration/queue/ready/`.
+4. Query Graphify (`graphify-out/`) before broad exploration once the graph exists.
+5. Standards library: `D:\Claude-Engineering\Website-Engineering-System\` — load only the standards for the current phase (selection is in `docs/IMPLEMENTATION_PLAN.md`, "Standards by phase"). The same rule summary Astra uses is in `AGENTS.md`.
 
 ## Layout
 - `app/public/` — WordPress (Local). Theme: `app/public/wp-content/themes/atmocare/`. Core, uploads and `wp-config.php` are not in Git.

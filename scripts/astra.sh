@@ -128,9 +128,12 @@ case "$cmd" in
   cancel)
     [ $# -eq 1 ] || die "cancel <task-id>"; d="$RUNS/$1"
     [ -f "$d/pid" ] || { echo "astra.sh: task $1 is not running"; exit 1; }
+    pid="$(cat "$d/pid" 2>/dev/null)"; winpid="$(cat "$d/winpid" 2>/dev/null)"
     touch "$d/cancelled"
-    if [ -f "$d/winpid" ]; then taskkill //PID "$(cat "$d/winpid")" //T //F >/dev/null 2>&1; fi
-    kill "$(cat "$d/pid")" 2>/dev/null; echo "astra.sh: cancel sent to task $1" ;;
+    # taskkill /T ends the whole Windows process tree (node wrapper + native codex.exe)
+    [ -n "$winpid" ] && taskkill //PID "$winpid" //T //F >/dev/null 2>&1
+    [ -n "$pid" ] && kill "$pid" 2>/dev/null
+    echo "astra.sh: cancel sent to task $1" ;;
   status)
     load_state; echo "state=$ASTRA_STATE reset=$( [ "$RESET_AT" -gt 0 ] && iso "$RESET_AT" || echo none) reason=${REASON:-}"
     for d in "$RUNS"/*/; do [ -d "$d" ] || continue; t=$(basename "$d")

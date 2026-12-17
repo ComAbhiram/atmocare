@@ -31,6 +31,8 @@ A pending decision pauses only the module that depends on it. Everything else co
 | Home "Best Sellers" and "Featured" | Show the approved HTML picks (owner decision 2026-12-17) | Change in Home page fields when wanted |
 | 43 products had no spreadsheet price | Published at a placeholder price of AED 1, flagged `_atmocare_placeholder_price` (owner decision 2026-12-17). LAUNCH GATE: replace every placeholder price | Supply real prices |
 | Drafts kept: Armani and Reed Diffusers (spreadsheet rows matched to the HTML pages Armani Opulenza and Reed Diffuser by similar name only), Bloom and Splendor (priced, but no product images) | Draft | Confirm the two name matches; supply images |
+| Landline differs: contact page +971 4 591 7113, footer +971 4 256 52 44 (both from the approved HTML) | Each kept as in its page | Confirm the correct landline |
+| Contact form recipient | Site admin email until set (Contact page > Enquiry form) | Supply the enquiry inbox; production needs SMTP for reliable delivery |
 | "Save N%" figure | Calculated from regular and sale prices, rounded down (e.g. 28.65% shows as 28%) | None; kept as default |
 
 ## Deferred future integrations (out of current scope)

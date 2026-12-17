@@ -4,7 +4,7 @@
 HTML → WordPress + WooCommerce conversion of the approved Atmocare site. Local site root `D:\wp sites\atmocare` (Local by Flywheel, `http://atmocare.local`), repo `ComAbhiram/atmocare` (local commits only, nothing pushed).
 
 ## Current phase
-Development, Phase 3a (pages) by Claude in Economy mode. WP-A (shop) and WP-B (single product) are integrated; their old worktrees are still on disk, verified safe to remove (owner has not yet approved deletion).
+Development by Claude in Economy mode. Pages and WP-C (cart, checkout, confirmation, emails, My Account) are built; remaining: 404, mega menu (mock-up first), Swiper/SmoothScroll completion, full QA. The wp-a / wp-b worktrees were removed after verification.
 
 ## Completed
 - 2026-12-17 Collaboration setup: repo, `CLAUDE.md`, `AGENTS.md`, `.collaboration/`, `scripts/astra.sh` runner (self-test 14/14).
@@ -16,19 +16,19 @@ Development, Phase 3a (pages) by Claude in Economy mode. WP-A (shop) and WP-B (s
 
 - 2026-12-17 WP-A / WP-B integrated (d7837c3); AED 1 placeholder prices with launch gate `scripts/check-launch.php` and report `docs/CATALOGUE_GAPS.md`.
 - 2026-12-17 Economy mode, budget and fallback scheduler (`scripts/fallback.sh`, limit-only trigger, loop running for this project).
-- 2026-12-17 Pages: Home, Shop, Product, Blog, About (803eb8e), Clients (0822447), Contact with enquiry form handler (835593b).
+- 2026-12-17 Pages: Home, Shop, Product, Blog, About (803eb8e), Clients (0822447), Contact with enquiry form handler (835593b), server CAPTCHA and stored enquiries for shop managers/admins only (16cbed3), policy pages with TOC, marked provisional (f736fa0), Scent Contracting + project page (c1ae8d6).
+- 2026-12-17 WP-C: side cart on the Store API (f07fc6e); cart page (240953e); COD checkout, order confirmation, failed-order view, branded order emails (1609c98); My Account styled (8ab6ff7). Verified: guest and logged-in COD orders, ship-to-different-address, required-field and terms validation, customer + admin emails in Mailpit, register / address edit / password reset / logout, no horizontal overflow at 375 px. Test orders were cancelled and the test customer deleted.
 
 ## In progress
-- Phase 3a: legal template with table of contents (privacy, terms, shipping, refunds), Scent Contracting page. 404 is queued for Astra (`.collaboration/queue/ready/p3a-404.md`).
+- 404 page (queued for Astra as `p3a-404`; Claude builds it if Astra stays unavailable; its importer must not reuse number 09).
 
 ## Pending
-- WP-C (cart, drawer, COD checkout, emails, My Account) after WP-A/B are integrated.
 - Mega menu data layer + mock-up for approval.
 - Backup restore test; Graphify initialisation; QA (Playwright, browsers, COD journeys); code review.
 - Open owner decisions and launch gates: `docs/PENDING_DECISIONS.md`.
 
 ## Next session — exact starting point
-`bash scripts/fallback.sh status` (recover anything in review/ or failed/), then build `page-templates/legal.php` (pages 3, 20, 21, 22 already point to it), then Scent Contracting, then WP-C per `.collaboration/TASK_BOARD.md`.
+`bash scripts/fallback.sh status` (recover anything in review/ or failed/), then the 404 page, then the mega menu mock-up for owner approval, then Swiper/SmoothScroll completion, then full QA and the Section 24 report.
 
 ## Memory / graph
 Repo docs are the durable memory. Graphify to be initialised now that the theme foundation exists (`graphify-out/`, git-ignored).

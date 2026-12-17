@@ -7,14 +7,18 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$atmocare_pid = $args['post_id'] ?? false;
+$atmocare_pid    = $args['post_id'] ?? false;
+$atmocare_quotes = ! empty( $args['quotes_only'] ); // Clients page: written quotes only, with the page's own heading ("testi_*").
 if ( ! atmocare_is_visible( 'testimonials_visible', $atmocare_pid ) ) {
 	return;
 }
 $atmocare_tiles = array_filter(
 	(array) atmocare_field( 'testimonials_tiles', 'option' ),
-	function ( $t ) {
+	function ( $t ) use ( $atmocare_quotes ) {
 		$type = $t['type'] ?? 'quote';
+		if ( $atmocare_quotes && 'quote' !== $type ) {
+			return false;
+		}
 		return 'quote' === $type ? ! empty( $t['quote'] ) : ( atmocare_image_id( $t['image'] ?? 0 ) || ( 'video' === $type && ! empty( $t['video'] ) ) );
 	}
 );
@@ -38,8 +42,11 @@ $atmocare_by = function ( array $t, bool $quote ): string {
 };
 $atmocare_photo_n = 0;
 ?>
-<section class="section" id="testimonials" aria-labelledby="testimonials-title">
+<section class="section" id="<?php echo $atmocare_quotes ? 'client-testimonials' : 'testimonials'; ?>" aria-labelledby="testimonials-title">
 	<div class="container">
+		<?php if ( $atmocare_quotes ) : ?>
+			<?php atmocare_section_heading( 'testi', 'testimonials-title', 'section-heading--center reveal', $atmocare_pid ); ?>
+		<?php else : ?>
 		<div class="testi-head reveal">
 			<?php
 			$atmocare_eyebrow = atmocare_text( 'testimonials_eyebrow', 'option' );
@@ -55,6 +62,7 @@ $atmocare_photo_n = 0;
 				<p class="testi-head__text"><?php echo esc_html( $atmocare_text ); ?></p>
 			<?php endif; ?>
 		</div>
+		<?php endif; ?>
 	</div>
 
 	<div class="testi-reel reveal" data-testi>

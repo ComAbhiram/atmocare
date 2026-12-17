@@ -33,3 +33,7 @@ add_filter(
 remove_action( 'woocommerce_before_main_content', 'woocommerce_output_content_wrapper', 10 );
 remove_action( 'woocommerce_after_main_content', 'woocommerce_output_content_wrapper_end', 10 );
 remove_action( 'woocommerce_sidebar', 'woocommerce_get_sidebar', 10 );
+
+// Prices read "AED 1,050" as in the approved HTML: Latin currency code, and no ".00" on whole amounts.
+add_filter( 'woocommerce_currency_symbol', fn( $symbol, $currency ) => 'AED' === $currency ? 'AED' : $symbol, 10, 2 );
+add_filter( 'woocommerce_price_trim_zeros', '__return_true' );

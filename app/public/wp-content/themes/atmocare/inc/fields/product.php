@@ -1,0 +1,122 @@
+<?php
+/**
+ * Store field groups: product details (fragrance notes, specifications, badge), colour swatches,
+ * product-category banners and fragrance-family tile images.
+ *
+ * Contract for templates (WP-B renders these; each section and its heading render only when it has rows):
+ *   fragrance_top / fragrance_heart / fragrance_base : repeater of { note_name (text), note_image (image ID) }
+ *   specifications                                   : repeater of { spec_label (text), spec_value (text) }
+ *   product_subtitle                                 : text line shown above the title and on cards
+ *   product_badge                                    : '' | 'new' | 'bestseller'  (Sale comes from the sale price)
+ *   swatch_hex (pa_colour term)                      : '#RRGGBB'
+ *   banner_image, intro (product_cat term)           : shop hero image ID, intro text
+ *   tile_image (pa_fragrance-family term)            : filter tile image ID
+ *
+ * @package Atmocare
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+$g = 'product';
+
+$atmocare_note_rows = function ( string $tier, string $label ) use ( $g ): array {
+	return atmocare_f(
+		$g,
+		'repeater',
+		"fragrance_{$tier}",
+		$label,
+		array(
+			'layout'       => 'table',
+			'button_label' => __( 'Add note', 'atmocare' ),
+			'max'          => 12,
+			'sub_fields'   => array(
+				atmocare_f( "{$g}_{$tier}", 'text', 'note_name', __( 'Note', 'atmocare' ), array( 'required' => 1 ) ),
+				atmocare_f_image( "{$g}_{$tier}", 'note_image', __( 'Image', 'atmocare' ), __( 'Recommended 320 × 320 px (1:1), minimum 160 px. JPEG or WebP under 60 KB. Shown as a small round thumbnail; keep the ingredient centred. Optional: without an image the note shows its name only.', 'atmocare' ) ),
+			),
+		)
+	);
+};
+
+acf_add_local_field_group(
+	array(
+		'key'      => 'group_atmo_product',
+		'title'    => __( 'Product details', 'atmocare' ),
+		'location' => array( array( array( 'param' => 'post_type', 'operator' => '==', 'value' => 'product' ) ) ),
+		'position' => 'normal',
+		'fields'   => array(
+			atmocare_f( $g, 'text', 'product_subtitle', __( 'Product line', 'atmocare' ), array( 'instructions' => __( 'Short line above the product name and on product cards, e.g. "Scent Diffuser · Medium Area". Leave empty to hide it.', 'atmocare' ) ) ),
+			atmocare_f(
+				$g,
+				'select',
+				'product_badge',
+				__( 'Badge', 'atmocare' ),
+				array(
+					'choices'      => array(
+						''           => __( 'None', 'atmocare' ),
+						'new'        => __( 'New', 'atmocare' ),
+						'bestseller' => __( 'Bestseller', 'atmocare' ),
+					),
+					'allow_null'   => 0,
+					'instructions' => __( 'The Sale badge appears automatically when a sale price is set.', 'atmocare' ),
+				)
+			),
+			atmocare_f_tab( $g, 'notes', __( 'Fragrance Notes', 'atmocare' ) ),
+			atmocare_f( $g, 'message', 'notes_help', '', array( 'message' => __( 'Optional. Leave all three lists empty and the Fragrance Notes section, including its heading, is not shown on the product page. An empty list (e.g. no Base Notes) hides only that list.', 'atmocare' ) ) ),
+			$atmocare_note_rows( 'top', __( 'Top notes', 'atmocare' ) ),
+			$atmocare_note_rows( 'heart', __( 'Heart notes', 'atmocare' ) ),
+			$atmocare_note_rows( 'base', __( 'Base notes', 'atmocare' ) ),
+			atmocare_f_tab( $g, 'specs', __( 'Specifications', 'atmocare' ) ),
+			atmocare_f(
+				$g,
+				'repeater',
+				'specifications',
+				__( 'Specifications', 'atmocare' ),
+				array(
+					'layout'       => 'table',
+					'button_label' => __( 'Add specification', 'atmocare' ),
+					'max'          => 30,
+					'instructions' => __( 'Optional. With no rows the Specifications section and its tab are not shown.', 'atmocare' ),
+					'sub_fields'   => array(
+						atmocare_f( "{$g}_spec", 'text', 'spec_label', __( 'Label', 'atmocare' ), array( 'required' => 1 ) ),
+						atmocare_f( "{$g}_spec", 'text', 'spec_value', __( 'Value', 'atmocare' ), array( 'required' => 1 ) ),
+					),
+				)
+			),
+		),
+	)
+);
+
+acf_add_local_field_group(
+	array(
+		'key'      => 'group_atmo_colour_term',
+		'title'    => __( 'Swatch', 'atmocare' ),
+		'location' => array( array( array( 'param' => 'taxonomy', 'operator' => '==', 'value' => 'pa_colour' ) ) ),
+		'fields'   => array(
+			atmocare_f( 'colour', 'color_picker', 'swatch_hex', __( 'Swatch colour', 'atmocare' ), array( 'instructions' => __( 'Colour of the round swatch on product pages.', 'atmocare' ) ) ),
+		),
+	)
+);
+
+acf_add_local_field_group(
+	array(
+		'key'      => 'group_atmo_product_cat',
+		'title'    => __( 'Category page', 'atmocare' ),
+		'location' => array( array( array( 'param' => 'taxonomy', 'operator' => '==', 'value' => 'product_cat' ) ) ),
+		'fields'   => array(
+			atmocare_f_image( 'pcat', 'banner_image', __( 'Banner image', 'atmocare' ), __( 'Recommended 2560 × 800 px (16:5), minimum 1600 px wide. JPEG or WebP under 350 KB. Shown full width at the top of this category; the sides crop on phones, so keep the subject in the centre.', 'atmocare' ) ),
+			atmocare_f( 'pcat', 'textarea', 'intro', __( 'Category introduction', 'atmocare' ), array( 'rows' => 6, 'new_lines' => 'wpautop', 'instructions' => __( 'Shown below the product grid. Separate paragraphs with an empty line.', 'atmocare' ) ) ),
+			atmocare_f_image( 'pcat', 'menu_image', __( 'Menu image', 'atmocare' ), __( 'Recommended 800 × 600 px (4:3). Shown in the Categories menu next to this category.', 'atmocare' ) ),
+		),
+	)
+);
+
+acf_add_local_field_group(
+	array(
+		'key'      => 'group_atmo_family_term',
+		'title'    => __( 'Filter tile', 'atmocare' ),
+		'location' => array( array( array( 'param' => 'taxonomy', 'operator' => '==', 'value' => 'pa_fragrance-family' ) ) ),
+		'fields'   => array(
+			atmocare_f_image( 'family', 'tile_image', __( 'Tile image', 'atmocare' ), __( 'Recommended 240 × 240 px (1:1), JPEG or WebP under 40 KB. Shown as the small picture tile in the shop filter.', 'atmocare' ) ),
+		),
+	)
+);

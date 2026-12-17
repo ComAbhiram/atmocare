@@ -1,0 +1,4168 @@
+{
+ "sheet_headers": [
+  "Sr No",
+  "Product ID / SKU",
+  "Product Name",
+  "Category",
+  "Product Type",
+  "Coverage",
+  "Usage/Space",
+  "Regular Price (AED)",
+  "Sale Price (AED)",
+  "Discount %",
+  "Badge",
+  "Short Description",
+  "Key Features",
+  "Technical Specifications",
+  "Colour Varients",
+  "Stock Status",
+  "Image File Name"
+ ],
+ "sheet": [
+  {
+   "Sr No": "1",
+   "Product Name": "Spark Pro",
+   "Category": "Scent Solutions",
+   "Product Type": "Scent Diffusers",
+   "Coverage": "Medium Area",
+   "Regular Price (AED)": "1099",
+   "Sale Price (AED)": "899",
+   "Discount %": "0.18198362147406733",
+   "Badge": "New",
+   "_row": 2,
+   "_match": "",
+   "_html": ""
+  },
+  {
+   "Sr No": "2",
+   "Product Name": "Spark",
+   "Category": "Scent Solutions",
+   "Product Type": "Scent Diffusers",
+   "Coverage": "Small Area",
+   "Regular Price (AED)": "599",
+   "Sale Price (AED)": "449",
+   "Discount %": "0.25041736227045075",
+   "Badge": "New",
+   "_row": 3,
+   "_match": "",
+   "_html": ""
+  },
+  {
+   "Sr No": "3",
+   "Product Name": "Glimmer",
+   "Category": "Scent Solutions",
+   "Product Type": "Scent Diffusers",
+   "Coverage": "Small Area",
+   "Regular Price (AED)": "349",
+   "Sale Price (AED)": "249",
+   "Discount %": "0.28653295128939826",
+   "Badge": "New",
+   "_row": 4,
+   "_match": "exact",
+   "_html": "product-glimmer.html"
+  },
+  {
+   "Sr No": "4",
+   "Product Name": "Aura",
+   "Category": "Scent Solutions",
+   "Product Type": "Scent Diffusers",
+   "Coverage": "Small Area",
+   "Regular Price (AED)": "399",
+   "Sale Price (AED)": "299",
+   "Discount %": "0.25062656641604009",
+   "Badge": "New",
+   "_row": 5,
+   "_match": "exact",
+   "_html": "product-aura.html"
+  },
+  {
+   "Sr No": "5",
+   "Product Name": "Mistral Pro",
+   "Category": "Scent Solutions",
+   "Product Type": "Scent Diffusers",
+   "Coverage": "Large Area",
+   "Regular Price (AED)": "1499",
+   "Sale Price (AED)": "1199",
+   "Discount %": "0.20013342228152098",
+   "Badge": "New",
+   "_row": 6,
+   "_match": "",
+   "_html": ""
+  },
+  {
+   "Sr No": "6",
+   "Product Name": "Luxury Air",
+   "Category": "Aromatic Oils",
+   "Product Type": "Aromatic Oils",
+   "Coverage": "500ML",
+   "Regular Price (AED)": "249",
+   "Sale Price (AED)": "199",
+   "Discount %": "0.20080321285140568",
+   "_row": 7,
+   "_match": "exact",
+   "_html": "product-luxury-air.html"
+  },
+  {
+   "Sr No": "7",
+   "Product Name": "Crystal",
+   "Category": "Aromatic Oils",
+   "Product Type": "Aromatic Oils",
+   "Coverage": "500ML",
+   "Regular Price (AED)": "239",
+   "Sale Price (AED)": "189",
+   "Discount %": "0.20920502092050208",
+   "_row": 8,
+   "_match": "exact",
+   "_html": "product-crystal.html"
+  },
+  {
+   "Sr No": "8",
+   "Product Name": "Armani",
+   "Category": "Aromatic Oils",
+   "Product Type": "Aromatic Oils",
+   "Coverage": "500ML",
+   "Regular Price (AED)": "249",
+   "Sale Price (AED)": "209",
+   "Discount %": "0.1606425702811245",
+   "_row": 9,
+   "_match": "probable",
+   "_html": "product-armani-opulenza.html"
+  },
+  {
+   "Sr No": "9",
+   "Product Name": "Passion",
+   "Category": "Aromatic Oils",
+   "Product Type": "Aromatic Oils",
+   "Coverage": "500ML",
+   "Regular Price (AED)": "239",
+   "Sale Price (AED)": "189",
+   "Discount %": "0.20920502092050208",
+   "_row": 10,
+   "_match": "exact",
+   "_html": "product-passion.html"
+  },
+  {
+   "Sr No": "10",
+   "Product Name": "Splendor",
+   "Category": "Aromatic Oils",
+   "Product Type": "Aromatic Oils",
+   "Coverage": "500ML",
+   "Regular Price (AED)": "249",
+   "Sale Price (AED)": "199",
+   "Discount %": "0.20080321285140568",
+   "_row": 11,
+   "_match": "",
+   "_html": ""
+  },
+  {
+   "Sr No": "11",
+   "Product Name": "Reed Diffusers",
+   "Category": "Home Fragrance",
+   "Product Type": "Reeds",
+   "Coverage": "120ML",
+   "Regular Price (AED)": "75",
+   "Sale Price (AED)": "50",
+   "Discount %": "0.33333333333333337",
+   "_row": 12,
+   "_match": "probable",
+   "_html": "product-reed-diffuser.html"
+  },
+  {
+   "Sr No": "12",
+   "Product Name": "Aromatic Candles",
+   "Category": "Home Fragrance",
+   "Product Type": "Candles",
+   "Coverage": "100ML",
+   "_row": 13,
+   "_match": "exact",
+   "_html": "product-aromatic-candles.html"
+  },
+  {
+   "Sr No": "13",
+   "Product Name": "Fabric Spray",
+   "Category": "Home Fragrance",
+   "Product Type": "Fragrance Spray",
+   "_row": 14,
+   "_match": "",
+   "_html": ""
+  },
+  {
+   "Sr No": "14",
+   "Product Name": "Bloom",
+   "Category": "Car Fragrance",
+   "Product Type": "Scent Diffusers",
+   "Regular Price (AED)": "229",
+   "Sale Price (AED)": "179",
+   "Discount %": "0.21834061135371174",
+   "_row": 15,
+   "_match": "",
+   "_html": ""
+  },
+  {
+   "Sr No": "15",
+   "Product Name": "Car Mist",
+   "Category": "Car Fragrance",
+   "Product Type": "Fragrance Spray",
+   "_row": 16,
+   "_match": "",
+   "_html": ""
+  },
+  {
+   "Sr No": "16",
+   "Product Name": "Perfumes",
+   "Category": "Perfumes",
+   "Product Type": "Perfumes",
+   "_row": 17,
+   "_match": "",
+   "_html": ""
+  }
+ ],
+ "html": [
+  {
+   "file": "product-ambri-fierce.html",
+   "slug": "ambri-fierce",
+   "name": "Ambri Fierce",
+   "category": "Aromatic Oils",
+   "type_line": "Aromatic Oil · Arabic",
+   "tagline": "",
+   "description": [
+    "\"Ambri Fierce\" Aromatic Oil is a captivating and empowering fragrance that exudes strength and confidence. Inspired by the essence of amber and its warm, rich, and mysterious qualities, this aromatic oil is designed to awaken your senses and make a statement.This unique combination creates a fragrance that is both bold and inviting, leaving a lasting impression wherever it is worn or diffused."
+   ],
+   "mock_price_now": 195.0,
+   "mock_price_was": null,
+   "badges": [],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/ambri-fierce-arabic.webp",
+     "alt": "AMBRI FIERCE aromatic oil bottle",
+     "colour": ""
+    }
+   ],
+   "notes": {
+    "top": [
+     {
+      "name": "Bergamot",
+      "image": "assets/img/notes/bergamot.webp"
+     },
+     {
+      "name": "Lemon",
+      "image": "assets/img/notes/lemon.webp"
+     },
+     {
+      "name": "Cardamom",
+      "image": "assets/img/notes/cardamom.webp"
+     },
+     {
+      "name": "Black Pepper",
+      "image": "assets/img/notes/black-pepper.webp"
+     }
+    ],
+    "heart": [
+     {
+      "name": "Jasmine",
+      "image": "assets/img/notes/jasmine.webp"
+     },
+     {
+      "name": "Rose",
+      "image": "assets/img/notes/rose.webp"
+     },
+     {
+      "name": "Geranium",
+      "image": "assets/img/notes/geranium.webp"
+     },
+     {
+      "name": "Nut Meg",
+      "image": "assets/img/notes/nutmeg.webp"
+     }
+    ],
+    "base": [
+     {
+      "name": "Amber",
+      "image": "assets/img/notes/amber.webp"
+     },
+     {
+      "name": "Cedar Wood",
+      "image": "assets/img/notes/cedarwood.webp"
+     },
+     {
+      "name": "Vetiver",
+      "image": "assets/img/notes/vetiver.webp"
+     },
+     {
+      "name": "Leather",
+      "image": "assets/img/notes/leather.webp"
+     },
+     {
+      "name": "Musk",
+      "image": "assets/img/notes/musk.webp"
+     }
+    ]
+   },
+   "specs": [],
+   "shop": {
+    "category": "oils",
+    "price": "195",
+    "new": "false",
+    "name": "Ambri Fierce",
+    "order": "27",
+    "collection": "arabic",
+    "best": "false",
+    "sale": "false"
+   }
+  },
+  {
+   "file": "product-armani-opulenza.html",
+   "slug": "armani-opulenza",
+   "name": "Armani Opulenza",
+   "category": "Aromatic Oils",
+   "type_line": "Aromatic Oil · Luxurious",
+   "tagline": "",
+   "description": [
+    "Armani aromatic oils, inspired by the renowned Italian fashion house, embody the essence of luxury, sophistication, and timeless elegance. \"Armani Opulenza\" a fragrance oil that encapsulates the epitome of opulence and refinement. With every encounter, it unveils a symphony of captivating notes that evoke a sense of elevated allure and timeless style."
+   ],
+   "mock_price_now": 185.0,
+   "mock_price_was": null,
+   "badges": [],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/armani-opulenza-luxurious.webp",
+     "alt": "ARMANI OPULENZA aromatic oil bottle",
+     "colour": ""
+    }
+   ],
+   "notes": {
+    "top": [
+     {
+      "name": "Calabrian Bergamot",
+      "image": "assets/img/notes/calabrian-bergamot.webp"
+     },
+     {
+      "name": "Green Tangerine",
+      "image": "assets/img/notes/green-tangerine.webp"
+     },
+     {
+      "name": "Neroli",
+      "image": "assets/img/notes/neroli.webp"
+     },
+     {
+      "name": "Lemon",
+      "image": "assets/img/notes/lemon.webp"
+     }
+    ],
+    "heart": [
+     {
+      "name": "Jasmine",
+      "image": "assets/img/notes/jasmine.webp"
+     },
+     {
+      "name": "Sea Notes",
+      "image": "assets/img/notes/aquatic-notes.webp"
+     },
+     {
+      "name": "Cyclamen",
+      "image": "assets/img/notes/cyclamen.webp"
+     },
+     {
+      "name": "Persimmon",
+      "image": "assets/img/notes/persimmon.webp"
+     }
+    ],
+    "base": [
+     {
+      "name": "White Musk",
+      "image": "assets/img/notes/white-musk.webp"
+     },
+     {
+      "name": "Cedarwood",
+      "image": "assets/img/notes/cedarwood.webp"
+     },
+     {
+      "name": "Amber",
+      "image": "assets/img/notes/amber.webp"
+     },
+     {
+      "name": "Patchouli",
+      "image": "assets/img/notes/patchouli.webp"
+     }
+    ]
+   },
+   "specs": [],
+   "shop": {
+    "category": "oils",
+    "price": "185",
+    "new": "false",
+    "name": "Armani Opulenza",
+    "order": "14",
+    "collection": "luxurious",
+    "best": "false",
+    "sale": "false"
+   }
+  },
+  {
+   "file": "product-aroma-pro.html",
+   "slug": "aroma-pro",
+   "name": "Aroma Pro",
+   "category": "Scent Solutions",
+   "type_line": "Commercial Diffuser · Large Area",
+   "tagline": "“Transform Your Commercial Spaces in to Aromatic Retreats with Our Powerful Aroma Pro”",
+   "description": [
+    "\"Large Area Commercial Scent Diffuser\" is a specialized device designed to efficiently disperse fragrances in expansive spaces, covering substantial square footage. By incorporating fragrance strategically, businesses and venue managers can create a positive and memorable environment that contributes to the overall experience of visitors and guests."
+   ],
+   "mock_price_now": 4200.0,
+   "mock_price_was": 4950.0,
+   "badges": [
+    "New"
+   ],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/aroma-pro-large-area-commercial-scent-diffuser-1.webp",
+     "alt": "Aroma Pro commercial diffuser, view 1",
+     "colour": ""
+    },
+    {
+     "src": "assets/img/products/pd/aroma-pro-large-area-commercial-scent-diffuser-2.webp",
+     "alt": "Aroma Pro commercial diffuser, view 2",
+     "colour": ""
+    },
+    {
+     "src": "assets/img/products/pd/aroma-pro-large-area-commercial-scent-diffuser-3.webp",
+     "alt": "Aroma Pro commercial diffuser, view 3",
+     "colour": ""
+    }
+   ],
+   "notes": {},
+   "specs": [
+    {
+     "label": "Color",
+     "value": "Black"
+    },
+    {
+     "label": "Product Size",
+     "value": "W242 × D200 × H161mm"
+    },
+    {
+     "label": "Package Size",
+     "value": "W285 × D255 × H243mm"
+    },
+    {
+     "label": "Power",
+     "value": "17W*2"
+    },
+    {
+     "label": "Noise Level",
+     "value": "<50dba"
+    },
+    {
+     "label": "Net Weight",
+     "value": "4.6 kg"
+    },
+    {
+     "label": "Gross Weight",
+     "value": "6.2 kg"
+    },
+    {
+     "label": "Suitable Coverage",
+     "value": "10000m³ / 3200m² / 32000 sqft"
+    },
+    {
+     "label": "Oil Consumption",
+     "value": "Each Head 4 ml/h±15%"
+    },
+    {
+     "label": "Voltage",
+     "value": "DC 12V"
+    },
+    {
+     "label": "Installation",
+     "value": "Free Standing, HVAC Connecting"
+    },
+    {
+     "label": "Bottle Capacity",
+     "value": "2 × 500ml Aluminium Bottle or 2 × 1L Aluminium Bottle"
+    },
+    {
+     "label": "Material Design",
+     "value": "Metal Housing"
+    }
+   ],
+   "shop": {
+    "category": "diffusers",
+    "price": "4200",
+    "new": "true",
+    "name": "Aroma Pro",
+    "order": "8",
+    "coverage": "large lobby",
+    "usage": "commercial",
+    "best": "false",
+    "sale": "true"
+   }
+  },
+  {
+   "file": "product-aromatic-candles.html",
+   "slug": "aromatic-candles",
+   "name": "Aromatic Candles",
+   "category": "Scent Solutions",
+   "type_line": "Home Scent · Eco Friendly",
+   "tagline": "",
+   "description": [
+    "\"Aromatic Candles\" can be enjoyed in various settings, including homes, offices, restaurants and spas. The primary characteristic of aromatic candles is their ability to release pleasing scents into the surrounding space when lit. Beyond their olfactory benefits, aromatic candles contribute to the ambiance of a space.",
+    "Do not leave unattended or within reach of children or pets."
+   ],
+   "mock_price_now": 95.0,
+   "mock_price_was": 125.0,
+   "badges": [],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/aromatic-candles-1.webp",
+     "alt": "Aromatic Candles home scent",
+     "colour": ""
+    }
+   ],
+   "notes": {},
+   "specs": [
+    {
+     "label": "Burn Time approximately",
+     "value": "35hrs/55hrs"
+    }
+   ],
+   "shop": {
+    "category": "diffusers",
+    "price": "95",
+    "new": "false",
+    "name": "Aromatic Candles",
+    "order": "10",
+    "usage": "home",
+    "best": "false",
+    "sale": "true"
+   }
+  },
+  {
+   "file": "product-aromax.html",
+   "slug": "aromax",
+   "name": "Aromax",
+   "category": "Scent Solutions",
+   "type_line": "Scent Diffuser · Medium Area",
+   "tagline": "“Discover a World of Aromas with Aromax”",
+   "description": [
+    "\"Medium Area Scent Diffuser\" is typically designed to be compact and versatile. They may come in various shapes and styles, with an emphasis on functionality and ease of placement within different types of interiors. Their versatility and balanced coverage make them suitable for a range of settings where a moderate but noticeable fragrance presence is desired."
+   ],
+   "mock_price_now": 890.0,
+   "mock_price_was": null,
+   "badges": [],
+   "colours": [
+    {
+     "name": "Black",
+     "key": "black",
+     "hex": "#16141A"
+    },
+    {
+     "name": "White",
+     "key": "white",
+     "hex": "#FFFFFF"
+    }
+   ],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/aromax-medium-area-scent-diffuser-1.webp",
+     "alt": "Aromax scent diffuser in white, view 1",
+     "colour": "white"
+    },
+    {
+     "src": "assets/img/products/pd/aromax-medium-area-scent-diffuser-2.webp",
+     "alt": "Aromax scent diffuser in black, view 2",
+     "colour": "black"
+    },
+    {
+     "src": "assets/img/products/pd/aromax-medium-area-scent-diffuser-3.webp",
+     "alt": "Aromax scent diffuser in white, view 3",
+     "colour": "white"
+    }
+   ],
+   "notes": {},
+   "specs": [
+    {
+     "label": "Installation",
+     "value": "Free Standing, HVAC Connecting, Wall mounted, Ceiling Installed"
+    },
+    {
+     "label": "Material Design",
+     "value": "Plastic Housing with Acrylic Customizable Front Board"
+    },
+    {
+     "label": "Product Size",
+     "value": "W310 × D112 × H218mm"
+    },
+    {
+     "label": "Package Size",
+     "value": "W330 × D210 × H345mm"
+    },
+    {
+     "label": "Net Weight",
+     "value": "2.38Kg"
+    },
+    {
+     "label": "Noise Level",
+     "value": "<50dBa"
+    },
+    {
+     "label": "Suitable Coverage",
+     "value": "2000m³ / 600m² / 6000sqft"
+    },
+    {
+     "label": "Consumption",
+     "value": "5ml/hr±15%"
+    },
+    {
+     "label": "Power",
+     "value": "17W"
+    },
+    {
+     "label": "Input Voltage",
+     "value": "DC12V"
+    },
+    {
+     "label": "Built-In Fan",
+     "value": "Yes"
+    },
+    {
+     "label": "Color",
+     "value": "Black/White"
+    },
+    {
+     "label": "Bottle Capacity",
+     "value": "750ml Pet Bottle"
+    }
+   ],
+   "shop": {
+    "category": "diffusers",
+    "price": "890",
+    "new": "false",
+    "name": "Aromax",
+    "order": "2",
+    "coverage": "medium",
+    "best": "false",
+    "sale": "false"
+   }
+  },
+  {
+   "file": "product-aura.html",
+   "slug": "aura",
+   "name": "Aura",
+   "category": "Scent Solutions",
+   "type_line": "Scent Diffuser · Car & Table Top",
+   "tagline": "“ Discover the Essence of Serenity on the Road with Aura”",
+   "description": [
+    "\"Car & Tabletop Diffusers\" are compact and portable devices designed to disperse fragrances in small spaces, such as cars or personal tabletop settings. Their compact designs make them versatile solutions for personalizing the atmosphere in various settings, whether on the road or in indoor spaces."
+   ],
+   "mock_price_now": 650.0,
+   "mock_price_was": null,
+   "badges": [],
+   "colours": [
+    {
+     "name": "Black",
+     "key": "black",
+     "hex": "#16141A"
+    },
+    {
+     "name": "White",
+     "key": "white",
+     "hex": "#FFFFFF"
+    }
+   ],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/aura-car-and-table-top-scent-diffuser-1.webp",
+     "alt": "Aura scent diffuser in black, view 1",
+     "colour": "black"
+    },
+    {
+     "src": "assets/img/products/pd/aura-car-and-table-top-scent-diffuser-2.webp",
+     "alt": "Aura scent diffuser in white, view 2",
+     "colour": "white"
+    },
+    {
+     "src": "assets/img/products/pd/aura-car-and-table-top-scent-diffuser-3.webp",
+     "alt": "Aura scent diffuser in white, view 3",
+     "colour": "white"
+    }
+   ],
+   "notes": {},
+   "specs": [
+    {
+     "label": "Color",
+     "value": "Black, White"
+    },
+    {
+     "label": "Product Size",
+     "value": "75 × 120mm"
+    },
+    {
+     "label": "Accessory",
+     "value": "5V Type C"
+    },
+    {
+     "label": "Net Weight",
+     "value": "0.23 kg"
+    },
+    {
+     "label": "Gross Weight",
+     "value": "0.45 kg"
+    },
+    {
+     "label": "Suitable Coverage",
+     "value": "10m² / 30m³"
+    },
+    {
+     "label": "Mist Output",
+     "value": "0.06g – 0.09g"
+    },
+    {
+     "label": "Voltage",
+     "value": "USB 5V"
+    },
+    {
+     "label": "Built-In Li-Battery",
+     "value": "2000mAh"
+    },
+    {
+     "label": "Installation",
+     "value": "Vehicle/Table Top"
+    },
+    {
+     "label": "Bottle Capacity",
+     "value": "5ml/10ml/15ml Glass Bottle"
+    },
+    {
+     "label": "Material Design",
+     "value": "ABS + PP"
+    }
+   ],
+   "shop": {
+    "category": "diffusers",
+    "price": "650",
+    "new": "false",
+    "name": "Aura",
+    "order": "9",
+    "usage": "car",
+    "best": "false",
+    "sale": "false"
+   }
+  },
+  {
+   "file": "product-blue-host.html",
+   "slug": "blue-host",
+   "name": "Blue Host",
+   "category": "Aromatic Oils",
+   "type_line": "Aromatic Oil · Aquatic",
+   "tagline": "",
+   "description": [
+    "\"Blue Host\" Aromatic oil is known for its sweet, floral and slightly earthy fragrance. The scent is often described as delicate, soothing and calming making it popular for aromatherapy for relaxation. It is associated with a sense of tranquility and its calming effects soothes the mind and body."
+   ],
+   "mock_price_now": 175.0,
+   "mock_price_was": null,
+   "badges": [],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/blue-host-aquatic.webp",
+     "alt": "BLUE HOST aromatic oil bottle",
+     "colour": ""
+    }
+   ],
+   "notes": {
+    "top": [
+     {
+      "name": "Bergamot",
+      "image": "assets/img/notes/bergamot.webp"
+     },
+     {
+      "name": "Lemon",
+      "image": "assets/img/notes/lemon.webp"
+     },
+     {
+      "name": "Citrus",
+      "image": "assets/img/notes/citrus.webp"
+     }
+    ],
+    "heart": [
+     {
+      "name": "Blue Lotus",
+      "image": "assets/img/notes/blue-lotus.webp"
+     },
+     {
+      "name": "Jasmine",
+      "image": "assets/img/notes/jasmine.webp"
+     },
+     {
+      "name": "Ylang-Ylang",
+      "image": "assets/img/notes/ylang-ylang.webp"
+     },
+     {
+      "name": "Rose",
+      "image": "assets/img/notes/rose.webp"
+     }
+    ],
+    "base": [
+     {
+      "name": "Sandal Wood",
+      "image": "assets/img/notes/sandalwood.webp"
+     },
+     {
+      "name": "Vetiver",
+      "image": "assets/img/notes/vetiver.webp"
+     },
+     {
+      "name": "Patchouli",
+      "image": "assets/img/notes/patchouli.webp"
+     },
+     {
+      "name": "Cedarwood",
+      "image": "assets/img/notes/cedarwood.webp"
+     }
+    ]
+   },
+   "specs": [],
+   "shop": {
+    "category": "oils",
+    "price": "175",
+    "new": "false",
+    "name": "Blue Host",
+    "order": "24",
+    "collection": "aquatic",
+    "best": "false",
+    "sale": "false"
+   }
+  },
+  {
+   "file": "product-breeze.html",
+   "slug": "breeze",
+   "name": "Breeze",
+   "category": "Scent Solutions",
+   "type_line": "Scent Diffuser · Small Area",
+   "tagline": "“Unleash Elegance and Fragrance in Every Corner with Breeze”",
+   "description": [
+    "\"Small Area Scent Diffuser\" is a compact and efficient device designed to disperse fragrances in confined spaces, creating a pleasant and inviting atmosphere. They offer a practical solution for individuals who want to enjoy the benefits of aromatherapy or maintain a pleasant fragrance in smaller and more intimate spaces."
+   ],
+   "mock_price_now": 650.0,
+   "mock_price_was": null,
+   "badges": [],
+   "colours": [
+    {
+     "name": "Black",
+     "key": "black",
+     "hex": "#16141A"
+    },
+    {
+     "name": "White",
+     "key": "white",
+     "hex": "#FFFFFF"
+    }
+   ],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/breeze-small-area-scent-diffuser-1.webp",
+     "alt": "Breeze scent diffuser in white, view 1",
+     "colour": "white"
+    },
+    {
+     "src": "assets/img/products/pd/breeze-small-area-scent-diffuser-2.webp",
+     "alt": "Breeze scent diffuser in black, view 2",
+     "colour": "black"
+    },
+    {
+     "src": "assets/img/products/pd/breeze-small-area-scent-diffuser-3.webp",
+     "alt": "Breeze scent diffuser in white, view 3",
+     "colour": "white"
+    }
+   ],
+   "notes": {},
+   "specs": [
+    {
+     "label": "Color",
+     "value": "Black, White"
+    },
+    {
+     "label": "Product Size",
+     "value": "W180 × D65 × H230mm"
+    },
+    {
+     "label": "Package Size",
+     "value": "W360 × D100 × H280mm"
+    },
+    {
+     "label": "Power",
+     "value": "5W"
+    },
+    {
+     "label": "Noise Level",
+     "value": "<48dba"
+    },
+    {
+     "label": "Net Weight",
+     "value": "2.1 kg"
+    },
+    {
+     "label": "Gross Weight",
+     "value": "3.1 kg"
+    },
+    {
+     "label": "Suitable Coverage",
+     "value": "300m³ / 100m² / 1000sqft"
+    },
+    {
+     "label": "Oil Consumption",
+     "value": "1ml/h±5%"
+    },
+    {
+     "label": "Voltage",
+     "value": "DC 12V"
+    },
+    {
+     "label": "Installation",
+     "value": "Wall-Mounted, Free Standing, HVAC Connecting"
+    },
+    {
+     "label": "Bottle Capacity",
+     "value": "250/150ml PET Bottle"
+    },
+    {
+     "label": "Material Design",
+     "value": "Metal Housing"
+    },
+    {
+     "label": "Machine Control",
+     "value": "PCB Remote Control, 4 Timer Period in 24 Hours System"
+    },
+    {
+     "label": "Built-In Fan",
+     "value": "Yes"
+    }
+   ],
+   "shop": {
+    "category": "diffusers",
+    "price": "650",
+    "new": "false",
+    "name": "Breeze",
+    "order": "5",
+    "coverage": "small",
+    "best": "false",
+    "sale": "false"
+   }
+  },
+  {
+   "file": "product-coco-lush.html",
+   "slug": "coco-lush",
+   "name": "Coco Lush",
+   "category": "Aromatic Oils",
+   "type_line": "Aromatic Oil · Foody",
+   "tagline": "",
+   "description": [
+    "\"Coco Lush\" Aromatic Oil captures the essence of a tropical paradise in a bottle. This exquisite blend is a symphony of indulgent coconut notes, evoking the sensation of warm sun-kissed beaches and the gentle rustle of palm trees. It’s creating a fresh and invigorating introduction, providing a luscious and tropical feel adding layers of richness and allure. Coco Lush Aromatic Oil is a journey to a lush oasis, where every drop is a moment of pure indulgence and tranquility."
+   ],
+   "mock_price_now": 175.0,
+   "mock_price_was": null,
+   "badges": [],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/coco-lush-foody.webp",
+     "alt": "COCO LUSH aromatic oil bottle",
+     "colour": ""
+    }
+   ],
+   "notes": {
+    "top": [
+     {
+      "name": "Bergamot",
+      "image": "assets/img/notes/bergamot.webp"
+     },
+     {
+      "name": "Pine Apple",
+      "image": "assets/img/notes/pineapple.webp"
+     },
+     {
+      "name": "Lime",
+      "image": "assets/img/notes/lime.webp"
+     }
+    ],
+    "heart": [
+     {
+      "name": "Coconut",
+      "image": "assets/img/notes/coconut.webp"
+     },
+     {
+      "name": "Frangipani",
+      "image": "assets/img/notes/frangipani.webp"
+     },
+     {
+      "name": "Vanilla",
+      "image": "assets/img/notes/vanilla.webp"
+     }
+    ],
+    "base": [
+     {
+      "name": "Sandalwood",
+      "image": "assets/img/notes/sandalwood.webp"
+     },
+     {
+      "name": "Cedarwood",
+      "image": "assets/img/notes/cedarwood.webp"
+     },
+     {
+      "name": "Benzoin",
+      "image": "assets/img/notes/benzoin-or-styrax.webp"
+     }
+    ]
+   },
+   "specs": [],
+   "shop": {
+    "category": "oils",
+    "price": "175",
+    "new": "false",
+    "name": "Coco Lush",
+    "order": "44",
+    "family": "foody",
+    "best": "false",
+    "sale": "false"
+   }
+  },
+  {
+   "file": "product-coffee-bean.html",
+   "slug": "coffee-bean",
+   "name": "Coffee Bean",
+   "category": "Aromatic Oils",
+   "type_line": "Aromatic Oil · Foody",
+   "tagline": "",
+   "description": [
+    "\"Coffee Bean\" Aromatic Oil is an invigorating and rich fragrance that captures the essence of freshly roasted coffee beans. This aromatic oil evokes the enticing and energizing aroma of coffee. Coffee is known for its stimulating properties, providing a sense of vitality and a boost of energy. Let its robust and enticing aroma awaken your senses, energize your body, and create a focused ambiance."
+   ],
+   "mock_price_now": 175.0,
+   "mock_price_was": null,
+   "badges": [],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/coffee-bean-foody.webp",
+     "alt": "COFFEE BEAN aromatic oil bottle",
+     "colour": ""
+    }
+   ],
+   "notes": {
+    "top": [
+     {
+      "name": "Coffee",
+      "image": "assets/img/notes/coffee.webp"
+     },
+     {
+      "name": "Bergamot",
+      "image": "assets/img/notes/bergamot.webp"
+     },
+     {
+      "name": "Lemon",
+      "image": "assets/img/notes/lemon.webp"
+     }
+    ],
+    "heart": [
+     {
+      "name": "Vanilla",
+      "image": "assets/img/notes/vanilla.webp"
+     },
+     {
+      "name": "Cocoa",
+      "image": "assets/img/notes/cocoa.webp"
+     },
+     {
+      "name": "Cinnamon",
+      "image": "assets/img/notes/cinnamon.webp"
+     },
+     {
+      "name": "Nutmeg",
+      "image": "assets/img/notes/nutmeg.webp"
+     }
+    ],
+    "base": [
+     {
+      "name": "Cedar Wood",
+      "image": "assets/img/notes/cedarwood.webp"
+     },
+     {
+      "name": "Amber",
+      "image": "assets/img/notes/amber.webp"
+     },
+     {
+      "name": "Musk",
+      "image": "assets/img/notes/musk.webp"
+     }
+    ]
+   },
+   "specs": [],
+   "shop": {
+    "category": "oils",
+    "price": "175",
+    "new": "false",
+    "name": "Coffee Bean",
+    "order": "43",
+    "family": "foody",
+    "best": "false",
+    "sale": "false"
+   }
+  },
+  {
+   "file": "product-corporate-or-white-label-gifts.html",
+   "slug": "corporate-or-white-label-gifts",
+   "name": "Corporate or White Label Gifts",
+   "category": "Scent Solutions",
+   "type_line": "Corporate Gifts · White Label",
+   "tagline": "",
+   "description": [
+    "\"Crafting Memories, Building Relationships\" Our \"Corporate or white Label\" Aromatic Gift Boxes are more than just gifts; they are an embodiment of gratitude and sophistication. They reflect your company’s commitment to quality, excellence, and creating positive connections with clients, partners, and employees. Choose our corporate gift boxes to make a memorable statement and foster lasting relationships in the business world."
+   ],
+   "mock_price_now": 650.0,
+   "mock_price_was": null,
+   "badges": [],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/corporate-or-white-label-gifts-1.webp",
+     "alt": "Corporate or White Label Gifts corporate gifts, view 1",
+     "colour": ""
+    },
+    {
+     "src": "assets/img/products/pd/corporate-or-white-label-gifts-2.webp",
+     "alt": "Corporate or White Label Gifts corporate gifts, view 2",
+     "colour": ""
+    },
+    {
+     "src": "assets/img/products/pd/corporate-or-white-label-gifts-3.webp",
+     "alt": "Corporate or White Label Gifts corporate gifts, view 3",
+     "colour": ""
+    },
+    {
+     "src": "assets/img/products/pd/corporate-or-white-label-gifts-4.webp",
+     "alt": "Corporate or White Label Gifts corporate gifts, view 4",
+     "colour": ""
+    }
+   ],
+   "notes": {},
+   "specs": [],
+   "shop": {
+    "category": "diffusers",
+    "price": "650",
+    "new": "false",
+    "name": "Corporate or White Label Gifts",
+    "order": "12",
+    "best": "false",
+    "sale": "false"
+   }
+  },
+  {
+   "file": "product-crystal.html",
+   "slug": "crystal",
+   "name": "Crystal",
+   "category": "Aromatic Oils",
+   "type_line": "Aromatic Oil · Aquatic",
+   "tagline": "",
+   "description": [
+    "The fragrance of \"Crystal\" Aromatic Oil is a harmonious blend that evokes the sense of serenity, balance, and positive energy associated with crystals. It combines elements of earthiness, subtle sweetness, and ethereal notes, creating a fragrance that is both soothing and invigorating. Indulge in the positive and uplifting qualities of crystals, allowing their essence to enhance your well-being and create a sense of wonder and tranquility in your life."
+   ],
+   "mock_price_now": 175.0,
+   "mock_price_was": null,
+   "badges": [],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/crystal-aquatic.webp",
+     "alt": "CRYSTAL aromatic oil bottle",
+     "colour": ""
+    }
+   ],
+   "notes": {
+    "top": [
+     {
+      "name": "Bergamot",
+      "image": "assets/img/notes/bergamot.webp"
+     },
+     {
+      "name": "Aquatic Notes",
+      "image": "assets/img/notes/aquatic-notes.webp"
+     },
+     {
+      "name": "Green Apple",
+      "image": "assets/img/notes/green-apple.webp"
+     }
+    ],
+    "heart": [
+     {
+      "name": "Peony",
+      "image": "assets/img/notes/peony.webp"
+     },
+     {
+      "name": "Jasmine",
+      "image": "assets/img/notes/jasmine.webp"
+     },
+     {
+      "name": "Rose",
+      "image": "assets/img/notes/rose.webp"
+     }
+    ],
+    "base": [
+     {
+      "name": "Amber",
+      "image": "assets/img/notes/amber.webp"
+     },
+     {
+      "name": "Sandalwood",
+      "image": "assets/img/notes/sandalwood.webp"
+     },
+     {
+      "name": "White Musk",
+      "image": "assets/img/notes/white-musk.webp"
+     }
+    ]
+   },
+   "specs": [],
+   "shop": {
+    "category": "oils",
+    "price": "175",
+    "new": "false",
+    "name": "Crystal",
+    "order": "25",
+    "collection": "aquatic",
+    "best": "false",
+    "sale": "false"
+   }
+  },
+  {
+   "file": "product-dew.html",
+   "slug": "dew",
+   "name": "Dew",
+   "category": "Scent Solutions",
+   "type_line": "Scent Diffuser · Medium Area",
+   "tagline": "“Change the Way You Scent Your Space with Dew”",
+   "description": [
+    "\"Medium Area Scent Diffuser\" is typically designed to be compact and versatile. They may come in various shapes and styles, with an emphasis on functionality and ease of placement within different types of interiors. Their versatility and balanced coverage make them suitable for a range of settings where a moderate but noticeable fragrance presence is desired.",
+    "Medium Area Scent Diffuser - DEW is a pinnacle of sophistication in aroma diffusers. Dew boasting an exquisite design harmonizing with its whisper-quiet, energy-efficient operation. Seamlessly navigable, medium area scent machine Dew offers a spectrum of scent intensities to cater to every ambiance."
+   ],
+   "mock_price_now": 890.0,
+   "mock_price_was": 1050.0,
+   "badges": [
+    "New"
+   ],
+   "colours": [
+    {
+     "name": "Black",
+     "key": "black",
+     "hex": "#16141A"
+    },
+    {
+     "name": "White",
+     "key": "white",
+     "hex": "#FFFFFF"
+    }
+   ],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/dew-black-front.webp",
+     "alt": "Dew scent diffuser in black, front view",
+     "colour": "black"
+    },
+    {
+     "src": "assets/img/products/pd/dew-black-side.webp",
+     "alt": "Dew scent diffuser in black, side view with the aluminium bottle",
+     "colour": "black"
+    },
+    {
+     "src": "assets/img/products/pd/dew-white-front.webp",
+     "alt": "Dew scent diffuser in white, front view",
+     "colour": "white"
+    },
+    {
+     "src": "assets/img/products/pd/dew-white-angle.webp",
+     "alt": "Dew scent diffuser in white, angled view",
+     "colour": "white"
+    },
+    {
+     "src": "assets/img/products/pd/dew-white-side.webp",
+     "alt": "Dew scent diffuser in white, side view",
+     "colour": "white"
+    }
+   ],
+   "notes": {},
+   "specs": [
+    {
+     "label": "Color",
+     "value": "Black, White"
+    },
+    {
+     "label": "Product Size",
+     "value": "W220 × D130 × H340mm"
+    },
+    {
+     "label": "Package Size",
+     "value": "W325 × D185 × H377mm"
+    },
+    {
+     "label": "Power",
+     "value": "17W"
+    },
+    {
+     "label": "Noise Level",
+     "value": "<52dba"
+    },
+    {
+     "label": "Net Weight",
+     "value": "6.3 kg"
+    },
+    {
+     "label": "Suitable Coverage",
+     "value": "2000m³ / 600m² / 6000sqft"
+    },
+    {
+     "label": "Oil Consumption",
+     "value": "5 ml/hr±5%"
+    },
+    {
+     "label": "Voltage",
+     "value": "DC 12V"
+    },
+    {
+     "label": "Built-In Fan",
+     "value": "Yes"
+    },
+    {
+     "label": "Installation",
+     "value": "Wall-Mounted, Free Standing, HVAC Connecting"
+    },
+    {
+     "label": "Bottle Capacity",
+     "value": "500ml Aluminum Bottle"
+    },
+    {
+     "label": "Material Design",
+     "value": "Metal Housing"
+    }
+   ],
+   "shop": {
+    "category": "diffusers",
+    "price": "890",
+    "new": "true",
+    "name": "Dew",
+    "order": "0",
+    "coverage": "medium",
+    "best": "false",
+    "sale": "true"
+   }
+  },
+  {
+   "file": "product-diamond.html",
+   "slug": "diamond",
+   "name": "Diamond",
+   "category": "Aromatic Oils",
+   "type_line": "Aromatic Oil · Signature Collection",
+   "tagline": "",
+   "description": [
+    "\"Diamond\" Aromatic Oil by ATMOCARE’s Signature Collection is a delightful blend that captures the essence of a sun-kissed meadow in full bloom. Immerse yourself in the invigorating fusion of sweet and fresh notes that dance together in perfect harmony, creating a sensory experience like no other, characterized by a combination of delicate and uplifting notes. As the fragrance unfolds, a gentle breeze carries the essence of dew-kissed grass and sunlit citrus groves, infusing the air with a revitalizing energy. The blend of sweet and fresh notes harmonizes seamlessly, creating a sensorial journey that transports you to a tranquil meadow where nature’s sweetness is at its purest."
+   ],
+   "mock_price_now": 210.0,
+   "mock_price_was": null,
+   "badges": [],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/diamond-signature-collection.webp",
+     "alt": "DIAMOND aromatic oil bottle",
+     "colour": ""
+    }
+   ],
+   "notes": {
+    "top": [
+     {
+      "name": "Citrus",
+      "image": "assets/img/notes/citrus.webp"
+     },
+     {
+      "name": "Berries",
+      "image": "assets/img/notes/berries.webp"
+     },
+     {
+      "name": "Green Apple",
+      "image": "assets/img/notes/green-apple.webp"
+     }
+    ],
+    "heart": [
+     {
+      "name": "Jasmine",
+      "image": "assets/img/notes/jasmine.webp"
+     },
+     {
+      "name": "Lily of the Valley",
+      "image": "assets/img/notes/lily-of-the-valley.webp"
+     },
+     {
+      "name": "Peony",
+      "image": "assets/img/notes/peony.webp"
+     }
+    ],
+    "base": [
+     {
+      "name": "Vanilla",
+      "image": "assets/img/notes/vanilla.webp"
+     },
+     {
+      "name": "Musk",
+      "image": "assets/img/notes/musk.webp"
+     },
+     {
+      "name": "Vetiver",
+      "image": "assets/img/notes/vetiver.webp"
+     }
+    ]
+   },
+   "specs": [],
+   "shop": {
+    "category": "oils",
+    "price": "210",
+    "new": "false",
+    "name": "Diamond",
+    "order": "19",
+    "collection": "signature",
+    "best": "false",
+    "sale": "false"
+   }
+  },
+  {
+   "file": "product-east-wood.html",
+   "slug": "east-wood",
+   "name": "East Wood",
+   "category": "Aromatic Oils",
+   "type_line": "Aromatic Oil · Woody",
+   "tagline": "",
+   "description": [
+    "\"East Wood\" Aromatic Oil is a captivating and alluring fragrance that evokes the essence of an enchanting Eastern forest. This aromatic oil captures the rich, woody, and mysterious aromas associated with the East, creating a scent experience that is both intriguing and immersive. East Wood Aromatic Oil is crafted with care, using high-quality ingredients to capture the true essence of Eastern woods. Let its deep and resonant aroma transport you to an enchanting Eastern forest."
+   ],
+   "mock_price_now": 175.0,
+   "mock_price_was": null,
+   "badges": [],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/east-wood-woody.webp",
+     "alt": "EAST WOOD aromatic oil bottle",
+     "colour": ""
+    }
+   ],
+   "notes": {
+    "top": [
+     {
+      "name": "Bergamot",
+      "image": "assets/img/notes/bergamot.webp"
+     },
+     {
+      "name": "Orange",
+      "image": "assets/img/notes/orange.webp"
+     },
+     {
+      "name": "Rosemary",
+      "image": "assets/img/notes/rosemary.webp"
+     },
+     {
+      "name": "Black Pepper",
+      "image": "assets/img/notes/black-pepper.webp"
+     }
+    ],
+    "heart": [
+     {
+      "name": "Cedarwood",
+      "image": "assets/img/notes/cedarwood.webp"
+     },
+     {
+      "name": "Lavender",
+      "image": "assets/img/notes/lavender.webp"
+     },
+     {
+      "name": "Leather",
+      "image": "assets/img/notes/leather.webp"
+     }
+    ],
+    "base": [
+     {
+      "name": "Vetiver",
+      "image": "assets/img/notes/vetiver.webp"
+     },
+     {
+      "name": "Patchouli",
+      "image": "assets/img/notes/patchouli.webp"
+     },
+     {
+      "name": "Musk",
+      "image": "assets/img/notes/musk.webp"
+     }
+    ]
+   },
+   "specs": [],
+   "shop": {
+    "category": "oils",
+    "price": "175",
+    "new": "false",
+    "name": "East Wood",
+    "order": "41",
+    "family": "woody",
+    "best": "false",
+    "sale": "false"
+   }
+  },
+  {
+   "file": "product-eucalyptus.html",
+   "slug": "eucalyptus",
+   "name": "Eucalyptus",
+   "category": "Aromatic Oils",
+   "type_line": "Aromatic Oil · Citrus",
+   "tagline": "",
+   "description": [
+    "\"Eucalyptus\" Aromatic Oil is derived from the leaves of the eucalyptus tree, primarily Eucalyptus globulus. Known for its invigorating and refreshing aroma, eucalyptus oil has a range of therapeutic properties that have made it a popular choice in aromatherapy and holistic health practices. Its a fresh, camphoraceous scent with subtle undertones of sweetness. The aroma is often described as crisp, clean, and invigorating, making it a favorite for respiratory and spa applications."
+   ],
+   "mock_price_now": 175.0,
+   "mock_price_was": null,
+   "badges": [],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/eucalyptus-citrus.webp",
+     "alt": "EUCALYPTUS aromatic oil bottle",
+     "colour": ""
+    }
+   ],
+   "notes": {
+    "top": [
+     {
+      "name": "Lemon",
+      "image": "assets/img/notes/lemon.webp"
+     },
+     {
+      "name": "Peppermint",
+      "image": "assets/img/notes/peppermint.webp"
+     },
+     {
+      "name": "Basil",
+      "image": "assets/img/notes/basil.webp"
+     }
+    ],
+    "heart": [
+     {
+      "name": "Eucalyptus Globulus",
+      "image": "assets/img/notes/eucalyptus-globulus.webp"
+     },
+     {
+      "name": "Rosemary",
+      "image": "assets/img/notes/rosemary.webp"
+     },
+     {
+      "name": "Lavender",
+      "image": "assets/img/notes/lavender.webp"
+     }
+    ],
+    "base": [
+     {
+      "name": "Cedar Wood",
+      "image": "assets/img/notes/cedarwood.webp"
+     },
+     {
+      "name": "Tea Tree",
+      "image": "assets/img/notes/tea-tree.webp"
+     },
+     {
+      "name": "Vetiver",
+      "image": "assets/img/notes/vetiver.webp"
+     }
+    ]
+   },
+   "specs": [],
+   "shop": {
+    "category": "oils",
+    "price": "175",
+    "new": "false",
+    "name": "Eucalyptus",
+    "order": "35",
+    "family": "citrus",
+    "best": "false",
+    "sale": "false"
+   }
+  },
+  {
+   "file": "product-exotica.html",
+   "slug": "exotica",
+   "name": "Exotica",
+   "category": "Aromatic Oils",
+   "type_line": "Aromatic Oil · Luxurious",
+   "tagline": "",
+   "description": [
+    "The combined smell of Arabic and a light, cool fragrance creates a unique olfactory experience that marries warmth and exoticism with refreshing tranquility. Close your eyes and imagine a gentle breeze carrying the scents of the Arabian desert infused with the invigorating freshness of a cool morning. With \"Exotica\" Aromatic Oil the air is imbued with a captivating blend of contrasting aromas that transport you to a place where ancient traditions meet serene serenity."
+   ],
+   "mock_price_now": 185.0,
+   "mock_price_was": 220.0,
+   "badges": [
+    "New"
+   ],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/exotica-luxurious.webp",
+     "alt": "EXOTICA aromatic oil bottle",
+     "colour": ""
+    }
+   ],
+   "notes": {
+    "top": [
+     {
+      "name": "Bergamot",
+      "image": "assets/img/notes/bergamot.webp"
+     },
+     {
+      "name": "Mint",
+      "image": "assets/img/notes/mint.webp"
+     },
+     {
+      "name": "Green Apple",
+      "image": "assets/img/notes/green-apple.webp"
+     },
+     {
+      "name": "Basil",
+      "image": "assets/img/notes/basil.webp"
+     },
+     {
+      "name": "Lemon Verbena",
+      "image": "assets/img/notes/lemon-verbena.webp"
+     }
+    ],
+    "heart": [
+     {
+      "name": "Jasmine",
+      "image": "assets/img/notes/jasmine.webp"
+     },
+     {
+      "name": "Rosemary",
+      "image": "assets/img/notes/rosemary.webp"
+     },
+     {
+      "name": "Lavender",
+      "image": "assets/img/notes/lavender.webp"
+     },
+     {
+      "name": "Neroli",
+      "image": "assets/img/notes/neroli.webp"
+     },
+     {
+      "name": "Petitgrain",
+      "image": "assets/img/notes/petitgrain.webp"
+     }
+    ],
+    "base": [
+     {
+      "name": "Ambergris",
+      "image": "assets/img/notes/amber.webp"
+     },
+     {
+      "name": "Cedarwood",
+      "image": "assets/img/notes/cedarwood.webp"
+     },
+     {
+      "name": "Sandalwood",
+      "image": "assets/img/notes/sandalwood.webp"
+     },
+     {
+      "name": "White Musk",
+      "image": "assets/img/notes/white-musk.webp"
+     },
+     {
+      "name": "Vetiver",
+      "image": "assets/img/notes/vetiver.webp"
+     }
+    ]
+   },
+   "specs": [],
+   "shop": {
+    "category": "oils",
+    "price": "185",
+    "new": "true",
+    "name": "Exotica",
+    "order": "15",
+    "collection": "luxurious",
+    "best": "false",
+    "sale": "true"
+   }
+  },
+  {
+   "file": "product-fragrance-mist.html",
+   "slug": "fragrance-mist",
+   "name": "Fragrance Mist",
+   "category": "Aromatic Oils",
+   "type_line": "Fragrance Mist · Commercial",
+   "tagline": "",
+   "description": [
+    "\"Fragrance Mists\" are typically composed of a water-based solution infused with fragrance oils. The formulation is lighter than traditional perfumes and often contains moisturizing ingredients, making it suitable for use in Spray bottles. They provide a delightful and accessible way for individuals to enjoy a touch of fragrance without the potency of a concentrated perfume."
+   ],
+   "mock_price_now": 650.0,
+   "mock_price_was": null,
+   "badges": [],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/fragrance-mist-commercial-1.webp",
+     "alt": "Fragrance Mist aromatic oil",
+     "colour": ""
+    }
+   ],
+   "notes": {},
+   "specs": [],
+   "shop": {
+    "category": "oils",
+    "price": "650",
+    "new": "false",
+    "name": "Fragrance Mist",
+    "order": "46",
+    "best": "false",
+    "sale": "false"
+   }
+  },
+  {
+   "file": "product-fresh-leaf.html",
+   "slug": "fresh-leaf",
+   "name": "Fresh Leaf",
+   "category": "Aromatic Oils",
+   "type_line": "Aromatic Oil · Signature Collection",
+   "tagline": "",
+   "description": [
+    "\"Fresh Leaf,\" Aromatic Oil is a captivating blend that evokes the crisp and invigorating scent of newly emerged leaves in a dew-kissed forest. This aromatic oil brings the essence of the outdoors into your space, offering a clean and revitalizing ambiance. With notes of greenery and a touch of freshness, Fresh Leaf Essential Oil is designed to uplift the senses and create a connection to the natural world. Whether diffused for a breath of fresh air or used in aromatherapy applications, this blend is crafted to bring the rejuvenating spirit of nature into your daily routine."
+   ],
+   "mock_price_now": 210.0,
+   "mock_price_was": null,
+   "badges": [],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/fresh-leaf-signature-collection.webp",
+     "alt": "FRESH LEAF aromatic oil bottle",
+     "colour": ""
+    }
+   ],
+   "notes": {
+    "top": [
+     {
+      "name": "Bergamot",
+      "image": "assets/img/notes/bergamot.webp"
+     },
+     {
+      "name": "Basil",
+      "image": "assets/img/notes/basil.webp"
+     },
+     {
+      "name": "Petitgrain",
+      "image": "assets/img/notes/petitgrain.webp"
+     }
+    ],
+    "heart": [
+     {
+      "name": "Violet Leaves",
+      "image": "assets/img/notes/violet-leaves.webp"
+     },
+     {
+      "name": "Geranium",
+      "image": "assets/img/notes/geranium.webp"
+     },
+     {
+      "name": "Water Lilly",
+      "image": "assets/img/notes/water-lily.webp"
+     }
+    ],
+    "base": [
+     {
+      "name": "Cedar Wood",
+      "image": "assets/img/notes/cedarwood.webp"
+     },
+     {
+      "name": "Vetiver",
+      "image": "assets/img/notes/vetiver.webp"
+     },
+     {
+      "name": "Oakmoss",
+      "image": "assets/img/notes/oakmoss.webp"
+     }
+    ]
+   },
+   "specs": [],
+   "shop": {
+    "category": "oils",
+    "price": "210",
+    "new": "false",
+    "name": "Fresh Leaf",
+    "order": "20",
+    "collection": "signature",
+    "best": "false",
+    "sale": "false"
+   }
+  },
+  {
+   "file": "product-glimmer.html",
+   "slug": "glimmer",
+   "name": "Glimmer",
+   "category": "Scent Solutions",
+   "type_line": "Scent Diffuser · Small Area",
+   "tagline": "“Infusing Elegance in to Every Nook and Cranny”",
+   "description": [
+    "\"Small Area Scent Diffuser\" is a compact and efficient device designed to disperse fragrances in confined spaces, creating a pleasant and inviting atmosphere. They offer a practical solution for individuals who want to enjoy the benefits of aromatherapy or maintain a pleasant fragrance in smaller and more intimate spaces."
+   ],
+   "mock_price_now": 650.0,
+   "mock_price_was": null,
+   "badges": [],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/glimmer-small-area-scent-diffuser-1.webp",
+     "alt": "Glimmer scent diffuser in white, view 1",
+     "colour": "white"
+    },
+    {
+     "src": "assets/img/products/pd/glimmer-small-area-scent-diffuser-2.webp",
+     "alt": "Glimmer scent diffuser in white, view 2",
+     "colour": "white"
+    },
+    {
+     "src": "assets/img/products/pd/glimmer-small-area-scent-diffuser-3.webp",
+     "alt": "Glimmer scent diffuser in white, view 3",
+     "colour": "white"
+    }
+   ],
+   "notes": {},
+   "specs": [
+    {
+     "label": "Color",
+     "value": "Black, White"
+    },
+    {
+     "label": "Product Size",
+     "value": "160 × 60 × 148mm"
+    },
+    {
+     "label": "Net Weight",
+     "value": "0.543 kg"
+    },
+    {
+     "label": "Suitable Coverage",
+     "value": "30m² / 90m³ / 320 sqft"
+    },
+    {
+     "label": "Consumption",
+     "value": "0.04-0.35ml/hr"
+    },
+    {
+     "label": "Power",
+     "value": "1.5W"
+    },
+    {
+     "label": "Input Voltage",
+     "value": "DC5V"
+    },
+    {
+     "label": "Installation",
+     "value": "Wall mounted/Table top"
+    },
+    {
+     "label": "Bottle Capacity",
+     "value": "100ml"
+    },
+    {
+     "label": "Material Design",
+     "value": "Plastic"
+    }
+   ],
+   "shop": {
+    "category": "diffusers",
+    "price": "650",
+    "new": "false",
+    "name": "Glimmer",
+    "order": "6",
+    "coverage": "small",
+    "best": "false",
+    "sale": "false"
+   }
+  },
+  {
+   "file": "product-grace.html",
+   "slug": "grace",
+   "name": "Grace",
+   "category": "Scent Solutions",
+   "type_line": "Scent Diffuser · Small Area",
+   "tagline": "“Unleash Elegance and Fragrance in Every Corner with our Refined Grace”",
+   "description": [
+    "\"Small Area Scent Diffuser\" is a compact and efficient device designed to disperse fragrances in confined spaces, creating a pleasant and inviting atmosphere. They offer a practical solution for individuals who want to enjoy the benefits of aromatherapy or maintain a pleasant fragrance in smaller and more intimate spaces."
+   ],
+   "mock_price_now": 650.0,
+   "mock_price_was": 780.0,
+   "badges": [],
+   "colours": [
+    {
+     "name": "Black",
+     "key": "black",
+     "hex": "#16141A"
+    },
+    {
+     "name": "White",
+     "key": "white",
+     "hex": "#FFFFFF"
+    }
+   ],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/grace-small-area-scent-diffuser-1.webp",
+     "alt": "Grace scent diffuser in white, view 1",
+     "colour": "white"
+    },
+    {
+     "src": "assets/img/products/pd/grace-small-area-scent-diffuser-2.webp",
+     "alt": "Grace scent diffuser in black, view 2",
+     "colour": "black"
+    },
+    {
+     "src": "assets/img/products/pd/grace-small-area-scent-diffuser-3.webp",
+     "alt": "Grace scent diffuser in white, view 3",
+     "colour": "white"
+    }
+   ],
+   "notes": {},
+   "specs": [
+    {
+     "label": "Color",
+     "value": "Black, White"
+    },
+    {
+     "label": "Product Size",
+     "value": "W200 × D83 × H233mm"
+    },
+    {
+     "label": "Net Weight",
+     "value": "2.8 kg"
+    },
+    {
+     "label": "Suitable Coverage",
+     "value": "300m³ / 100m² / 1000sqft"
+    },
+    {
+     "label": "Consumption",
+     "value": "1ml/hr ±5%"
+    },
+    {
+     "label": "Power",
+     "value": "6W"
+    },
+    {
+     "label": "Input Voltage",
+     "value": "DC 12V"
+    },
+    {
+     "label": "Installation",
+     "value": "Wall mounted/Free Standing/HVAC Connecting"
+    },
+    {
+     "label": "Bottle Capacity",
+     "value": "250ml PET Bottle"
+    },
+    {
+     "label": "Material Design",
+     "value": "Metal Housing With Acrylic Customizable Front Board"
+    },
+    {
+     "label": "Package Size",
+     "value": "W245 × D145 × H360mm"
+    },
+    {
+     "label": "Noise Level",
+     "value": "<50dba"
+    },
+    {
+     "label": "Built-In Fan",
+     "value": "Yes"
+    }
+   ],
+   "shop": {
+    "category": "diffusers",
+    "price": "650",
+    "new": "false",
+    "name": "Grace",
+    "order": "7",
+    "coverage": "small",
+    "best": "false",
+    "sale": "true"
+   }
+  },
+  {
+   "file": "product-green-tea.html",
+   "slug": "green-tea",
+   "name": "Green Tea",
+   "category": "Aromatic Oils",
+   "type_line": "Aromatic Oil · Citrus",
+   "tagline": "",
+   "description": [
+    "\"Green Tea\" Aromatic Oil is a captivating and refreshing one that encapsulates the invigorating essence of green tea leaves. The initial burst of citrusy and grassy aromas creates a sense of vitality and clarity. As the fragrance evolves, delicate floral undertones emerge, mirroring the subtle sweetness found in high-quality green teas. This exquisite blend is rounded out by a base note of light, earthy tones, providing a grounding and soothing effect. Green Tea Aromatic Oil is a celebration of nature’s tranquility, offering a revitalizing and calming experience for your senses."
+   ],
+   "mock_price_now": 175.0,
+   "mock_price_was": null,
+   "badges": [],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/green-tea-citrus.webp",
+     "alt": "GREEN TEA aromatic oil bottle",
+     "colour": ""
+    }
+   ],
+   "notes": {
+    "top": [
+     {
+      "name": "Citrus",
+      "image": "assets/img/notes/citrus.webp"
+     },
+     {
+      "name": "Bergamot",
+      "image": "assets/img/notes/bergamot.webp"
+     },
+     {
+      "name": "Lemon",
+      "image": "assets/img/notes/lemon.webp"
+     }
+    ],
+    "heart": [
+     {
+      "name": "Green Tea",
+      "image": "assets/img/notes/green-tea.webp"
+     },
+     {
+      "name": "Jasmine",
+      "image": "assets/img/notes/jasmine.webp"
+     },
+     {
+      "name": "Rose",
+      "image": "assets/img/notes/rose.webp"
+     }
+    ],
+    "base": [
+     {
+      "name": "Musk",
+      "image": "assets/img/notes/musk.webp"
+     },
+     {
+      "name": "Cedarwood",
+      "image": "assets/img/notes/cedarwood.webp"
+     },
+     {
+      "name": "Vetiver",
+      "image": "assets/img/notes/vetiver.webp"
+     }
+    ]
+   },
+   "specs": [],
+   "shop": {
+    "category": "oils",
+    "price": "175",
+    "new": "false",
+    "name": "Green Tea",
+    "order": "36",
+    "family": "citrus",
+    "best": "false",
+    "sale": "false"
+   }
+  },
+  {
+   "file": "product-harmony.html",
+   "slug": "harmony",
+   "name": "Harmony",
+   "category": "Aromatic Oils",
+   "type_line": "Aromatic Oil · Signature Collection",
+   "tagline": "",
+   "description": [
+    "\"Harmony\" Aromatic Oil by ATMOCARE’s Signature Collection is characterized by a combination of delicate and uplifting notes, creating a fragrance that is both pleasant and inviting. A burst of sweetness often comes from fruity top notes providing a refreshing and light introduction to the fragrance. Light floral notes contribute to the elegance and femininity of the scent without being overpowering. Subtle base notes provide a gentle and lingering sweetness, adding depth to the fragrance without being too heavy. Let its fragrance leaves you with a positive and lasting impression without being overwhelming."
+   ],
+   "mock_price_now": 210.0,
+   "mock_price_was": 250.0,
+   "badges": [
+    "New"
+   ],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/harmony-signature-collection.webp",
+     "alt": "HARMONY aromatic oil bottle",
+     "colour": ""
+    }
+   ],
+   "notes": {
+    "top": [
+     {
+      "name": "Citrus",
+      "image": "assets/img/notes/citrus.webp"
+     },
+     {
+      "name": "Bergamot",
+      "image": "assets/img/notes/bergamot.webp"
+     },
+     {
+      "name": "Mandarin",
+      "image": "assets/img/notes/mandarin.webp"
+     }
+    ],
+    "heart": [
+     {
+      "name": "Jasmine",
+      "image": "assets/img/notes/jasmine.webp"
+     },
+     {
+      "name": "Lavender",
+      "image": "assets/img/notes/lavender.webp"
+     },
+     {
+      "name": "Rose",
+      "image": "assets/img/notes/rose.webp"
+     }
+    ],
+    "base": [
+     {
+      "name": "Vanilla",
+      "image": "assets/img/notes/vanilla.webp"
+     },
+     {
+      "name": "Musk",
+      "image": "assets/img/notes/musk.webp"
+     },
+     {
+      "name": "Patchouli",
+      "image": "assets/img/notes/patchouli.webp"
+     }
+    ]
+   },
+   "specs": [],
+   "shop": {
+    "category": "oils",
+    "price": "210",
+    "new": "true",
+    "name": "Harmony",
+    "order": "21",
+    "collection": "signature",
+    "best": "false",
+    "sale": "true"
+   }
+  },
+  {
+   "file": "product-isseymiyake.html",
+   "slug": "isseymiyake",
+   "name": "Isseymiyake",
+   "category": "Aromatic Oils",
+   "type_line": "Aromatic Oil · Fresh and Sweet",
+   "tagline": "",
+   "description": [
+    "The fragrance of \"Isseymiyake\" Aromatic Oil is a harmonious blend of fresh, floral, and woody notes, creating a scent that is both timeless and contemporary. It combines crisp citrus accords with delicate floral undertones, balanced by warm and earthy elements. Experience the allure of Isseymiyake Aromatic Oil and embrace the elegance and modernity it represents. Let its captivating fragrance transport you to a world of refined charm and understated sophistication."
+   ],
+   "mock_price_now": 175.0,
+   "mock_price_was": null,
+   "badges": [],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/isseymiyake-fresh-and-sweet.webp",
+     "alt": "ISSEYMIYAKE aromatic oil bottle",
+     "colour": ""
+    }
+   ],
+   "notes": {
+    "top": [
+     {
+      "name": "Bergamot",
+      "image": "assets/img/notes/bergamot.webp"
+     },
+     {
+      "name": "Lemon",
+      "image": "assets/img/notes/lemon.webp"
+     },
+     {
+      "name": "Green Apple",
+      "image": "assets/img/notes/green-apple.webp"
+     }
+    ],
+    "heart": [
+     {
+      "name": "Jasmine",
+      "image": "assets/img/notes/jasmine.webp"
+     },
+     {
+      "name": "Rose",
+      "image": "assets/img/notes/rose.webp"
+     },
+     {
+      "name": "Lily of the Valley",
+      "image": "assets/img/notes/lily-of-the-valley.webp"
+     }
+    ],
+    "base": [
+     {
+      "name": "Patchouli",
+      "image": "assets/img/notes/patchouli.webp"
+     },
+     {
+      "name": "Sandalwood",
+      "image": "assets/img/notes/sandalwood.webp"
+     },
+     {
+      "name": "Cedar wood",
+      "image": "assets/img/notes/cedarwood.webp"
+     },
+     {
+      "name": "White Musk",
+      "image": "assets/img/notes/white-musk.webp"
+     }
+    ]
+   },
+   "specs": [],
+   "shop": {
+    "category": "oils",
+    "price": "175",
+    "new": "false",
+    "name": "Isseymiyake",
+    "order": "31",
+    "family": "fresh-sweet",
+    "best": "false",
+    "sale": "false"
+   }
+  },
+  {
+   "file": "product-jasmine.html",
+   "slug": "jasmine",
+   "name": "Jasmine",
+   "category": "Aromatic Oils",
+   "type_line": "Aromatic Oil · Floral",
+   "tagline": "",
+   "description": [
+    "The fragrance of \"Jasmine\" Aromatic Oil is a beautiful and complex bouquet that embodies the essence of jasmine. It showcases the sweet and floral notes of fresh jasmine blossoms, with hints of green and fruity undertones. The result is a fragrance that is both romantic and uplifting, evoking a sense of femininity and elegance. Allow this aromatic oil to awaken your senses and uplift your spirit with its timeless and enchanting fragrance."
+   ],
+   "mock_price_now": 175.0,
+   "mock_price_was": null,
+   "badges": [],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/jasmine-floral.webp",
+     "alt": "JASMINE aromatic oil bottle",
+     "colour": ""
+    }
+   ],
+   "notes": {
+    "top": [
+     {
+      "name": "Bergamot",
+      "image": "assets/img/notes/bergamot.webp"
+     },
+     {
+      "name": "Neroli",
+      "image": "assets/img/notes/neroli.webp"
+     },
+     {
+      "name": "Green Leaves",
+      "image": "assets/img/notes/green-leaves.webp"
+     }
+    ],
+    "heart": [
+     {
+      "name": "Jasmine",
+      "image": "assets/img/notes/jasmine.webp"
+     },
+     {
+      "name": "Rose",
+      "image": "assets/img/notes/rose.webp"
+     },
+     {
+      "name": "Ylang-Ylang",
+      "image": "assets/img/notes/ylang-ylang.webp"
+     }
+    ],
+    "base": [
+     {
+      "name": "Vanilla",
+      "image": "assets/img/notes/vanilla.webp"
+     },
+     {
+      "name": "Amber",
+      "image": "assets/img/notes/amber.webp"
+     },
+     {
+      "name": "Sandalwood",
+      "image": "assets/img/notes/sandalwood.webp"
+     },
+     {
+      "name": "Musk",
+      "image": "assets/img/notes/musk.webp"
+     }
+    ]
+   },
+   "specs": [],
+   "shop": {
+    "category": "oils",
+    "price": "175",
+    "new": "false",
+    "name": "Jasmine",
+    "order": "38",
+    "family": "floral",
+    "best": "false",
+    "sale": "false"
+   }
+  },
+  {
+   "file": "product-kalemat-oudh.html",
+   "slug": "kalemat-oudh",
+   "name": "Kalemat Oudh",
+   "category": "Aromatic Oils",
+   "type_line": "Aromatic Oil · Arabic",
+   "tagline": "",
+   "description": [
+    "An exquisite fragrance that combines the richness of oud with a captivating blend of oriental and woody accords.\"Kalemat Oud\" Aromatic Oil envelopes you in an intoxicating aura that exudes sophistication and allure. As you encounter this fragrance, an intriguing melody of notes unfolds, captivating your senses from the first inhalation."
+   ],
+   "mock_price_now": 195.0,
+   "mock_price_was": null,
+   "badges": [],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/kalemat-oudh-arabic.webp",
+     "alt": "KALEMAT OUDH aromatic oil bottle",
+     "colour": ""
+    }
+   ],
+   "notes": {
+    "top": [
+     {
+      "name": "Bergamot",
+      "image": "assets/img/notes/bergamot.webp"
+     },
+     {
+      "name": "Green Apple",
+      "image": "assets/img/notes/green-apple.webp"
+     },
+     {
+      "name": "Cinnamon",
+      "image": "assets/img/notes/cinnamon.webp"
+     }
+    ],
+    "heart": [
+     {
+      "name": "Jasmine",
+      "image": "assets/img/notes/jasmine.webp"
+     },
+     {
+      "name": "Rose",
+      "image": "assets/img/notes/rose.webp"
+     },
+     {
+      "name": "Oudh",
+      "image": "assets/img/notes/agarwood.webp"
+     },
+     {
+      "name": "Saffaron",
+      "image": "assets/img/notes/saffron.webp"
+     }
+    ],
+    "base": [
+     {
+      "name": "Vanilla",
+      "image": "assets/img/notes/vanilla.webp"
+     },
+     {
+      "name": "Amber",
+      "image": "assets/img/notes/amber.webp"
+     },
+     {
+      "name": "Agar Wood",
+      "image": "assets/img/notes/agarwood.webp"
+     },
+     {
+      "name": "Leather",
+      "image": "assets/img/notes/leather.webp"
+     }
+    ]
+   },
+   "specs": [],
+   "shop": {
+    "category": "oils",
+    "price": "195",
+    "new": "false",
+    "name": "Kalemat Oudh",
+    "order": "28",
+    "collection": "arabic",
+    "best": "false",
+    "sale": "false"
+   }
+  },
+  {
+   "file": "product-lavender.html",
+   "slug": "lavender",
+   "name": "Lavender",
+   "category": "Aromatic Oils",
+   "type_line": "Aromatic Oil · Floral",
+   "tagline": "",
+   "description": [
+    "\"Lavender\" Aromatic Oil is a soothing and versatile fragrance that captures the essence of lavender, a beloved and cherished herb known for its calming and therapeutic properties. It combines the sweet, herbaceous, and slightly woody notes of lavender, creating a fragrance that is both comforting and refreshing. Experience the soothing and calming qualities of Lavender Aromatic Oil and embrace its tranquil fragrance."
+   ],
+   "mock_price_now": 175.0,
+   "mock_price_was": null,
+   "badges": [],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/lavender-floral.webp",
+     "alt": "LAVENDER aromatic oil bottle",
+     "colour": ""
+    }
+   ],
+   "notes": {
+    "top": [
+     {
+      "name": "Bergamot",
+      "image": "assets/img/notes/bergamot.webp"
+     },
+     {
+      "name": "Lemon",
+      "image": "assets/img/notes/lemon.webp"
+     },
+     {
+      "name": "Herbaceous Green Notes",
+      "image": "assets/img/notes/herbaceous-green.webp"
+     }
+    ],
+    "heart": [
+     {
+      "name": "Lavender",
+      "image": "assets/img/notes/lavender.webp"
+     },
+     {
+      "name": "Clary Sage",
+      "image": "assets/img/notes/clary-sage.webp"
+     },
+     {
+      "name": "Geranium",
+      "image": "assets/img/notes/geranium.webp"
+     }
+    ],
+    "base": [
+     {
+      "name": "Vanilla",
+      "image": "assets/img/notes/vanilla.webp"
+     },
+     {
+      "name": "Amber",
+      "image": "assets/img/notes/amber.webp"
+     },
+     {
+      "name": "Cedar",
+      "image": "assets/img/notes/cedarwood.webp"
+     },
+     {
+      "name": "Musk",
+      "image": "assets/img/notes/musk.webp"
+     }
+    ]
+   },
+   "specs": [],
+   "shop": {
+    "category": "oils",
+    "price": "175",
+    "new": "false",
+    "name": "Lavender",
+    "order": "39",
+    "family": "floral",
+    "best": "false",
+    "sale": "false"
+   }
+  },
+  {
+   "file": "product-leather-touch.html",
+   "slug": "leather-touch",
+   "name": "Leather Touch",
+   "category": "Aromatic Oils",
+   "type_line": "Aromatic Oil · Signature Collection",
+   "tagline": "",
+   "description": [
+    "\"Leather Touch\" Aromatic Oil is a captivating and evocative fragrance that captures the essence of luxurious leather. This aromatic oil is designed to create an atmosphere of sophistication and refinement, reminiscent of the distinctive scent of fine leather goods. Leather Touch Aromatic Oil is carefully crafted with high-quality ingredients to ensure a luxurious and authentic experience. Allow its captivating fragrance to transport you to a world of luxury and craftsmanship."
+   ],
+   "mock_price_now": 210.0,
+   "mock_price_was": null,
+   "badges": [],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/leather-touch-signature-collection.webp",
+     "alt": "LEATHER TOUCH aromatic oil bottle",
+     "colour": ""
+    }
+   ],
+   "notes": {
+    "top": [
+     {
+      "name": "Bergamot",
+      "image": "assets/img/notes/bergamot.webp"
+     },
+     {
+      "name": "Juniper",
+      "image": "assets/img/notes/juniper.webp"
+     },
+     {
+      "name": "Pink Pepper",
+      "image": "assets/img/notes/pink-pepper.webp"
+     }
+    ],
+    "heart": [
+     {
+      "name": "Leather",
+      "image": "assets/img/notes/leather.webp"
+     },
+     {
+      "name": "Violet",
+      "image": "assets/img/notes/violet-leaves.webp"
+     },
+     {
+      "name": "Geranium",
+      "image": "assets/img/notes/geranium.webp"
+     }
+    ],
+    "base": [
+     {
+      "name": "Patchouli",
+      "image": "assets/img/notes/patchouli.webp"
+     },
+     {
+      "name": "Cedar Wood",
+      "image": "assets/img/notes/cedarwood.webp"
+     },
+     {
+      "name": "Vanilla",
+      "image": "assets/img/notes/vanilla.webp"
+     },
+     {
+      "name": "Tonka Bean",
+      "image": "assets/img/notes/tonka-bean.webp"
+     }
+    ]
+   },
+   "specs": [],
+   "shop": {
+    "category": "oils",
+    "price": "210",
+    "new": "false",
+    "name": "Leather Touch",
+    "order": "22",
+    "collection": "signature",
+    "best": "false",
+    "sale": "false"
+   }
+  },
+  {
+   "file": "product-lemon-grass.html",
+   "slug": "lemon-grass",
+   "name": "Lemon Grass",
+   "category": "Aromatic Oils",
+   "type_line": "Aromatic Oil · Citrus",
+   "tagline": "",
+   "description": [
+    "\"Lemon Grass\" Aromatic Oil is a vibrant and invigorating fragrance that captures the essence of lemongrass, known for its fresh, citrusy, and uplifting aroma. It exudes a distinctively bright and tangy aroma, reminiscent of freshly cut lemongrass stalks. Let its vibrant aroma awaken your senses, promote mental clarity, and uplift your spirit."
+   ],
+   "mock_price_now": 175.0,
+   "mock_price_was": null,
+   "badges": [],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/lemon-grass-citrus.webp",
+     "alt": "LEMON GRASS aromatic oil bottle",
+     "colour": ""
+    }
+   ],
+   "notes": {
+    "top": [
+     {
+      "name": "Lemon Grass",
+      "image": "assets/img/notes/lemongrass.webp"
+     },
+     {
+      "name": "Bergamot",
+      "image": "assets/img/notes/bergamot.webp"
+     },
+     {
+      "name": "Lime",
+      "image": "assets/img/notes/lime.webp"
+     },
+     {
+      "name": "Green Notes",
+      "image": "assets/img/notes/green-leaves.webp"
+     }
+    ],
+    "heart": [
+     {
+      "name": "Lavender",
+      "image": "assets/img/notes/lavender.webp"
+     },
+     {
+      "name": "Geranium",
+      "image": "assets/img/notes/geranium.webp"
+     },
+     {
+      "name": "Tea Tree",
+      "image": "assets/img/notes/tea-tree.webp"
+     }
+    ],
+    "base": [
+     {
+      "name": "Cedar Wood",
+      "image": "assets/img/notes/cedarwood.webp"
+     },
+     {
+      "name": "Vetiver",
+      "image": "assets/img/notes/vetiver.webp"
+     },
+     {
+      "name": "Musk",
+      "image": "assets/img/notes/musk.webp"
+     }
+    ]
+   },
+   "specs": [],
+   "shop": {
+    "category": "oils",
+    "price": "175",
+    "new": "false",
+    "name": "Lemon Grass",
+    "order": "37",
+    "family": "citrus",
+    "best": "false",
+    "sale": "false"
+   }
+  },
+  {
+   "file": "product-luxury-air.html",
+   "slug": "luxury-air",
+   "name": "Luxury Air",
+   "category": "Aromatic Oils",
+   "type_line": "Aromatic Oil · Luxurious",
+   "tagline": "",
+   "description": [
+    "\"Luxury Air\" Aromatic Oil is designed to convey a sense of opulence and sophistication. A fragrance that offers a luxurious and refined olfactory experience with a combination of premium notes to create a distinctive and elegant aroma. Allow the captivating notes to awaken your senses and ignite your passion, embracing the intensity and seduction that this luxurious aromatic oil brings."
+   ],
+   "mock_price_now": 185.0,
+   "mock_price_was": null,
+   "badges": [],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/luxury-air-luxurious.webp",
+     "alt": "LUXURY AIR aromatic oil bottle",
+     "colour": ""
+    }
+   ],
+   "notes": {
+    "top": [
+     {
+      "name": "Bergamot",
+      "image": "assets/img/notes/bergamot.webp"
+     },
+     {
+      "name": "Green Orange",
+      "image": "assets/img/notes/green-orange.webp"
+     },
+     {
+      "name": "Neroli",
+      "image": "assets/img/notes/neroli.webp"
+     }
+    ],
+    "heart": [
+     {
+      "name": "Jasmine",
+      "image": "assets/img/notes/jasmine.webp"
+     },
+     {
+      "name": "Cyclamen",
+      "image": "assets/img/notes/cyclamen.webp"
+     },
+     {
+      "name": "Persimmon",
+      "image": "assets/img/notes/persimmon.webp"
+     }
+    ],
+    "base": [
+     {
+      "name": "Musk",
+      "image": "assets/img/notes/musk.webp"
+     },
+     {
+      "name": "Cedarwood",
+      "image": "assets/img/notes/cedarwood.webp"
+     },
+     {
+      "name": "Amber",
+      "image": "assets/img/notes/amber.webp"
+     }
+    ]
+   },
+   "specs": [],
+   "shop": {
+    "category": "oils",
+    "price": "185",
+    "new": "false",
+    "name": "Luxury Air",
+    "order": "16",
+    "collection": "luxurious",
+    "best": "false",
+    "sale": "false"
+   }
+  },
+  {
+   "file": "product-mandarin.html",
+   "slug": "mandarin",
+   "name": "Mandarin",
+   "category": "Aromatic Oils",
+   "type_line": "Aromatic Oil · Fruity",
+   "tagline": "",
+   "description": [
+    "The fragrance of \"Mandarin\" Aromatic Oil is a harmonious blend that showcases the juicy and sweet notes of mandarin oranges. It exudes a lively and energizing aroma that is both tangy and uplifting. The scent is reminiscent of freshly peeled mandarins, evoking a sense of freshness, vitality, and positivity. Experience the vibrant and uplifting qualities of Mandarin Aromatic Oil and embrace its refreshing fragrance."
+   ],
+   "mock_price_now": 175.0,
+   "mock_price_was": null,
+   "badges": [],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/mandarin-fruity.webp",
+     "alt": "MANDARIN aromatic oil bottle",
+     "colour": ""
+    }
+   ],
+   "notes": {
+    "top": [
+     {
+      "name": "Mandarin",
+      "image": "assets/img/notes/mandarin.webp"
+     },
+     {
+      "name": "Bergamot",
+      "image": "assets/img/notes/bergamot.webp"
+     },
+     {
+      "name": "Lemon",
+      "image": "assets/img/notes/lemon.webp"
+     },
+     {
+      "name": "Green Notes",
+      "image": "assets/img/notes/green-leaves.webp"
+     }
+    ],
+    "heart": [
+     {
+      "name": "Neroli",
+      "image": "assets/img/notes/neroli.webp"
+     },
+     {
+      "name": "Petitgrain",
+      "image": "assets/img/notes/petitgrain.webp"
+     },
+     {
+      "name": "Jasmine",
+      "image": "assets/img/notes/jasmine.webp"
+     }
+    ],
+    "base": [
+     {
+      "name": "Amber",
+      "image": "assets/img/notes/amber.webp"
+     },
+     {
+      "name": "Sandalwood",
+      "image": "assets/img/notes/sandalwood.webp"
+     },
+     {
+      "name": "Musk",
+      "image": "assets/img/notes/musk.webp"
+     }
+    ]
+   },
+   "specs": [],
+   "shop": {
+    "category": "oils",
+    "price": "175",
+    "new": "false",
+    "name": "Mandarin",
+    "order": "40",
+    "family": "fruity",
+    "best": "false",
+    "sale": "false"
+   }
+  },
+  {
+   "file": "product-mellow.html",
+   "slug": "mellow",
+   "name": "Mellow",
+   "category": "Scent Solutions",
+   "type_line": "Scent Diffuser · Medium Area",
+   "tagline": "“Soothe Your Surroundings with Mellow’ s Fragrant Touch”",
+   "description": [
+    "\"Medium Area Scent Diffuser\" is typically designed to be compact and versatile. They may come in various shapes and styles, with an emphasis on functionality and ease of placement within different types of interiors. Their versatility and balanced coverage make them suitable for a range of settings where a moderate but noticeable fragrance presence is desired."
+   ],
+   "mock_price_now": 890.0,
+   "mock_price_was": null,
+   "badges": [],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/mellow-medium-area-scent-diffuser-1.webp",
+     "alt": "Mellow scent diffuser, view 1",
+     "colour": ""
+    },
+    {
+     "src": "assets/img/products/pd/mellow-medium-area-scent-diffuser-2.webp",
+     "alt": "Mellow scent diffuser, view 2",
+     "colour": ""
+    },
+    {
+     "src": "assets/img/products/pd/mellow-medium-area-scent-diffuser-3.webp",
+     "alt": "Mellow scent diffuser, view 3",
+     "colour": ""
+    }
+   ],
+   "notes": {},
+   "specs": [
+    {
+     "label": "Color",
+     "value": "Black"
+    },
+    {
+     "label": "Product Size",
+     "value": "W250 × D110 × H320mm"
+    },
+    {
+     "label": "Net Weight",
+     "value": "6.0 kg"
+    },
+    {
+     "label": "Suitable Coverage",
+     "value": "2000m³ / 600m² / 6000sqft"
+    },
+    {
+     "label": "Consumption",
+     "value": "5ml/hr±15%"
+    },
+    {
+     "label": "Power",
+     "value": "20W"
+    },
+    {
+     "label": "Input Voltage",
+     "value": "DC12V"
+    },
+    {
+     "label": "Installation",
+     "value": "Free standing/HVAC"
+    },
+    {
+     "label": "Bottle Capacity",
+     "value": "500ml Aluminum Bottle"
+    },
+    {
+     "label": "Material Design",
+     "value": "Metal Housing"
+    },
+    {
+     "label": "Package Size",
+     "value": "W330 × D190 × H470mm"
+    },
+    {
+     "label": "Built-In Fan",
+     "value": "Yes"
+    }
+   ],
+   "shop": {
+    "category": "diffusers",
+    "price": "890",
+    "new": "false",
+    "name": "Mellow",
+    "order": "1",
+    "coverage": "medium",
+    "best": "false",
+    "sale": "false"
+   }
+  },
+  {
+   "file": "product-mist.html",
+   "slug": "mist",
+   "name": "Mist",
+   "category": "Scent Solutions",
+   "type_line": "Scent Diffuser · Small to Medium Area",
+   "tagline": "“Discover Serenity in Every Spritz with Mist”",
+   "description": [
+    "\"Small to Medium Area Scent Diffuser\" is typically designed to be compact and versatile. They may come in various shapes and styles, with an emphasis on functionality and ease of placement within different types of interiors. Their versatility and balanced coverage make them suitable for a range of settings where a moderate but noticeable fragrance presence is desired."
+   ],
+   "mock_price_now": 890.0,
+   "mock_price_was": null,
+   "badges": [],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/mist-small-to-medium-area-scent-diffuser-1.webp",
+     "alt": "Mist scent diffuser, view 1",
+     "colour": ""
+    },
+    {
+     "src": "assets/img/products/pd/mist-small-to-medium-area-scent-diffuser-2.webp",
+     "alt": "Mist scent diffuser, view 2",
+     "colour": ""
+    },
+    {
+     "src": "assets/img/products/pd/mist-small-to-medium-area-scent-diffuser-3.webp",
+     "alt": "Mist scent diffuser, view 3",
+     "colour": ""
+    },
+    {
+     "src": "assets/img/products/pd/mist-small-to-medium-area-scent-diffuser-4.webp",
+     "alt": "Mist scent diffuser, view 4",
+     "colour": ""
+    }
+   ],
+   "notes": {},
+   "specs": [
+    {
+     "label": "Color",
+     "value": "Black"
+    },
+    {
+     "label": "Product Size",
+     "value": "176 × 85 × 211.6mm"
+    },
+    {
+     "label": "Package Size",
+     "value": "214 × 122 × 292mm"
+    },
+    {
+     "label": "Net Weight",
+     "value": "0.87 kg"
+    },
+    {
+     "label": "Gross weight",
+     "value": "1.40 kg"
+    },
+    {
+     "label": "Suitable Coverage",
+     "value": "300m² / 1000m³ / 3000 ft2"
+    },
+    {
+     "label": "Consumption",
+     "value": "2.6ml±/hr"
+    },
+    {
+     "label": "Noise Level",
+     "value": "<46dBa"
+    },
+    {
+     "label": "Power",
+     "value": "7W"
+    },
+    {
+     "label": "Input Voltage",
+     "value": "DC12V"
+    },
+    {
+     "label": "Installation",
+     "value": "Stand alone/Wall mounted"
+    },
+    {
+     "label": "Bottle Capacity",
+     "value": "450ml Pet bottle"
+    },
+    {
+     "label": "Material Design",
+     "value": "PP Plastic"
+    },
+    {
+     "label": "Control",
+     "value": "Manual"
+    }
+   ],
+   "shop": {
+    "category": "diffusers",
+    "price": "890",
+    "new": "false",
+    "name": "Mist",
+    "order": "13",
+    "coverage": "small medium",
+    "best": "false",
+    "sale": "false"
+   }
+  },
+  {
+   "file": "product-mistral.html",
+   "slug": "mistral",
+   "name": "Mistral",
+   "category": "Scent Solutions",
+   "type_line": "Scent Diffuser · Lobby",
+   "tagline": "“Elevate Your Surroundings with Mistral’s Fragrant Embrace”",
+   "description": [
+    "\"Lobby Scent Diffusers\" are typically designed to be aesthetically pleasing and seamlessly integrate into the decor of a lobby and providing a subtle and effective way to create a positive and memorable atmosphere in the first impression areas of a house or building. The carefully selected fragrance can contribute to identity, satisfaction, and overall guest experience."
+   ],
+   "mock_price_now": 2450.0,
+   "mock_price_was": 2900.0,
+   "badges": [
+    "New"
+   ],
+   "colours": [
+    {
+     "name": "Black",
+     "key": "black",
+     "hex": "#16141A"
+    },
+    {
+     "name": "Silver",
+     "key": "silver",
+     "hex": "#C9CBCF"
+    }
+   ],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/mistral-lobby-scent-diffuser-1.webp",
+     "alt": "Mistral scent diffuser in silver, view 1",
+     "colour": "silver"
+    },
+    {
+     "src": "assets/img/products/pd/mistral-lobby-scent-diffuser-2.webp",
+     "alt": "Mistral scent diffuser in black, view 2",
+     "colour": "black"
+    },
+    {
+     "src": "assets/img/products/pd/mistral-lobby-scent-diffuser-3.webp",
+     "alt": "Mistral scent diffuser in silver, view 3",
+     "colour": "silver"
+    }
+   ],
+   "notes": {},
+   "specs": [
+    {
+     "label": "Color",
+     "value": "Black, Silver"
+    },
+    {
+     "label": "Product Size",
+     "value": "W195 × D195 × H530mm"
+    },
+    {
+     "label": "Package Size",
+     "value": "W240 × D270 × H600mm"
+    },
+    {
+     "label": "Power",
+     "value": "9W"
+    },
+    {
+     "label": "Noise Level",
+     "value": "<50dba"
+    },
+    {
+     "label": "Net Weight",
+     "value": "5.2 kg"
+    },
+    {
+     "label": "Gross Weight",
+     "value": "6.4 kg"
+    },
+    {
+     "label": "Suitable Coverage",
+     "value": "1000m³ / 300m² / 3000sqft"
+    },
+    {
+     "label": "Oil Consumption",
+     "value": "5ml/hr"
+    },
+    {
+     "label": "Voltage",
+     "value": "DC 12V"
+    },
+    {
+     "label": "Installation",
+     "value": "Free Standing"
+    },
+    {
+     "label": "Bottle Capacity",
+     "value": "500ml Aluminum Bottle"
+    },
+    {
+     "label": "Material Design",
+     "value": "Anodized Aluminum Housing"
+    },
+    {
+     "label": "Machine Control",
+     "value": "PCB Remote control, 4 Timer Period in 24 Hours System"
+    }
+   ],
+   "shop": {
+    "category": "diffusers",
+    "price": "2450",
+    "new": "true",
+    "name": "Mistral",
+    "order": "3",
+    "coverage": "lobby",
+    "usage": "hotel",
+    "best": "true",
+    "sale": "true"
+   }
+  },
+  {
+   "file": "product-musk.html",
+   "slug": "musk",
+   "name": "Musk",
+   "category": "Aromatic Oils",
+   "type_line": "Aromatic Oil · Arabic",
+   "tagline": "",
+   "description": [
+    "\"Musk\" Aromatic Oil is a distinctive and captivating fragrance that has been prized for centuries. Musk essential oil is renowned for its warm, sensual, and earthy aroma. It possesses a unique ability to enhance and deepen the olfactory profile of fragrances, adding a luxurious and long-lasting quality. Its complex and enduring scent makes it a classic choice for those seeking a timeless and alluring fragrance experience."
+   ],
+   "mock_price_now": 195.0,
+   "mock_price_was": null,
+   "badges": [],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/musk-arabic.webp",
+     "alt": "MUSK aromatic oil bottle",
+     "colour": ""
+    }
+   ],
+   "notes": {
+    "top": [
+     {
+      "name": "Citrus",
+      "image": "assets/img/notes/citrus.webp"
+     },
+     {
+      "name": "Bergamot",
+      "image": "assets/img/notes/bergamot.webp"
+     },
+     {
+      "name": "Lemon",
+      "image": "assets/img/notes/lemon.webp"
+     }
+    ],
+    "heart": [
+     {
+      "name": "Jasmin",
+      "image": "assets/img/notes/jasmine.webp"
+     },
+     {
+      "name": "Rose",
+      "image": "assets/img/notes/rose.webp"
+     },
+     {
+      "name": "Lilly of the Valley",
+      "image": "assets/img/notes/lily-of-the-valley.webp"
+     }
+    ],
+    "base": [
+     {
+      "name": "Cedar Wood",
+      "image": "assets/img/notes/cedarwood.webp"
+     },
+     {
+      "name": "Amber",
+      "image": "assets/img/notes/amber.webp"
+     },
+     {
+      "name": "Vanilla",
+      "image": "assets/img/notes/vanilla.webp"
+     }
+    ]
+   },
+   "specs": [],
+   "shop": {
+    "category": "oils",
+    "price": "195",
+    "new": "false",
+    "name": "Musk",
+    "order": "29",
+    "collection": "arabic",
+    "best": "false",
+    "sale": "false"
+   }
+  },
+  {
+   "file": "product-paradise.html",
+   "slug": "paradise",
+   "name": "Paradise",
+   "category": "Aromatic Oils",
+   "type_line": "Aromatic Oil · Fresh and Sweet",
+   "tagline": "",
+   "description": [
+    "The fragrance of \"Paradise\" Aromatic Oil is a harmonious blend of tropical notes that combine to create a captivating and uplifting aroma. It features the exotic scents of lush fruits, delicate flowers, and refreshing greenery, reminiscent of a sun-kissed tropical oasis, inviting you to indulge in the pleasures of paradise. Allow its tropical notes to envelop you, creating a sense of calmness and joy. Embrace the delights of paradise and indulge in the blissful aroma that this aromatic oil brings."
+   ],
+   "mock_price_now": 175.0,
+   "mock_price_was": null,
+   "badges": [],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/paradise-fresh-and-sweet.webp",
+     "alt": "PARADISE aromatic oil bottle",
+     "colour": ""
+    }
+   ],
+   "notes": {
+    "top": [
+     {
+      "name": "Bergamot",
+      "image": "assets/img/notes/bergamot.webp"
+     },
+     {
+      "name": "Green Tea",
+      "image": "assets/img/notes/green-tea.webp"
+     },
+     {
+      "name": "Citrus Zest",
+      "image": "assets/img/notes/citrus-zest.webp"
+     }
+    ],
+    "heart": [
+     {
+      "name": "Jasmine",
+      "image": "assets/img/notes/jasmine.webp"
+     },
+     {
+      "name": "Freesia",
+      "image": "assets/img/notes/freesia.webp"
+     },
+     {
+      "name": "Lotus",
+      "image": "assets/img/notes/blue-lotus.webp"
+     }
+    ],
+    "base": [
+     {
+      "name": "Vanilla",
+      "image": "assets/img/notes/vanilla.webp"
+     },
+     {
+      "name": "Amber",
+      "image": "assets/img/notes/amber.webp"
+     },
+     {
+      "name": "Musk",
+      "image": "assets/img/notes/musk.webp"
+     },
+     {
+      "name": "Sandalwood",
+      "image": "assets/img/notes/sandalwood.webp"
+     },
+     {
+      "name": "Coconut",
+      "image": "assets/img/notes/coconut.webp"
+     }
+    ]
+   },
+   "specs": [],
+   "shop": {
+    "category": "oils",
+    "price": "175",
+    "new": "false",
+    "name": "Paradise",
+    "order": "32",
+    "family": "fresh-sweet",
+    "best": "false",
+    "sale": "false"
+   }
+  },
+  {
+   "file": "product-passion.html",
+   "slug": "passion",
+   "name": "Passion",
+   "category": "Aromatic Oils",
+   "type_line": "Aromatic Oil · Fresh and Sweet",
+   "tagline": "",
+   "description": [
+    "The fragrance of \"Passion\" Aromatic Oil is a sensual blend of enticing notes that combine to create a magnetic and seductive aroma. It intertwines floral undertones with hints of warm spices and exotic woods, resulting in a fragrance that is both elegant and provocative, creates an alluring scent that commands attention and leaves a lasting impression. Allow the captivating notes to awaken your senses and ignite your passion, embracing the intensity and seduction that this aromatic oil brings."
+   ],
+   "mock_price_now": 175.0,
+   "mock_price_was": null,
+   "badges": [],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/passion-fresh-and-sweet.webp",
+     "alt": "PASSION aromatic oil bottle",
+     "colour": ""
+    }
+   ],
+   "notes": {
+    "top": [
+     {
+      "name": "Bergamot",
+      "image": "assets/img/notes/bergamot.webp"
+     },
+     {
+      "name": "Pink Pepper",
+      "image": "assets/img/notes/pink-pepper.webp"
+     },
+     {
+      "name": "Mandarin",
+      "image": "assets/img/notes/mandarin.webp"
+     }
+    ],
+    "heart": [
+     {
+      "name": "Jasmine",
+      "image": "assets/img/notes/jasmine.webp"
+     },
+     {
+      "name": "Rose",
+      "image": "assets/img/notes/rose.webp"
+     },
+     {
+      "name": "Ylang-Ylang",
+      "image": "assets/img/notes/ylang-ylang.webp"
+     }
+    ],
+    "base": [
+     {
+      "name": "Vanilla",
+      "image": "assets/img/notes/vanilla.webp"
+     },
+     {
+      "name": "Amber",
+      "image": "assets/img/notes/amber.webp"
+     },
+     {
+      "name": "Patchouli",
+      "image": "assets/img/notes/patchouli.webp"
+     },
+     {
+      "name": "Sandalwood",
+      "image": "assets/img/notes/sandalwood.webp"
+     }
+    ]
+   },
+   "specs": [],
+   "shop": {
+    "category": "oils",
+    "price": "175",
+    "new": "false",
+    "name": "Passion",
+    "order": "33",
+    "family": "fresh-sweet",
+    "best": "false",
+    "sale": "false"
+   }
+  },
+  {
+   "file": "product-reed-diffuser.html",
+   "slug": "reed-diffuser",
+   "name": "Reed Diffuser",
+   "category": "Scent Solutions",
+   "type_line": "Home Scent · Eco Friendly",
+   "tagline": "",
+   "description": [
+    "\"Reed Diffuser\" typically consists of a decorative bottle or vessel filled with scented oil and a bundle of reeds. The reeds, usually made of natural materials like rattan or bamboo, absorb the scented oil and disperse the fragrance into the air. They provide a hands-free and decorative solution for those who appreciate a subtle and consistent scent throughout their living or working spaces.",
+    "Arrange the complementary sticks in your fragrance bottle and make sure to wash your hands afterwards. The fragrance sticks will give off a wonderful subtle fragrance without turning them around. However, if you’d prefer a more intense perfume experience, the sticks can be turned more often to suit your preference."
+   ],
+   "mock_price_now": 120.0,
+   "mock_price_was": 150.0,
+   "badges": [],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/reed-diffuser-1.webp",
+     "alt": "Reed Diffuser home scent",
+     "colour": ""
+    }
+   ],
+   "notes": {},
+   "specs": [],
+   "shop": {
+    "category": "diffusers",
+    "price": "120",
+    "new": "false",
+    "name": "Reed Diffuser",
+    "order": "11",
+    "usage": "home",
+    "best": "false",
+    "sale": "true"
+   }
+  },
+  {
+   "file": "product-regal.html",
+   "slug": "regal",
+   "name": "Regal",
+   "category": "Scent Solutions",
+   "type_line": "Scent Diffuser · Home & Office",
+   "tagline": "“Elevate Your Ambiances with the Essence of Regal’s Luxury”",
+   "description": [
+    "\"Luxury Home and Office Scent Diffuser\" is a sophisticated and stylish device designed to add a touch of opulence to home environments by dispersing fine fragrances. The combination of advanced technology, premium fragrances, and elegant design makes these diffusers a sought-after addition to upscale residences."
+   ],
+   "mock_price_now": 1150.0,
+   "mock_price_was": 1350.0,
+   "badges": [
+    "New"
+   ],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/regal-luxury-home-and-office-scent-diffuser-1.webp",
+     "alt": "Regal scent diffuser in silver, view 1",
+     "colour": "silver"
+    },
+    {
+     "src": "assets/img/products/pd/regal-luxury-home-and-office-scent-diffuser-2.webp",
+     "alt": "Regal scent diffuser in silver, view 2",
+     "colour": "silver"
+    },
+    {
+     "src": "assets/img/products/pd/regal-luxury-home-and-office-scent-diffuser-3.webp",
+     "alt": "Regal scent diffuser in silver, view 3",
+     "colour": "silver"
+    }
+   ],
+   "notes": {},
+   "specs": [
+    {
+     "label": "Color",
+     "value": "Black, Silver"
+    },
+    {
+     "label": "Product Size",
+     "value": "Diameeter 74 × 825mm (Base 145mm)"
+    },
+    {
+     "label": "Package Size",
+     "value": "W880 × D220 × H185mm"
+    },
+    {
+     "label": "Power",
+     "value": "6W"
+    },
+    {
+     "label": "Noise Level",
+     "value": "<50dba"
+    },
+    {
+     "label": "Net Weight",
+     "value": "3.5 kg"
+    },
+    {
+     "label": "Gross Weight",
+     "value": "4.8 kg"
+    },
+    {
+     "label": "Suitable Coverage",
+     "value": "200m³ / 60m² / 600sqft"
+    },
+    {
+     "label": "Oil Consumption",
+     "value": "1.5ml/h ±10%"
+    },
+    {
+     "label": "Voltage",
+     "value": "DC 12V"
+    },
+    {
+     "label": "Installation",
+     "value": "Free Standing"
+    },
+    {
+     "label": "Bottle Capacity",
+     "value": "100ml PET Bottle"
+    },
+    {
+     "label": "Material Design",
+     "value": "Aluminum Housing with Anodized Finishing"
+    }
+   ],
+   "shop": {
+    "category": "diffusers",
+    "price": "1150",
+    "new": "true",
+    "name": "Regal",
+    "order": "4",
+    "usage": "home office",
+    "best": "true",
+    "sale": "true"
+   }
+  },
+  {
+   "file": "product-sandal.html",
+   "slug": "sandal",
+   "name": "Sandal",
+   "category": "Aromatic Oils",
+   "type_line": "Aromatic Oil · Woody",
+   "tagline": "",
+   "description": [
+    "Sandalwood is known for its aromatic and therapeutic properties. \"Sandal\" Aromatic Oil is believed to promote relaxation, reduce anxiety, and enhance meditation. It has been used for centuries in various cultural and religious practices for its spiritual significance and grounding qualities. Allow its distinctive aroma to transport you to a place of tranquility and serenity that exudes a sense of grounding and relaxation."
+   ],
+   "mock_price_now": 175.0,
+   "mock_price_was": null,
+   "badges": [],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/sandal-woody.webp",
+     "alt": "SANDAL aromatic oil bottle",
+     "colour": ""
+    }
+   ],
+   "notes": {
+    "top": [
+     {
+      "name": "Bergamot",
+      "image": "assets/img/notes/bergamot.webp"
+     },
+     {
+      "name": "Cardamom",
+      "image": "assets/img/notes/cardamom.webp"
+     },
+     {
+      "name": "Black Pepper",
+      "image": "assets/img/notes/black-pepper.webp"
+     }
+    ],
+    "heart": [
+     {
+      "name": "Sandal Wood",
+      "image": "assets/img/notes/sandalwood.webp"
+     },
+     {
+      "name": "Jasmine",
+      "image": "assets/img/notes/jasmine.webp"
+     },
+     {
+      "name": "Rose",
+      "image": "assets/img/notes/rose.webp"
+     }
+    ],
+    "base": [
+     {
+      "name": "Vanilla",
+      "image": "assets/img/notes/vanilla.webp"
+     },
+     {
+      "name": "Amber",
+      "image": "assets/img/notes/amber.webp"
+     },
+     {
+      "name": "Musk",
+      "image": "assets/img/notes/musk.webp"
+     }
+    ]
+   },
+   "specs": [],
+   "shop": {
+    "category": "oils",
+    "price": "175",
+    "new": "false",
+    "name": "Sandal",
+    "order": "42",
+    "family": "woody",
+    "best": "false",
+    "sale": "false"
+   }
+  },
+  {
+   "file": "product-sensense.html",
+   "slug": "sensense",
+   "name": "Sensense",
+   "category": "Aromatic Oils",
+   "type_line": "Aromatic Oil · Luxurious",
+   "tagline": "",
+   "description": [
+    "\"Sensense\" Aromatic Oil is a luxurious blend designed to elevate your sensory experience and provide a heightened connection to your surroundings. Crafted with precision, this aromatic oil captures the essence of natural elements, infusing your space with an enchanting aura of tranquility. With every drop of Sensense Aromatic Oil, you invite a renewed appreciation for the world around you. Transform your surroundings into a sanctuary of sensorial delight, where the artful fusion of nature’s finest elements guides you on a journey of relaxation and connection."
+   ],
+   "mock_price_now": 185.0,
+   "mock_price_was": null,
+   "badges": [],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/sensense-luxurious.webp",
+     "alt": "SENSENSE aromatic oil bottle",
+     "colour": ""
+    }
+   ],
+   "notes": {
+    "top": [
+     {
+      "name": "Lime",
+      "image": "assets/img/notes/lime.webp"
+     },
+     {
+      "name": "Citrus",
+      "image": "assets/img/notes/citrus.webp"
+     },
+     {
+      "name": "Pine Apple",
+      "image": "assets/img/notes/pineapple.webp"
+     }
+    ],
+    "heart": [
+     {
+      "name": "Jasmine",
+      "image": "assets/img/notes/jasmine.webp"
+     },
+     {
+      "name": "Magnolia",
+      "image": "assets/img/notes/magnolia.webp"
+     },
+     {
+      "name": "Freesia",
+      "image": "assets/img/notes/freesia.webp"
+     },
+     {
+      "name": "Muguet",
+      "image": "assets/img/notes/lily-of-the-valley.webp"
+     }
+    ],
+    "base": [
+     {
+      "name": "Amber",
+      "image": "assets/img/notes/amber.webp"
+     },
+     {
+      "name": "Musk",
+      "image": "assets/img/notes/musk.webp"
+     },
+     {
+      "name": "Patchouli",
+      "image": "assets/img/notes/patchouli.webp"
+     },
+     {
+      "name": "Sandalwood",
+      "image": "assets/img/notes/sandalwood.webp"
+     }
+    ]
+   },
+   "specs": [],
+   "shop": {
+    "category": "oils",
+    "price": "185",
+    "new": "false",
+    "name": "Sensense",
+    "order": "17",
+    "collection": "luxurious",
+    "best": "false",
+    "sale": "false"
+   }
+  },
+  {
+   "file": "product-stormy-desert.html",
+   "slug": "stormy-desert",
+   "name": "Stormy Desert",
+   "category": "Aromatic Oils",
+   "type_line": "Aromatic Oil · Arabic",
+   "tagline": "",
+   "description": [
+    "\"Stormy Desert\" Aromatic Oil is a captivating and enchanting fragrance derived from the essence of the stormy desert. It is a unique blend of natural aromatic treasures found in this harsh and majestic landscape. When used in aromatherapy, it creates a calming and soothing atmosphere, helping to relax the mind and alleviate stress. The oil’s natural properties can enhance your mood, uplift your spirits, and promote overall well-being."
+   ],
+   "mock_price_now": 195.0,
+   "mock_price_was": 230.0,
+   "badges": [],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/stormy-desert-arabic.webp",
+     "alt": "STORMY DESERT aromatic oil bottle",
+     "colour": ""
+    }
+   ],
+   "notes": {
+    "top": [
+     {
+      "name": "Petrichor",
+      "image": "assets/img/notes/petrichor.webp"
+     },
+     {
+      "name": "Bergamot",
+      "image": "assets/img/notes/bergamot.webp"
+     },
+     {
+      "name": "Cactus Flower",
+      "image": "assets/img/notes/cactus-flower.webp"
+     }
+    ],
+    "heart": [
+     {
+      "name": "Dry Earth",
+      "image": "assets/img/notes/dry-earth.webp"
+     },
+     {
+      "name": "Olibanum (Frankincense)",
+      "image": "assets/img/notes/olibanum.webp"
+     },
+     {
+      "name": "Sage",
+      "image": "assets/img/notes/sage.webp"
+     }
+    ],
+    "base": [
+     {
+      "name": "Agar Wood",
+      "image": "assets/img/notes/agarwood.webp"
+     },
+     {
+      "name": "Amber",
+      "image": "assets/img/notes/amber.webp"
+     },
+     {
+      "name": "Patchouli",
+      "image": "assets/img/notes/patchouli.webp"
+     },
+     {
+      "name": "Sandalwood",
+      "image": "assets/img/notes/sandalwood.webp"
+     }
+    ]
+   },
+   "specs": [],
+   "shop": {
+    "category": "oils",
+    "price": "195",
+    "new": "false",
+    "name": "Stormy Desert",
+    "order": "30",
+    "collection": "arabic",
+    "best": "false",
+    "sale": "true"
+   }
+  },
+  {
+   "file": "product-taj-sunset.html",
+   "slug": "taj-sunset",
+   "name": "Taj Sunset",
+   "category": "Aromatic Oils",
+   "type_line": "Aromatic Oil · Signature Collection",
+   "tagline": "",
+   "description": [
+    "\"Taj Sun Set\" Aromatic Oil by ATMOCARE’s Signature Collection is a fragrance that is inspired by the atmosphere and imagery associated with the Taj Mahal at Sunset. A harmonious blend of fresh, floral, and woody notes, creating a scent that evoke warm, romantic, and exotic sensations. A sweet and light signature scent typically characterized by its balanced composition."
+   ],
+   "mock_price_now": 210.0,
+   "mock_price_was": null,
+   "badges": [],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/taj-sunset-signature-collection.webp",
+     "alt": "TAJ SUNSET aromatic oil bottle",
+     "colour": ""
+    }
+   ],
+   "notes": {
+    "top": [
+     {
+      "name": "Bergamot",
+      "image": "assets/img/notes/bergamot.webp"
+     },
+     {
+      "name": "Lemon",
+      "image": "assets/img/notes/lemon.webp"
+     },
+     {
+      "name": "Green Apple",
+      "image": "assets/img/notes/green-apple.webp"
+     }
+    ],
+    "heart": [
+     {
+      "name": "Jasmine",
+      "image": "assets/img/notes/jasmine.webp"
+     },
+     {
+      "name": "Rose",
+      "image": "assets/img/notes/rose.webp"
+     },
+     {
+      "name": "Lily of the Valley",
+      "image": "assets/img/notes/lily-of-the-valley.webp"
+     }
+    ],
+    "base": [
+     {
+      "name": "Patchouli",
+      "image": "assets/img/notes/patchouli.webp"
+     },
+     {
+      "name": "Sandalwood",
+      "image": "assets/img/notes/sandalwood.webp"
+     },
+     {
+      "name": "Cedar wood",
+      "image": "assets/img/notes/cedarwood.webp"
+     },
+     {
+      "name": "White Musk",
+      "image": "assets/img/notes/white-musk.webp"
+     }
+    ]
+   },
+   "specs": [],
+   "shop": {
+    "category": "oils",
+    "price": "210",
+    "new": "false",
+    "name": "Taj Sunset",
+    "order": "23",
+    "collection": "signature",
+    "best": "false",
+    "sale": "false"
+   }
+  },
+  {
+   "file": "product-touch-me.html",
+   "slug": "touch-me",
+   "name": "Touch Me",
+   "category": "Aromatic Oils",
+   "type_line": "Aromatic Oil · Fresh and Sweet",
+   "tagline": "",
+   "description": [
+    "The fragrance of \"Touch Me\" Aromatic Oil is a delicate blend of alluring and enticing notes. It combines floral undertones with hints of warm spices and subtle musk, resulting in a fragrance that is both sensual and inviting. The combination of these elements creates an aroma that stimulates the senses and evokes a sense of desire and connection. Embrace the power of touch and let this aromatic oil ignite passion and connection in your life."
+   ],
+   "mock_price_now": 175.0,
+   "mock_price_was": 210.0,
+   "badges": [],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/touch-me-fresh-and-sweet.webp",
+     "alt": "TOUCH ME aromatic oil bottle",
+     "colour": ""
+    }
+   ],
+   "notes": {
+    "top": [
+     {
+      "name": "Bergamot",
+      "image": "assets/img/notes/bergamot.webp"
+     },
+     {
+      "name": "Blackcurrant",
+      "image": "assets/img/notes/blackcurrant.webp"
+     },
+     {
+      "name": "Pink Pepper",
+      "image": "assets/img/notes/pink-pepper.webp"
+     }
+    ],
+    "heart": [
+     {
+      "name": "Jasmine",
+      "image": "assets/img/notes/jasmine.webp"
+     },
+     {
+      "name": "Rose",
+      "image": "assets/img/notes/rose.webp"
+     },
+     {
+      "name": "Ylang-Ylang",
+      "image": "assets/img/notes/ylang-ylang.webp"
+     }
+    ],
+    "base": [
+     {
+      "name": "Vanilla",
+      "image": "assets/img/notes/vanilla.webp"
+     },
+     {
+      "name": "Amber",
+      "image": "assets/img/notes/amber.webp"
+     },
+     {
+      "name": "Patchouli",
+      "image": "assets/img/notes/patchouli.webp"
+     },
+     {
+      "name": "Sandalwood",
+      "image": "assets/img/notes/sandalwood.webp"
+     },
+     {
+      "name": "Musk",
+      "image": "assets/img/notes/musk.webp"
+     }
+    ]
+   },
+   "specs": [],
+   "shop": {
+    "category": "oils",
+    "price": "175",
+    "new": "false",
+    "name": "Touch Me",
+    "order": "34",
+    "family": "fresh-sweet",
+    "best": "false",
+    "sale": "true"
+   }
+  },
+  {
+   "file": "product-toxic-killi.html",
+   "slug": "toxic-killi",
+   "name": "Toxic Killi",
+   "category": "Aromatic Oils",
+   "type_line": "Aromatic Oil · Luxurious",
+   "tagline": "",
+   "description": [
+    "Imagine being enveloped in a harmonious fusion of exotic Arabian scents and the alluring sweetness of delectable treats. With \"Toxic Killi\" Aromatic Oil, the air carries an enchanting aroma, drawing you into a world of sensory delight. At first encounter, the fragrance evokes the mystique of the Middle East, with wafts of spices, resins, and ancient traditions."
+   ],
+   "mock_price_now": 185.0,
+   "mock_price_was": null,
+   "badges": [],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/toxic-killi-luxurious.webp",
+     "alt": "TOXIC KILLI aromatic oil bottle",
+     "colour": ""
+    }
+   ],
+   "notes": {
+    "top": [
+     {
+      "name": "Bergamot",
+      "image": "assets/img/notes/bergamot.webp"
+     },
+     {
+      "name": "Cardamom",
+      "image": "assets/img/notes/cardamom.webp"
+     },
+     {
+      "name": "Pink Pepper",
+      "image": "assets/img/notes/pink-pepper.webp"
+     },
+     {
+      "name": "Mandarin",
+      "image": "assets/img/notes/mandarin.webp"
+     },
+     {
+      "name": "Saffron",
+      "image": "assets/img/notes/saffron.webp"
+     }
+    ],
+    "heart": [
+     {
+      "name": "Jasmine",
+      "image": "assets/img/notes/jasmine.webp"
+     },
+     {
+      "name": "Rose",
+      "image": "assets/img/notes/rose.webp"
+     },
+     {
+      "name": "Oudh",
+      "image": "assets/img/notes/agarwood.webp"
+     },
+     {
+      "name": "Fig",
+      "image": "assets/img/notes/fig.webp"
+     },
+     {
+      "name": "Cinnamon",
+      "image": "assets/img/notes/cinnamon.webp"
+     }
+    ],
+    "base": [
+     {
+      "name": "Vanilla",
+      "image": "assets/img/notes/vanilla.webp"
+     },
+     {
+      "name": "Amber",
+      "image": "assets/img/notes/amber.webp"
+     },
+     {
+      "name": "Patchouli",
+      "image": "assets/img/notes/patchouli.webp"
+     },
+     {
+      "name": "Sandalwood",
+      "image": "assets/img/notes/sandalwood.webp"
+     },
+     {
+      "name": "Tonka Bean",
+      "image": "assets/img/notes/tonka-bean.webp"
+     }
+    ]
+   },
+   "specs": [],
+   "shop": {
+    "category": "oils",
+    "price": "185",
+    "new": "false",
+    "name": "Toxic Killi",
+    "order": "18",
+    "collection": "luxurious",
+    "best": "false",
+    "sale": "false"
+   }
+  },
+  {
+   "file": "product-trendy-breeze.html",
+   "slug": "trendy-breeze",
+   "name": "Trendy Breeze",
+   "category": "Aromatic Oils",
+   "type_line": "Aromatic Oil · Aquatic",
+   "tagline": "",
+   "description": [
+    "\"Trendy Breeze\" Aromatic Oil is a refreshing and invigorating fragrance that embodies the spirit of modern trends and contemporary style. Its refreshing scent creates a lively and positive ambiance, infusing your surroundings with a sense of vibrancy and style. Let its refreshing fragrance awaken your senses, uplift your mood, and infuse your surroundings with a touch of vibrancy."
+   ],
+   "mock_price_now": 175.0,
+   "mock_price_was": null,
+   "badges": [],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/trendy-breeze-aquatic.webp",
+     "alt": "TRENDY BREEZE aromatic oil bottle",
+     "colour": ""
+    }
+   ],
+   "notes": {
+    "top": [
+     {
+      "name": "Bergamot",
+      "image": "assets/img/notes/bergamot.webp"
+     },
+     {
+      "name": "Mandarin",
+      "image": "assets/img/notes/mandarin.webp"
+     },
+     {
+      "name": "Green Tea",
+      "image": "assets/img/notes/green-tea.webp"
+     }
+    ],
+    "heart": [
+     {
+      "name": "Freesia",
+      "image": "assets/img/notes/freesia.webp"
+     },
+     {
+      "name": "Hedione",
+      "image": "assets/img/notes/hedione.webp"
+     },
+     {
+      "name": "Aqua Notes",
+      "image": "assets/img/notes/aquatic-notes.webp"
+     }
+    ],
+    "base": [
+     {
+      "name": "Amber",
+      "image": "assets/img/notes/amber.webp"
+     },
+     {
+      "name": "Sandalwood",
+      "image": "assets/img/notes/sandalwood.webp"
+     },
+     {
+      "name": "White Musk",
+      "image": "assets/img/notes/white-musk.webp"
+     }
+    ]
+   },
+   "specs": [],
+   "shop": {
+    "category": "oils",
+    "price": "175",
+    "new": "false",
+    "name": "Trendy Breeze",
+    "order": "26",
+    "collection": "aquatic",
+    "best": "false",
+    "sale": "false"
+   }
+  },
+  {
+   "file": "product-vanilla.html",
+   "slug": "vanilla",
+   "name": "Vanilla",
+   "category": "Aromatic Oils",
+   "type_line": "Aromatic Oil · Foody",
+   "tagline": "",
+   "description": [
+    "The fragrance of \"Vanilla\" Aromatic Oil is a harmonious blend of creamy, sweet, and slightly floral notes. It exudes a warm and comforting aroma that is both comforting and alluring. The scent is reminiscent of freshly baked goods, creamy desserts, and a sense of homey comfort. Let its warm and inviting aroma create a sense of homey comfort and relaxation."
+   ],
+   "mock_price_now": 175.0,
+   "mock_price_was": null,
+   "badges": [],
+   "colours": [],
+   "gallery": [
+    {
+     "src": "assets/img/products/pd/vanilla-foody.webp",
+     "alt": "VANILLA aromatic oil bottle",
+     "colour": ""
+    }
+   ],
+   "notes": {
+    "top": [
+     {
+      "name": "Vanilla",
+      "image": "assets/img/notes/vanilla.webp"
+     },
+     {
+      "name": "Orange",
+      "image": "assets/img/notes/orange.webp"
+     },
+     {
+      "name": "Bergamot",
+      "image": "assets/img/notes/bergamot.webp"
+     },
+     {
+      "name": "Creamy",
+      "image": "assets/img/notes/creamy.webp"
+     }
+    ],
+    "heart": [
+     {
+      "name": "Tonka Bean",
+      "image": "assets/img/notes/tonka-bean.webp"
+     },
+     {
+      "name": "Benzoin/Styrax",
+      "image": "assets/img/notes/benzoin-or-styrax.webp"
+     }
+    ],
+    "base": [
+     {
+      "name": "Amber",
+      "image": "assets/img/notes/amber.webp"
+     },
+     {
+      "name": "Sandal/Cedar Wood",
+      "image": "assets/img/notes/sandalwood.webp"
+     },
+     {
+      "name": "Musk",
+      "image": "assets/img/notes/musk.webp"
+     }
+    ]
+   },
+   "specs": [],
+   "shop": {
+    "category": "oils",
+    "price": "175",
+    "new": "false",
+    "name": "Vanilla",
+    "order": "45",
+    "family": "foody",
+    "best": "false",
+    "sale": "false"
+   }
+  }
+ ],
+ "zip_products": [
+  "Aura",
+  "Glimmer",
+  "Mistral Pro",
+  "Spark",
+  "Spark Pro"
+ ]
+}

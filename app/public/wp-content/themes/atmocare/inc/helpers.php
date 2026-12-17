@@ -224,8 +224,10 @@ function atmocare_button( $value, string $class = 'btn btn--primary', bool $arro
  * @param string $id      ID for the heading element (referenced by aria-labelledby).
  * @param string $class   Extra classes on .section-heading.
  * @param mixed  $post_id Field source (post ID or 'option').
+ * @param string $title_class Extra classes on the h2.
+ * @param string $hl_class    Class on the optional {prefix}_highlight span appended to the title.
  */
-function atmocare_section_heading( string $prefix, string $id, string $class = '', $post_id = false ): void {
+function atmocare_section_heading( string $prefix, string $id, string $class = '', $post_id = false, string $title_class = '', string $hl_class = '' ): void {
 	$title = atmocare_text( "{$prefix}_title", $post_id );
 	if ( '' === $title ) {
 		return;
@@ -237,7 +239,8 @@ function atmocare_section_heading( string $prefix, string $id, string $class = '
 		<?php if ( $eyebrow ) : ?>
 			<span class="section-heading__eyebrow"><?php echo esc_html( $eyebrow ); ?></span>
 		<?php endif; ?>
-		<h2 class="section-heading__title" id="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $title ); ?></h2>
+		<?php $highlight = atmocare_text( "{$prefix}_highlight", $post_id ); ?>
+		<h2 class="section-heading__title <?php echo esc_attr( $title_class ); ?>" id="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $title ); ?><?php if ( $highlight ) : ?> <span<?php echo $hl_class ? ' class="' . esc_attr( $hl_class ) . '"' : ''; ?>><?php echo esc_html( $highlight ); ?></span><?php endif; ?></h2>
 		<?php if ( $text ) : ?>
 			<p class="section-heading__text"><?php echo esc_html( $text ); ?></p>
 		<?php endif; ?>

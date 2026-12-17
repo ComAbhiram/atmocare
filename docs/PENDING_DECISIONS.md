@@ -23,6 +23,15 @@ A pending decision pauses only the module that depends on it. Everything else co
 | Stock quantities | Not supplied | Stock managed per product only where a quantity is supplied; otherwise stock status only |
 | Product commercial data for HTML-only products | Not verified | Imported as drafts |
 
+## Content items waiting for the owner (recorded 2026-12-17)
+
+| Item | Current handling | Owner action |
+|---|---|---|
+| Video testimonials show placeholder names and stock avatars in the approved HTML | Not imported; tiles render without names | Supply real names/roles and consent, or approve the placeholders |
+| Home "Best Sellers" and "Featured" sections | Hidden, because their chosen products are drafts | Publish those products (with verified prices) or choose others |
+| 39 HTML-only products are drafts | No sheet price, so not published | Confirm prices and stock in the sheet |
+| "Save N%" figure | Calculated from real regular and sale prices, rounded down | Confirm rounding down is acceptable |
+
 ## Deferred future integrations (out of current scope)
 
 | Integration | Status | Notes |

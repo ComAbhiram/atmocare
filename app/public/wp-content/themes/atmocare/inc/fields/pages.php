@@ -8,7 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 $atmocare_banner_pages = array();
-foreach ( array( 'about', 'clients', 'contact', 'scent-contracting' ) as $atmocare_tpl ) {
+foreach ( array( 'about', 'clients', 'contact', 'scent-contracting', 'scent-project' ) as $atmocare_tpl ) {
 	$atmocare_banner_pages[] = array( array( 'param' => 'page_template', 'operator' => '==', 'value' => "page-templates/{$atmocare_tpl}.php" ) );
 }
 $atmocare_banner_pages[] = array( array( 'param' => 'page_type', 'operator' => '==', 'value' => 'posts_page' ) );

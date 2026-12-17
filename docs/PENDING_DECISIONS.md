@@ -35,6 +35,7 @@ A pending decision pauses only the module that depends on it. Everything else co
 | Contact form recipient | Provisional: info@atmocare.com (Contact page > Enquiry form > Send enquiries to) | Client to confirm the enquiry inbox before launch |
 | SMTP for site email | Not configured; locally all mail is caught by Local's Mailpit (http://localhost:10205), nothing leaves the machine | Before launch: approved SMTP provider, From address on the client domain, SPF/DKIM/DMARC check (Forms standard, Sections 10-13, 21) |
 | Enquiry retention | Enquiries are saved privately in the admin (Enquiries) with their email delivery state | Client to set how long enquiries are kept (privacy policy) |
+| Scent Contracting card "Hotel Reception, Downtown Dubai" | Links to the Corporate Scent Contracting page, as in the approved HTML (both cards open project-detail.html) | Supply its own project content, or remove the card |
 | "Save N%" figure | Calculated from regular and sale prices, rounded down (e.g. 28.65% shows as 28%) | None; kept as default |
 
 ## Deferred future integrations (out of current scope)

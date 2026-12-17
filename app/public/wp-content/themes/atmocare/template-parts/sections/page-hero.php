@@ -25,6 +25,9 @@ if ( ! atmocare_is_visible( 'banner_visible', $atmocare_pid ) ) {
 				<nav class="breadcrumb" aria-label="<?php esc_attr_e( 'Breadcrumb', 'atmocare' ); ?>">
 					<ol>
 						<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'atmocare' ); ?></a></li>
+						<?php foreach ( array_reverse( $atmocare_pid ? get_post_ancestors( $atmocare_pid ) : array() ) as $atmocare_up ) : ?>
+							<li><a href="<?php echo esc_url( get_permalink( $atmocare_up ) ); ?>"><?php echo esc_html( get_the_title( $atmocare_up ) ); ?></a></li>
+						<?php endforeach; ?>
 						<li aria-current="page"><?php echo esc_html( get_the_title( $atmocare_pid ) ); ?></li>
 					</ol>
 				</nav>

@@ -73,7 +73,9 @@ Deterministic scheduler, no AI. Disabled by default. Astra runs only prepared, a
 | Both unavailable | Nothing is called; queue and branches stay as they are |
 | Astra allowance back | Next tick runs the next task (budget permitting) |
 
-Claude counts as unavailable when marked (`claude-limited`) or when its session transcripts for this project have not changed for 20 minutes. That is an idle signal: it cannot tell a usage limit from Claude simply not being used, so only approved, independent tasks are queued.
+Trigger modes (`trigger limit|idle`):
+- **limit** (default): runs only while Claude is marked unavailable with `claude-limited [minutes]` (default 300). Inactive projects never use the Codex allowance.
+- **idle** (opt-in): also runs after 20 minutes without Claude activity on this project (session transcripts unchanged). Idle cannot tell a usage limit from Claude simply not being used.
 
 Limits come from `mode.env` and are shared with Claude's own Astra calls (economy: 2 runs per rolling 5 h, 1 at a time, effort medium). The budget is a safeguard, not a measure of the real allowance. A real usage-limit error blocks all calls until the reported reset; failed tasks are never retried automatically.
 
@@ -84,7 +86,8 @@ Controls (run from the project folder in Git Bash, or in Claude Code as `! bash 
 | `enable` / `disable` | allow / forbid fallback runs |
 | `start` / `stop` | start / stop the hidden background loop (checks every 10 min). `stop` also ends a running task and returns it to `ready`; partial work stays in its worktree |
 | `pause` / `resume` | hold / release the queue |
-| `claude-limited [minutes]` / `claude-back` | mark Claude unavailable / available by hand |
+| `trigger limit` / `trigger idle` | choose the trigger mode |
+| `claude-limited [minutes]` / `claude-back` | mark Claude unavailable (usage limit) / available again |
 | `status` | states, queue, background loop |
 
 The loop is a normal process for this project only: it ends at sign-out or reboot. No startup task or service exists.
@@ -93,4 +96,4 @@ Queue: `queue/TEMPLATE.md` lists the required sections; tasks missing one, or wi
 
 Recovery when Claude returns: `bash scripts/fallback.sh status`, then for each task in `review/`: `git diff main...fallback/<id>`, run the task's tests, merge or fix, run any importer, then `bash scripts/fallback.sh done <id>`. Remove the worktree with `git worktree remove .collaboration/worktrees/fb-<id>` once merged. This step is manual: Claude does it at the start of its next session.
 
-Self-test (simulated Astra and Claude, temporary repo, no model calls): `bash scripts/test-fallback.sh` (18 checks).
+Self-test (simulated Astra and Claude, temporary repo, no model calls): `bash scripts/test-fallback.sh` (20 checks).

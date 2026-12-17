@@ -5,6 +5,8 @@
 #
 #   scripts/fallback.sh enable | disable      allow / forbid fallback runs (default: disabled)
 #   scripts/fallback.sh pause  | resume       hold / release the queue without disabling
+#   scripts/fallback.sh trigger limit|idle    limit (default): run only while Claude is marked limited;
+#                                             idle: also run after FALLBACK_IDLE_MIN minutes of no Claude activity
 #   scripts/fallback.sh claude-limited [min]  mark Claude unavailable now (optional: for <min> minutes)
 #   scripts/fallback.sh claude-back           clear that mark (Claude is working again)
 #   scripts/fallback.sh status                states, queue, budget, background process
@@ -17,9 +19,9 @@
 #   review  : finished, committed on branch fallback/<id>, waiting for Claude
 #   failed  : error or touched files outside its list; work kept on its branch
 #
-# Claude counts as unavailable when it is marked so, or when none of its session transcripts for this
-# project changed for FALLBACK_IDLE_MIN minutes (default 20). That is an idle signal: it cannot tell a
-# usage limit from Claude simply not being in use, which is why only prepared, approved tasks run.
+# Claude counts as unavailable when it is marked limited. Only in trigger mode "idle" does inactivity count
+# too: none of its session transcripts for this project changed for FALLBACK_IDLE_MIN minutes (default 20).
+# Idle cannot tell a usage limit from Claude simply not being used, so it is off by default.
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -36,12 +38,13 @@ REQUIRED=( "Id:" "Approved: yes" "Depends:" "Files:" "## Objective" "## Standard
 mkdir -p "$Q"/{ready,running,review,failed,done}
 now() { date -u +%s; }
 log() { printf '%s %s\n' "$(date -u +%FT%TZ)" "$*" >> "$Q/fallback.log"; echo "$*"; }
-conf() { FALLBACK=disabled; PAUSED=no; CLAUDE_LIMITED_UNTIL=0; LOOP_PID=""; [ -f "$CONF" ] && . "$CONF"; }
-save() { printf 'FALLBACK=%s\nPAUSED=%s\nCLAUDE_LIMITED_UNTIL=%s\nLOOP_PID=%s\n' "$FALLBACK" "$PAUSED" "$CLAUDE_LIMITED_UNTIL" "$LOOP_PID" > "$CONF.$$" && mv -f "$CONF.$$" "$CONF"; }
+conf() { FALLBACK=disabled; PAUSED=no; TRIGGER=limit; CLAUDE_LIMITED_UNTIL=0; LOOP_PID=""; [ -f "$CONF" ] && . "$CONF"; }
+save() { printf 'FALLBACK=%s\nPAUSED=%s\nTRIGGER=%s\nCLAUDE_LIMITED_UNTIL=%s\nLOOP_PID=%s\n' "$FALLBACK" "$PAUSED" "$TRIGGER" "$CLAUDE_LIMITED_UNTIL" "$LOOP_PID" > "$CONF.$$" && mv -f "$CONF.$$" "$CONF"; }
 field() { sed -n "s/^$1:[[:space:]]*//p" "$2" | head -1; }
 
 claude_available() { # 0 = available (fallback must not run)
   conf; [ "$CLAUDE_LIMITED_UNTIL" -gt "$(now)" ] && return 1
+  [ "$TRIGGER" = idle ] || return 0
   local newest=0 dir t
   IFS=':' read -ra dirs <<<"$TRANSCRIPTS"
   for dir in "${dirs[@]}"; do
@@ -109,7 +112,7 @@ tick() {
 status() {
   conf; local s
   claude_available && s=active || s=unavailable
-  echo "fallback=$FALLBACK paused=$PAUSED claude=$s (idle limit ${IDLE_MIN} min)"
+  echo "fallback=$FALLBACK trigger=$TRIGGER paused=$PAUSED claude=$s"
   grep -h '^ASTRA_STATE\|^RESET_AT' "$COLLAB/state.env" 2>/dev/null | tr '\n' ' '; echo
   [ -f "$COLLAB/mode.env" ] && grep -h '^MODE' "$COLLAB/mode.env"
   local d; for d in ready running review failed done; do printf '%-8s %s\n' "$d" "$(ls "$Q/$d" 2>/dev/null | sed 's/\.md$//' | tr '\n' ' ')"; done
@@ -119,6 +122,7 @@ status() {
 cmd="${1:-status}"; shift || true
 case "$cmd" in
   enable|disable) conf; FALLBACK="${cmd}d"; save; echo "fallback $FALLBACK" ;;
+  trigger) case "${1:-}" in limit|idle) conf; TRIGGER="$1"; save; echo "trigger $TRIGGER" ;; *) echo "trigger limit|idle"; exit 2 ;; esac ;;
   pause)  conf; PAUSED=yes; save; echo paused ;;
   resume) conf; PAUSED=no; save; echo resumed ;;
   claude-limited) conf; CLAUDE_LIMITED_UNTIL=$(( $(now) + ${1:-300} * 60 )); save; echo "Claude marked unavailable" ;;
@@ -129,10 +133,13 @@ case "$cmd" in
   start)
     conf; [ "$FALLBACK" = enabled ] || { echo "enable fallback first"; exit 1; }
     # Detached hidden process for this project only; it ends at sign-out or reboot (no startup task).
-    LOOP_PID=$(powershell -NoProfile -Command "(Start-Process -WindowStyle Hidden -PassThru -FilePath '$(cygpath -w "$(command -v bash)")' -ArgumentList '\"$(cygpath -w "$0")\" loop').Id" | tr -d '\r')
+    powershell -NoProfile -Command "(Start-Process -WindowStyle Hidden -PassThru -FilePath '$(cygpath -w "$(command -v bash)")' -WorkingDirectory '$(cygpath -w "$ROOT")' -ArgumentList '\"$(cygpath -w "$ROOT/scripts/fallback.sh")\" loop' -RedirectStandardOutput '$(cygpath -w "$Q/loop.out")' -RedirectStandardError '$(cygpath -w "$Q/loop.err")').Id" > "$Q/loop.pid" 2>&1 < /dev/null   # file, not a pipe: the loop inherits the handle
+    LOOP_PID=$(tr -dc '0-9' < "$Q/loop.pid")
     save; echo "background loop started (pid $LOOP_PID)" ;;
   stop)
     conf; [ -n "$LOOP_PID" ] && taskkill //T //F //PID "$LOOP_PID" >/dev/null 2>&1
+    # also any loop of this project started another way (matched on this script's own path)
+    powershell -NoProfile -Command "Get-CimInstance Win32_Process | Where-Object { \$_.CommandLine -like '*$(cygpath -w "$ROOT/scripts/fallback.sh")*loop*' -and \$_.Name -eq 'bash.exe' } | ForEach-Object { Stop-Process -Id \$_.ProcessId -Force }" < /dev/null > /dev/null 2>&1
     for p in "$COLLAB"/runs/fb-*/winpid; do [ -f "$p" ] && taskkill //T //F //PID "$(cat "$p")" >/dev/null 2>&1; done
     for f in "$Q/running/"*.md; do [ -f "$f" ] && mv "$f" "$Q/ready/"; done
     LOOP_PID=""; save; echo "stopped; any interrupted task is back in ready (its branch keeps partial work)" ;;

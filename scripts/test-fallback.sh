@@ -52,6 +52,10 @@ fb enable >/dev/null
 touch "$T/claude/s.jsonl"
 ok "Claude active: nothing runs" '[[ "$(fb tick 2>\&1)" == *"Claude active"* ]]'
 touch -d "-30 minutes" "$T/claude/s.jsonl"
+ok "limit-only (default): idle Claude does not trigger a run" '[[ "$(fb tick 2>&1)" == *"Claude active"* ]] && [ -f "$T/c/queue/ready/t1.md" ]'
+ok "limit-only: explicit limit mark triggers" '[[ "$(fb claude-limited 1; fb status)" == *"claude=unavailable"* ]]'
+fb claude-back >/dev/null
+fb trigger idle >/dev/null
 fb pause >/dev/null
 ok "paused: nothing runs" '[[ "$(fb tick 2>\&1)" == *paused* ]]'
 fb resume >/dev/null

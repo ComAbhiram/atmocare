@@ -47,3 +47,4 @@ Thumbs.db
 /.collaboration/fallback.env
 /.collaboration/queue/fallback.log
 /.collaboration/queue/running/
+/.collaboration/queue/loop.*

@@ -19,6 +19,8 @@ A pending decision pauses only the module that depends on it. Everything else co
 |---|---|---|
 | VAT | Not confirmed (inclusive/exclusive, rate, registration) | WooCommerce taxes **disabled**. No VAT line shown. To configure when confirmed |
 | Shipping rates and destinations | Not confirmed | Zone "UAE — TEMPORARY TEST (rates not approved)", flat rate "Shipping — to be confirmed (TEST, AED 0)", UAE only. **Must be replaced before launch** |
+| Order email sender and new-order recipient | Not confirmed | Provisional: WooCommerce emails sent From "Atmocare <info@atmocare.com>" (same provisional address as enquiries). New-order notifications go to the WordPress admin email (developer address in this local build). Set the final sender and the shop's order-notification recipient before launch (WooCommerce > Settings > Emails) |
+| Checkout terms | Terms page set to "Terms and Conditions" (provisional text) | One approved checkbox links the Terms and the Privacy Policy; both pages stay provisional until the client approves them (launch check) |
 | Free shipping | Not confirmed | None |
 | Stock quantities | Not supplied | Stock managed per product only where a quantity is supplied; otherwise stock status only |
 | Product commercial data for HTML-only products | Not verified | Imported as drafts |

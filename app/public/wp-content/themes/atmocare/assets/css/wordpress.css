@@ -31,3 +31,32 @@
 .card-rail .swiper-button-disabled { opacity: .35; cursor: default; }
 .icon--flip { transform: scaleX(-1); }
 .hero__media picture { display: contents; }
+
+/* Checkout on WooCommerce's field markup (form-row > label + .woocommerce-input-wrapper) */
+.woocommerce-checkout .form-row { margin: 0; }
+.woocommerce-checkout .co-country { display: none !important; } /* one allowed country; address-i18n.js would show it */
+.woocommerce-checkout .woocommerce-input-wrapper { display: block; }
+.woocommerce-checkout .form-row .optional { color: var(--muted); font-style: normal; font-weight: 400; }
+.woocommerce-checkout .form-row .required { color: inherit; text-decoration: none; }
+.woocommerce-checkout .woocommerce-invalid .field__input { border-color: #b42318; box-shadow: 0 0 0 1px #b42318; }
+.woocommerce-checkout .checkout-inline-error-message { margin-top: .4rem; color: #b42318; font-size: var(--fs-xs); }
+.woocommerce-checkout .woocommerce-account-fields { display: grid; gap: 1.25rem; }
+.co-summary #payment, .co-place, .co-pay { display: grid; gap: 1.25rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+.co-pay__title { float: left; width: 100%; padding: 0; font-size: var(--fs-h3); font-weight: 400; }
+.co-pay__title + * { clear: both; }
+.co-terms .co-check { align-items: flex-start; font-weight: 400; }
+.co-terms .co-check a { text-decoration: underline; text-underline-offset: 2px; }
+.co-terms .woocommerce-invalid .co-check__box, .co-terms.woocommerce-invalid .co-check__box { border-color: #b42318; }
+.co-summary .woocommerce-remove-coupon { margin-left: .35rem; color: var(--muted); font-size: var(--fs-xs); text-decoration: underline; }
+.co-ship-rate { display: flex; gap: .5rem; justify-content: flex-end; }
+.woocommerce-NoticeGroup-checkout, .co > .container > .woocommerce-notices-wrapper:not(:empty) { margin-bottom: 1.5rem; }
+.woocommerce-form-login-toggle .showlogin { text-decoration: underline; text-underline-offset: 2px; }
+
+/* WooCommerce notices (cart, checkout, account): quiet bordered panels in the site palette */
+.co__inner > .woocommerce-NoticeGroup { grid-column: 1 / -1; }
+:is(.cart, .co, .account) :is(.woocommerce-error, .woocommerce-message, .woocommerce-info) { display: grid; gap: .35rem; margin: 0 0 1.5rem; padding: 1rem 1.25rem; border: 1px solid var(--line); border-left: 3px solid var(--ink); border-radius: calc(var(--radius) - 5px); background: #fff; list-style: none; font-size: var(--fs-sm); }
+:is(.cart, .co, .account) .woocommerce-error { border-left-color: #b42318; }
+:is(.cart, .co, .account) .woocommerce-message { border-left-color: #5E2187; }
+:is(.cart, .co, .account) :is(.woocommerce-error, .woocommerce-message, .woocommerce-info) a:not(.btn) { text-decoration: underline; text-underline-offset: 2px; }
+:is(.cart, .co, .account) :is(.woocommerce-message, .woocommerce-info) .button { float: right; margin-left: 1rem; text-decoration: underline; }
+.oc-note { margin-top: 1.5rem; color: var(--muted); font-size: var(--fs-sm); }

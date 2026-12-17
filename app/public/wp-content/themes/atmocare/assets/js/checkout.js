@@ -1,0 +1,57 @@
+/* Checkout additions on top of WooCommerce's checkout.js: the ship-to radios show the shipping fields, the coupon
+   field in the summary applies codes through WooCommerce's apply_coupon endpoint, and the Place Order lock icon is
+   put back after WooCommerce resets the button text. */
+(() => {
+  const $ = window.jQuery;
+  const params = window.wc_checkout_params;
+  if (!$ || !params) return;
+  const body = $(document.body);
+
+  // ship to billing / to a different address
+  const fields = document.querySelector('[data-ship-fields]');
+  document.querySelectorAll('[data-ship-option]').forEach(opt => opt.addEventListener('change', () => {
+    const on = opt.value === '1' && opt.checked;
+    fields.hidden = !on;
+    fields.disabled = !on;
+    if (on) fields.querySelector('input:not([type=hidden]), select')?.focus();
+    body.trigger('update_checkout');
+  }));
+
+  // coupon
+  const input = document.querySelector('[data-coupon-input]');
+  const btn = document.querySelector('[data-coupon-apply]');
+  const msg = document.querySelector('[data-coupon-msg]');
+  const say = (text, tone) => { msg.textContent = text; msg.dataset.tone = tone; msg.hidden = !text; };
+  const apply = () => {
+    const code = input.value.trim();
+    if (!code) { input.focus(); return; }
+    btn.disabled = true;
+    $.post(params.wc_ajax_url.toString().replace('%%endpoint%%', 'apply_coupon'), { security: params.apply_coupon_nonce, coupon_code: code })
+      .done(html => {
+        const box = document.createElement('div');
+        box.innerHTML = html;
+        const error = box.querySelector('.woocommerce-error, [role="alert"].is-error, .is-error');
+        say(box.textContent.trim().replace(/\s+/g, ' '), error ? 'error' : 'success');
+        if (!error) { input.value = ''; body.trigger('applied_coupon_in_checkout', [code]); }
+        body.trigger('update_checkout', { update_shipping_method: false });
+      })
+      .fail(() => say(input.dataset.failed || 'The coupon could not be applied. Please try again.', 'error'))
+      .always(() => { btn.disabled = false; });
+  };
+  if (input && btn) {
+    btn.addEventListener('click', apply);
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); apply(); } });
+    input.addEventListener('input', () => { if (msg.dataset.tone === 'error') say('', ''); });
+  }
+
+  // WooCommerce sets #place_order's text on load and on payment changes, which drops the icon
+  const button = document.getElementById('place_order');
+  const icon = button && button.querySelector('svg')?.cloneNode(true);
+  const restore = () => {
+    const b = document.getElementById('place_order');
+    if (icon && b && !b.querySelector('svg')) b.prepend(icon.cloneNode(true));
+  };
+  body.on('updated_checkout payment_method_selected', restore);
+  document.addEventListener('change', e => { if (e.target.name === 'payment_method') setTimeout(restore); });
+  restore();
+})();

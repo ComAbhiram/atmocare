@@ -4,7 +4,7 @@
 HTML → WordPress + WooCommerce conversion of the approved Atmocare site. Local site root `D:\wp sites\atmocare` (Local by Flywheel, `http://atmocare.local`), repo `ComAbhiram/atmocare` (local commits only, nothing pushed).
 
 ## Current phase
-Development (owner authorisation 2026-12-17). Phase 3a (pages) by Claude; WP-A (shop) and WP-B (single product) delegated to Astra in worktrees `.collaboration/worktrees/wp-a`, `wp-b`.
+Development, Phase 3a (pages) by Claude in Economy mode. WP-A (shop) and WP-B (single product) are integrated; their old worktrees are still on disk, verified safe to remove (owner has not yet approved deletion).
 
 ## Completed
 - 2026-12-17 Collaboration setup: repo, `CLAUDE.md`, `AGENTS.md`, `.collaboration/`, `scripts/astra.sh` runner (self-test 14/14).
@@ -14,9 +14,12 @@ Development (owner authorisation 2026-12-17). Phase 3a (pages) by Claude; WP-A (
 - 2026-12-17 Product reconciliation and import: 55 products (8 published with sheet prices, 47 drafts), Aura imported as a variable product. Report: `docs/PRODUCT_RECONCILIATION.md`.
 - 2026-12-17 Card rail component + capacity-based Swiper initializer (`template-parts/components/card-rail.php`, `assets/js/rails.js`).
 
+- 2026-12-17 WP-A / WP-B integrated (d7837c3); AED 1 placeholder prices with launch gate `scripts/check-launch.php` and report `docs/CATALOGUE_GAPS.md`.
+- 2026-12-17 Economy mode, budget and fallback scheduler (`scripts/fallback.sh`, limit-only trigger, loop running for this project).
+- 2026-12-17 Pages: Home, Shop, Product, Blog, About (803eb8e), Clients (0822447), Contact with enquiry form handler (835593b).
+
 ## In progress
-- Phase 3a (Claude): home page sections, About, Clients, Contact form, legal, 404, blog, Scent Contracting.
-- WP-A / WP-B (Astra), contract `.collaboration/contracts/STORE_INTERFACE.md`.
+- Phase 3a: legal template with table of contents (privacy, terms, shipping, refunds), Scent Contracting page. 404 is queued for Astra (`.collaboration/queue/ready/p3a-404.md`).
 
 ## Pending
 - WP-C (cart, drawer, COD checkout, emails, My Account) after WP-A/B are integrated.
@@ -25,7 +28,7 @@ Development (owner authorisation 2026-12-17). Phase 3a (pages) by Claude; WP-A (
 - Open owner decisions and launch gates: `docs/PENDING_DECISIONS.md`.
 
 ## Next session — exact starting point
-`bash scripts/astra.sh status` for the delegated packages, then integrate their worktrees (review diff, copy into the main theme, test live), then continue Phase 3a per `.collaboration/TASK_BOARD.md`.
+`bash scripts/fallback.sh status` (recover anything in review/ or failed/), then build `page-templates/legal.php` (pages 3, 20, 21, 22 already point to it), then Scent Contracting, then WP-C per `.collaboration/TASK_BOARD.md`.
 
 ## Memory / graph
 Repo docs are the durable memory. Graphify to be initialised now that the theme foundation exists (`graphify-out/`, git-ignored).

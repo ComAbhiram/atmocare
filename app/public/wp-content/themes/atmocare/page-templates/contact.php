@@ -56,7 +56,7 @@ $atmocare_icons = array(
 								?>
 								<li class="cu-item">
 									<span class="cu-item__icon" aria-hidden="true"><?php echo atmocare_icon( $atmocare_icons[ $atmocare_kind ], 'icon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
-									<h3 class="cu-item__title"><?php echo esc_html( $atmocare_card['title'] ); ?></h3>
+									<h3 class="cu-item__title"><?php echo esc_html( $atmocare_card['title'] ?? '' ); ?></h3>
 									<<?php echo $atmocare_tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed tag name. ?> class="cu-item__text"><?php echo implode( '<br>', $atmocare_html ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped per line. ?></<?php echo $atmocare_tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 								</li>
 							<?php endforeach; ?>

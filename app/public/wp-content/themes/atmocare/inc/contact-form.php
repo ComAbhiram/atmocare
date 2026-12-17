@@ -44,9 +44,27 @@ add_action(
 				'menu_icon'       => 'dashicons-email-alt',
 				'menu_position'   => 26,
 				'supports'        => array( 'title', 'editor' ),
-				'capability_type' => 'page',
-				'capabilities'    => array( 'create_posts' => 'do_not_allow' ),
-				'map_meta_cap'    => true,
+				// Only shop managers and administrators (manage_woocommerce) can list, read, edit or delete enquiries.
+				'capabilities'    => array(
+					'edit_post'              => 'manage_woocommerce',
+					'read_post'              => 'manage_woocommerce',
+					'delete_post'            => 'manage_woocommerce',
+					'edit_posts'             => 'manage_woocommerce',
+					'edit_others_posts'      => 'manage_woocommerce',
+					'edit_private_posts'     => 'manage_woocommerce',
+					'edit_published_posts'   => 'manage_woocommerce',
+					'read_private_posts'     => 'manage_woocommerce',
+					'delete_posts'           => 'manage_woocommerce',
+					'delete_private_posts'   => 'manage_woocommerce',
+					'delete_others_posts'    => 'manage_woocommerce',
+					'delete_published_posts' => 'manage_woocommerce',
+					'publish_posts'          => 'do_not_allow',
+					'create_posts'           => 'do_not_allow',
+				),
+				'map_meta_cap'    => false,
+				'exclude_from_search' => true,
+				'query_var'       => false,
+				'rewrite'         => false,
 			)
 		);
 	}

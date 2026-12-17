@@ -1,6 +1,6 @@
 # Atmocare — Discovery Report and Implementation Plan
 
-Status: **awaiting owner approval** (2026-12-17). No conversion work has started.
+Status: **approved and in development** (owner authorisation 2026-12-17, "Final Project Decisions and Development Authorization"). Decisions: `docs/DECISIONS.md`; open items: `docs/PENDING_DECISIONS.md`; progress: `docs/PROJECT_STATUS.md`.
 Labels: **[F]** verified fact, **[A]** assumption, **[?]** unknown or needs the owner.
 
 ---
@@ -34,8 +34,8 @@ Labels: **[F]** verified fact, **[A]** assumption, **[?]** unknown or needs the 
 | 3 | `clients.html` | page hero, client wall, testimonials, final CTA | Page "Clients" | `page-templates/clients.php` (reuses the home testimonials and clients parts) |
 | 4 | `shop.html` | page hero (changes per category), filter sidebar, toolbar, grid, pagination, category intro | WooCommerce shop and category archives | `woocommerce/archive-product.php` override |
 | 5 | `product-*.html` (47 pages; `product-detail.html` is only a redirect stub) | product (gallery, info, swatches, qty, buy), specs/notes, reviews tab with form, related | WooCommerce single product | `woocommerce/single-product.php` + hooks; one template for all products |
-| 6 | `scent-contracting.html` | page hero, intro, project cards (2), final CTA | Page "Scent Contracting" plus a `project` CPT archive section | `page-templates/scent-contracting.php` |
-| 7 | `project-detail.html` | page hero, intro, features (7 items), CTA | Single `project` | `single-project.php` |
+| 6 | `scent-contracting.html` | page hero, intro, project cards (2), final CTA | Page "Scent Contracting" (SCF sections incl. project cards) | `page-templates/scent-contracting.php` |
+| 7 | `project-detail.html` | page hero, intro, features (7 items), CTA | Project detail content held in the Scent Contracting page (no CPT, Q2); the detail view is rendered from that page's SCF data | `page-templates/scent-contracting.php` |
 | 8 | `blog.html` | page hero, articles grid (client-side paging from `blog-data.js`), final CTA | Posts page | `home.php` |
 | 9 | `blog-detail.html` | post hero, body, related articles, final CTA | Single post | `single.php` |
 | 10 | `contact.html` | page hero, contact info, enquiry form (name, email, phone, location, message, captcha) | Page "Contact" | `page-templates/contact.php` + `admin-post` form handler |
@@ -64,7 +64,7 @@ The page-by-page field mapping (Section 6) lists every editable item. Counts:
 | Blog articles | 18 (title, date, tag, banner, cover, excerpt, body) | `blog-data.js` | Posts (tag becomes a Category) |
 | Testimonials | 4 on home (video, poster, avatar, quote, name, role), clients page variant | HTML | Options page repeater |
 | Client logos | 20 files (19 on home, more on the clients wall) | `assets/img/clients` | Options page gallery |
-| Scent-contracting projects | 2 | HTML | `project` CPT |
+| Scent-contracting projects | 2 | HTML | SCF repeater on the Scent Contracting page |
 | Videos | 8 MP4 (39 MB) | `assets/video` | Media Library |
 | Legal pages | 4 | HTML | Pages (body in the editor) |
 | Global | logo (header and footer), phones (3), email, address, socials, credit logo, copyright | header/footer | Theme Settings options page |
@@ -98,23 +98,22 @@ A full asset register (path, role, destination, alt text, status) will be genera
 **Theme** `app/public/wp-content/themes/atmocare/` (custom classic theme, WooCommerce support):
 ```
 style.css  functions.php  theme.json (minimal)
-front-page.php  home.php  single.php  page.php  404.php  index.php  single-project.php
+front-page.php  home.php  single.php  page.php  404.php  index.php
 page-templates/  about.php  clients.php  contact.php  scent-contracting.php  legal.php
 template-parts/  header/  footer/  sections/  components/ (card, rail, section-heading, picture, pagination)
 woocommerce/     archive-product.php  single-product.php  content-product.php  cart/  checkout/  emails/  (documented overrides only)
 inc/  setup.php  enqueue.php  helpers.php (visibility, image, link helpers)  scf.php (options pages, guards)
       woocommerce.php (hooks, filters, swatches)  shop-filters.php  contact-form.php  mega-menu.php
 assets/ css/ (style.css from the HTML, split only where needed)  js/ (HTML scripts + smoothscroll.js + swiper)  fonts/  img/ (theme-owned icons)
-acf-json/  (SCF Local JSON. Folder name to verify on the installed SCF)
-tools/   import/ (WP-CLI eval-file importers, idempotent)
+inc/fields/  (SCF field groups registered in PHP: version-controlled, no Local JSON sync needed)
+scripts/import/ (repo root; WP-CLI eval-file importers, idempotent)
 ```
-**Plugin** `atmocare-core` (small, recommended by Doc 02 §3 and Doc 24 §24.2): registers the `project` CPT and any product data that must survive a theme change. Optional. The alternative is to keep everything in the theme. Owner decision.
+**No custom plugin and no custom post type.** Scent Contracting is the only service page; its projects are SCF content inside that page (owner decision Q2), so the `atmocare-core` plugin is not needed (Q16 closed).
 
 **Content model**
 - Pages: Home, About, Clients, Scent Contracting, Contact, Blog (posts page), 4 legal pages, plus WooCommerce Shop, Cart, Checkout and My Account.
 - Posts: 18 articles. The HTML `tag` becomes a post Category (used for "related").
-- CPT `project` (public, single pages, archive off; the listing lives in the Scent Contracting page).
-- WooCommerce: `product_cat` (7 top-level categories), `pa_colour` (global attribute; swatch hex stored as term meta via SCF), and filter facets (Section 7).
+- WooCommerce: `product_cat` (6 top-level categories), `pa_colour` (global attribute; swatch hex stored as term meta via SCF), and filter facets (Section 7).
 - Options pages (SCF): **Theme Settings** (logo, contacts, address, socials, footer text, copyright, sticky WhatsApp/email, credit), **Shared Sections** (testimonials repeater, client-logo gallery, recipients list, final CTA defaults).
 
 **Rendering rules (from Docs 02, 07, 16, 22)**: one `atmocare_section_visible()` helper; every section template part opens with the visibility check; image fields return IDs and render through `wp_get_attachment_image()` / `<picture>`; editor output is wrapped in template-owned parent classes; Swiper is registered once and enqueued only where a rail renders; `smoothscroll.js` is enqueued once with `defer` before `main.js`.
@@ -138,7 +137,7 @@ Every group starts with `{section}_visible` (True/False, default on, missing = v
 | Home › Testimonials / Clients / Blog / Final CTA | title and text fields. Items come from Shared Sections and latest posts |
 | About | hero (title, image), profile (title, WYSIWYG, image/stats as in HTML), aroma solutions, values (vision, mission, values repeater), CTA |
 | Clients | hero, client wall title (logos from Shared Sections), testimonials heading |
-| Scent Contracting | hero, intro (title, WYSIWYG, image), projects heading (cards from `project` CPT), CTA |
+| Scent Contracting | hero, intro (title, WYSIWYG, image), projects heading (cards from an SCF repeater on the page), CTA |
 | Project (CPT) | hero image, intro WYSIWYG, `features` repeater (title, text), CTA |
 | Contact | hero, info blocks (from Theme Settings plus extra text), form labels, recipient email (admin-only) |
 | Legal pages | hero title, intro, updated date. Body in the editor (TOC built from H2s) |
@@ -153,9 +152,9 @@ Every group starts with `{section}_visible` (True/False, default on, missing = v
 
 | Requirement | Implementation | Notes |
 |---|---|---|
-| 7 main categories | `product_cat` terms: Scent Solutions, Aromatic Oils, Scent Contracting, Home Fragrance, Car Fragrance, Other Aromatic Products, Perfumes | Scent Contracting is a service page in the HTML (Section 12, Q2) |
+| 6 main categories | `product_cat` terms: Scent Solutions, Aromatic Oils, Home Fragrance, Car Fragrance, Other Aromatic Products, Perfumes | Scent Contracting is a dynamic SCF service page and a separate menu link, not a category (Q2) |
 | Simple products (oils, candles…) | WooCommerce simple products | |
-| **Colour variants with own price** | **Variable products** with the global attribute `pa_colour` (Black, White, Silver…). Each variation has its own regular/sale price, SKU, stock and image | Native WooCommerce, no plugin. New colours are added as attribute terms in admin |
+| **Colour variants with own price** | **Variable products** with the global attribute `pa_colour` (Black, White, Silver…). Each variation can carry its own price, stock and image where supplied; otherwise it inherits the product price (no per-colour data is invented) | Native WooCommerce, no plugin. New colours are added as attribute terms in admin |
 | Price updates on colour change | Theme JS listens to WooCommerce `found_variation` / `reset_data`, updates `.pd-info__price`, the swatch label and the gallery filter. Swatches are the HTML radio UI bound to the hidden variation `<select>` | No custom pricing code. WooCommerce computes prices server-side |
 | Fragrance Notes and Specifications on every product | SCF field group on `product` with both groups always available. Frontend renders each only when it has rows. Headings and tabs are hidden when empty | Meets the "empty sections and headings hidden" requirement |
 | Filters (collection, family, coverage, usage, price, best/new/sale) | Global attributes `pa_collection`, `pa_fragrance_family`, `pa_coverage`, `pa_usage`. Price via `min_price`/`max_price`. Sale via `post__in wc_get_product_ids_on_sale()`. New = `badge` field (or date). Bestseller = product tag | Server-side query and pagination, `pre_get_posts` limited to product queries |
@@ -164,14 +163,15 @@ Every group starts with `{section}_visible` (True/False, default on, missing = v
 | Related products | `woocommerce_output_related_products` in the HTML card markup | |
 | Cart, mini-cart count | Classic cart, AJAX add-to-cart, cart fragments update `[data-cart-count]` | |
 | Coupons | Native | |
-| Checkout | Classic checkout styled to the HTML. Fields: billing, shipping, Emirate as a state select (UAE states), ship-to-different-address | Guest checkout per the HTML (Q5) |
-| VAT 5% | WooCommerce tax: UAE standard 5%, prices exclusive (as the HTML checkout computes) | Needs owner confirmation (Q4) |
-| Shipping | HTML shows "To be confirmed" | Rates needed (Q4) |
-| Payments | HTML: Card + Cash on Delivery. COD native. Card gateway unknown | Sandbox only (Q3) |
+| Checkout | Classic shortcode checkout styled to the HTML. Fields: billing, shipping, Emirate as a state select (UAE states), ship-to-different-address | Guest checkout on, account creation optional (Q5) |
+| VAT | **Taxes disabled** until the owner confirms the treatment (Q4). No inclusive/exclusive assumption | Launch gate in `PENDING_DECISIONS.md` |
+| Shipping | Temporary test zone "UAE — TEMPORARY TEST (rates not approved)", flat rate AED 0 labelled "to be confirmed". UAE only. No free-shipping rule | Replace before launch (Q4) |
+| Payments | **Cash on Delivery only** (native). Mamo Pay, Tabby, Stripe deferred: not installed, not shown. Checkout keeps standard gateway hooks so they can be added later | Q3 |
 | Order confirmation, payment failed | `thankyou.php` override with a failed-status branch | |
 | Emails | WooCommerce email templates restyled from `emails/order-confirmation.html` | SMTP setup later (Doc 19) |
 | Search | Header search panel → WooCommerce product search (`post_type=product`) | |
-| My Account, wishlist | Not in the HTML (Q6, Q7) | |
+| My Account | Native WooCommerce My Account, styled with the site tokens (Q6) | |
+| Wishlist | Not built; wishlist controls removed from the HTML markup (Q7) | |
 | HPOS | Default on for new stores. Code uses CRUD APIs only | |
 
 ---
@@ -184,7 +184,7 @@ Plan:
 - Data comes from `product_cat` (top level ordered by term order, children shown in the panel). New categories appear automatically. An admin-ordered WordPress menu is the alternative if manual curation is wanted (Q10).
 - Layout: left column lists the top-level categories. Hover, focus or click on one shows its subcategories plus a category image or teaser on the right. On mobile, the drawer shows a nested accordion.
 - Accessibility: disclosure pattern (`button aria-expanded`), Esc closes, focus is managed, it works without hover.
-- This is **new UI not present in the approved HTML**. Doc 01 §6 requires reference research (Behance MCP) and a proposal before building. I will deliver one static mock in the existing design language for approval before implementation.
+- This is **new UI not present in the approved HTML**. Owner decision: no Behance research; the mock-up is built in the existing design language and presented for approval before the final look. Data layer and accessible behaviour can be built meanwhile.
 - The current flat category links (Scent Solutions, Aromatic Oils, Scent Contracting) are replaced by the Categories trigger. Home, Bestseller, Sale and Shop All stay as they are in the HTML (Q10 confirms).
 
 ---
@@ -223,11 +223,11 @@ Work packages are grouped to keep Astra calls few and substantial (about 11k fix
 | 0 | Environment: verify Local WP-CLI/DB, backup, install and activate WooCommerce and SCF, base WooCommerce settings (AED, UAE, pages), staging noindex | Claude | approval | backup and plugin record |
 | 1 | Asset register and content extraction script (HTML → JSON per page), product data reconciliation sheet (HTML vs spreadsheet vs zip) | Claude | 0 | `docs/ASSET_REGISTER.md`, `docs/PRODUCT_DATA.md` |
 | 2 | Theme foundation: theme skeleton, enqueue (CSS, fonts, `main.js`, smoothscroll, Swiper handle), header/footer/menus, Theme Settings and Shared Sections, helpers (visibility, picture, link), editor-safe CSS wrappers, `FIELD_GROUPS.md` | Claude | 0 | theme boots, header/footer match the HTML |
-| 3a | Static pages: Home (all sections), About, Clients, Contact (with form handler), legal, 404, Blog (posts and importer), Scent Contracting and `project` CPT | Claude | 2 | pages match the HTML, prefilled |
+| 3a | Static pages: Home (all sections), About, Clients, Contact (with form handler), legal, 404, Blog (posts and importer), Scent Contracting (SCF page with its project content, no CPT) | Claude | 2 | pages match the HTML, prefilled |
 | 3b | **WP-A: WooCommerce catalogue**: archive template, product card part, server-side filters and pagination, sort tabs, category banners and intros, search | **Astra** (medium) | 2 (interfaces frozen) | `woocommerce/archive-product.php`, `content-product.php`, `inc/shop-filters.php`, `assets/js/shop.js` port |
 | 3c | **WP-B: single product**: template, gallery, colour swatches on variations, dynamic price, notes and specs (SCF, hidden when empty), tabs, reviews, related | **Astra** (high) | 2, SCF product group from Claude | `woocommerce/single-product.php`, `inc/woocommerce.php` (product part), `assets/js/product.js` port |
-| 4 | Product and category import (variable products for colours, attributes, notes/specs, images) | Claude | 1, 3b/3c interfaces, Q1 answered | importer plus data |
-| 5 | **WP-C: cart, checkout, thank-you/failed, emails** styled to the HTML, Emirate states, COD, sandbox card | **Astra** (medium) | 3b/3c, Q3–Q5 | `woocommerce/cart`, `checkout`, `emails` overrides |
+| 4 | Product and category import (variable products for colours, attributes, notes/specs, images) **— done 2026-12-17**, see `docs/PRODUCT_RECONCILIATION.md` | Claude | 1, Q1 | `scripts/import/03-products.php` |
+| 5 | **WP-C: cart page and cart drawer, checkout (COD only), thank-you/failed, emails, My Account styling**, Emirate states | **Astra** | 3b/3c | `woocommerce/cart`, `checkout`, `myaccount`, `emails` overrides |
 | 6 | Mega menu: research, mock, approval, build | Claude | 2, Q10 | `inc/mega-menu.php`, menu JS/CSS |
 | 7 | Integration, regression, cross-review: Astra reviews Claude's high-risk code (form handler, visibility helpers, importers); Claude reviews Astra's packages | both | 3–6 | review notes, fixes |
 | 8 | QA (Section 13), performance, security audit, documentation, Graphify update, handover pack | Claude (Astra for targeted verification) | 7 | reports in `docs/QA_REPORTS/` |
@@ -240,17 +240,17 @@ Failover: if Astra is unavailable, the runner exits 75 and records the reset tim
 
 ## 12. Missing requirements and clarifications
 
-✅ = answered by the owner on 2026-12-17 (see `docs/DECISIONS.md`): Q8 mobile falls back to desktop, Q12 Swiper yes, Q13 SmoothScroll yes.
+✅ = answered by the owner on 2026-12-17 (see `docs/DECISIONS.md`): Q1–Q8, Q12, Q13. Q16 is closed by Q2 (no CPT). Still open: Q9, Q10, Q11, Q14, Q15, tracked with their defaults in `docs/PENDING_DECISIONS.md`.
 
 | # | Question | Default if no answer |
 |---|---|---|
-| Q1 | **Product source of truth.** HTML has 47 products. The sheet has 16 (Spark, Spark Pro, Mistral Pro, Splendor, Bloom, Car Mist, Fabric Spray, Perfumes are not in the HTML; most HTML oils are not in the sheet). Prices differ (e.g. Glimmer HTML AED 650 vs sheet 349/249). Import the union? Which price wins? | Import the union. The sheet price wins where both exist. Missing descriptions are prefilled from the HTML |
-| Q2 | **Scent Contracting**: product category (it has no products in the sheet) or the existing service page? | Keep it as the service page, linked from the menu. Create the category only if products are assigned |
-| Q3 | Card payment gateway (Network International, Telr, Stripe, PayTabs…) and sandbox credentials | COD only until decided |
-| Q4 | VAT 5% exclusive of prices (as the HTML computes)? Shipping rates and free-shipping threshold? Emirates only, or GCC/international? | 5% exclusive, UAE only, shipping "flat rate TBD", left disabled |
-| Q5 | Guest checkout only (HTML), or also account creation? | Guest checkout on, registration optional |
-| Q6 | My Account pages (orders, addresses, password reset): needed? No HTML design exists | Native WooCommerce account pages styled with the site tokens |
-| Q7 | Wishlist (in the brief, not in the HTML) | Not built |
+| Q1 ✅ | **Product source of truth.** HTML has 47 products. The sheet has 16 (Spark, Spark Pro, Mistral Pro, Splendor, Bloom, Car Mist, Fabric Spray, Perfumes are not in the HTML; most HTML oils are not in the sheet). Prices differ (e.g. Glimmer HTML AED 650 vs sheet 349/249). Import the union? Which price wins? | Import the union. The sheet price wins where both exist. Missing descriptions are prefilled from the HTML |
+| Q2 ✅ | **Scent Contracting**: product category (it has no products in the sheet) or the existing service page? | Keep it as the service page, linked from the menu. Create the category only if products are assigned |
+| Q3 ✅ | Card payment gateway (Network International, Telr, Stripe, PayTabs…) and sandbox credentials | COD only until decided |
+| Q4 ✅ | VAT 5% exclusive of prices (as the HTML computes)? Shipping rates and free-shipping threshold? Emirates only, or GCC/international? | 5% exclusive, UAE only, shipping "flat rate TBD", left disabled |
+| Q5 ✅ | Guest checkout only (HTML), or also account creation? | Guest checkout on, registration optional |
+| Q6 ✅ | My Account pages (orders, addresses, password reset): needed? No HTML design exists | Native WooCommerce account pages styled with the site tokens |
+| Q7 ✅ | Wishlist (in the brief, not in the HTML) | Not built |
 | Q8 ✅ | Hero mobile images: none supplied. Standard requires desktop and mobile fields | Fields created. Mobile falls back to desktop until images are supplied |
 | Q9 | Review photo uploads (HTML form has 2 photo slots): needed? WooCommerce reviews don't support photos | Text and rating reviews only. Photo slots removed |
 | Q10 | Mega menu: categories from `product_cat` automatically, or a hand-built menu? Keep Bestseller, Sale and Shop All beside "Categories"? Any design reference? | Automatic from `product_cat`. Keep the other items |
@@ -259,7 +259,7 @@ Failover: if Astra is unavailable, the runner exits 75 and records the reset tim
 | Q13 ✅ | SmoothScroll: approve adding the approved `smoothscroll.js` (standard; not in the HTML)? | Yes, add |
 | Q14 | Contact form captcha: keep the simple code captcha, or use Google reCAPTCHA / Cloudflare Turnstile? Recipient email? | Honeypot plus time trap, code captcha kept, recipient `info@atmocare.com` |
 | Q15 | Field validation checklist: approve `docs/reference/FIELD_VALIDATION_CHECKLIST_PROPOSED.md` or supply the original | Use the proposed one once approved |
-| Q16 | `atmocare-core` plugin for the CPT (survives theme changes), or everything in the theme? | Small plugin |
+| Q16 ✅ closed | `atmocare-core` plugin for the CPT (survives theme changes), or everything in the theme? | Small plugin |
 | — | Sticky WhatsApp/email/cart icons: present in the HTML (`.float-actions`). Built, with numbers from Theme Settings | (no question) |
 
 ---

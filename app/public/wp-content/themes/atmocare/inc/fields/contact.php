@@ -58,8 +58,8 @@ acf_add_local_field_group(
 			),
 			atmocare_f_heading( $g, 'form', true ),
 			array(
-				atmocare_f( $g, 'email', 'form_recipient', __( 'Send enquiries to', 'atmocare' ), array( 'instructions' => __( 'Empty = the site administration email (Settings > General).', 'atmocare' ) ) ),
-				atmocare_f( $g, 'text', 'form_success', __( 'Message after sending', 'atmocare' ), array( 'default_value' => __( 'Thank you. Your enquiry has been sent and our team will be in touch shortly.', 'atmocare' ) ) ),
+				atmocare_f( $g, 'email', 'form_recipient', __( 'Send enquiries to', 'atmocare' ), array( 'instructions' => __( 'Enquiries are also saved under Enquiries in the admin menu. Empty = the site administration email (Settings > General).', 'atmocare' ) ) ),
+				atmocare_f( $g, 'text', 'form_success', __( 'Message after sending', 'atmocare' ), array( 'default_value' => __( 'Thank you. Your enquiry has been received and our team will be in touch shortly.', 'atmocare' ) ) ),
 				atmocare_f( $g, 'text', 'form_failure', __( 'Message when sending fails', 'atmocare' ), array( 'default_value' => __( 'Sorry, your enquiry couldn’t be sent. Please try again, or email us directly.', 'atmocare' ) ) ),
 			)
 		),

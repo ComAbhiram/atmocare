@@ -84,6 +84,7 @@ $atmocare_icons = array(
 						<input type="hidden" name="action" value="atmocare_contact">
 						<input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( 'atmocare_contact' ) ); ?>">
 						<input type="hidden" name="started" value="<?php echo esc_attr( atmocare_contact_token() ); ?>">
+						<input type="hidden" name="captcha_id" value="">
 						<input type="hidden" name="page" value="<?php echo esc_attr( (string) $atmocare_pid ); ?>">
 						<div class="visually-hidden" aria-hidden="true">
 							<label for="cf-website"><?php esc_html_e( 'Leave this field empty', 'atmocare' ); ?></label>

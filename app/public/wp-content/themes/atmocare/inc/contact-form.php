@@ -1,14 +1,18 @@
 <?php
 /**
- * Contact enquiry form: script and the admin-ajax handler.
+ * Contact enquiry form: script, "Enter the Code" challenge, enquiry store and the admin-ajax handlers.
  *
- * Protection: nonce, honeypot field, minimum fill time (signed timestamp), per-IP rate limit, server-side
- * validation. The on-page "Enter the Code" check is the approved design and runs in the browser only.
+ * Protection (Forms standard, Sections 5-7): nonce, honeypot, signed minimum fill time, per-IP rate limits,
+ * server-issued single-use code checked on the server, server-side validation, header-safe Reply-To.
+ * Every accepted enquiry is saved (Enquiries in the admin) before the email is sent, so a mail failure
+ * never loses it (Section 17); its delivery state is stored with it.
  *
  * @package Atmocare
  */
 
 defined( 'ABSPATH' ) || exit;
+
+const ATMOCARE_CAPTCHA_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 
 add_action(
 	'wp_enqueue_scripts',
@@ -20,6 +24,62 @@ add_action(
 );
 
 /**
+ * Stored enquiries: admin-only list, not public, not creatable by hand.
+ */
+add_action(
+	'init',
+	function () {
+		register_post_type(
+			'atmocare_enquiry',
+			array(
+				'labels'          => array(
+					'name'          => __( 'Enquiries', 'atmocare' ),
+					'singular_name' => __( 'Enquiry', 'atmocare' ),
+					'edit_item'     => __( 'Enquiry', 'atmocare' ),
+					'search_items'  => __( 'Search enquiries', 'atmocare' ),
+				),
+				'public'          => false,
+				'show_ui'         => true,
+				'show_in_rest'    => false,
+				'menu_icon'       => 'dashicons-email-alt',
+				'menu_position'   => 26,
+				'supports'        => array( 'title', 'editor' ),
+				'capability_type' => 'page',
+				'capabilities'    => array( 'create_posts' => 'do_not_allow' ),
+				'map_meta_cap'    => true,
+			)
+		);
+	}
+);
+add_filter(
+	'manage_atmocare_enquiry_posts_columns',
+	static fn( $cols ) => array_slice( $cols, 0, 2, true ) + array( 'atmo_mail' => __( 'Email delivery', 'atmocare' ) ) + $cols
+);
+add_action(
+	'manage_atmocare_enquiry_posts_custom_column',
+	static function ( $col, $id ) {
+		if ( 'atmo_mail' === $col ) {
+			echo 'sent' === get_post_meta( $id, '_atmo_mail', true ) ? esc_html__( 'Handed to mail server', 'atmocare' ) : '<strong>' . esc_html__( 'Failed: read and reply from here', 'atmocare' ) . '</strong>';
+		}
+	},
+	10,
+	2
+);
+
+/**
+ * Per-IP counter in a transient. Returns false once $max is reached within $window seconds.
+ */
+function atmocare_contact_allow( string $bucket, int $max, int $window ): bool {
+	$key   = 'atmo_' . $bucket . '_' . md5( (string) ( $_SERVER['REMOTE_ADDR'] ?? '' ) );
+	$count = (int) get_transient( $key );
+	if ( $count >= $max ) {
+		return false;
+	}
+	set_transient( $key, $count + 1, $window );
+	return true;
+}
+
+/**
  * Success or failure message from the page fields, with a built-in fallback.
  *
  * @param string $key     'success' or 'failure'.
@@ -27,8 +87,8 @@ add_action(
  */
 function atmocare_contact_message( string $key, int $page_id ): string {
 	$fallback = array(
-		'success' => __( 'Thank you. Your enquiry has been sent and our team will be in touch shortly.', 'atmocare' ),
-		'failure' => __( 'Sorry, your enquiry couldn’t be sent. Please try again, or email us directly.', 'atmocare' ),
+		'success' => __( 'Thank you. Your enquiry has been received and our team will be in touch shortly.', 'atmocare' ),
+		'failure' => __( 'We could not submit your enquiry right now. Please try again shortly or contact us using the details on this page.', 'atmocare' ),
 	);
 	return (string) atmocare_text( "form_{$key}", $page_id ) ?: $fallback[ $key ];
 }
@@ -42,45 +102,75 @@ function atmocare_contact_token(): string {
 }
 
 /**
- * Handles the enquiry. Answers JSON; never says "sent" unless wp_mail() accepted the message.
+ * Issues a new "Enter the Code" challenge: {id, code}. The code's hash is kept on the server for 15 minutes.
+ */
+function atmocare_captcha_issue(): void {
+	if ( ! atmocare_contact_allow( 'cap', 40, 10 * MINUTE_IN_SECONDS ) ) {
+		wp_send_json_error( array( 'message' => __( 'Too many requests. Please try again later.', 'atmocare' ) ), 429 );
+	}
+	$code = '';
+	for ( $i = 0; $i < 5; $i++ ) {
+		$code .= ATMOCARE_CAPTCHA_CHARS[ random_int( 0, strlen( ATMOCARE_CAPTCHA_CHARS ) - 1 ) ];
+	}
+	$id = wp_generate_password( 24, false );
+	set_transient( 'atmo_capc_' . $id, wp_hash( $code ), 15 * MINUTE_IN_SECONDS );
+	wp_send_json_success( array( 'id' => $id, 'code' => $code ) );
+}
+add_action( 'wp_ajax_atmocare_captcha', 'atmocare_captcha_issue' );
+add_action( 'wp_ajax_nopriv_atmocare_captcha', 'atmocare_captcha_issue' );
+
+/**
+ * Checks and spends a challenge: one attempt per code, right or wrong.
+ */
+function atmocare_captcha_valid( string $id, string $answer ): bool {
+	if ( ! preg_match( '/^[A-Za-z0-9]{24}$/', $id ) ) {
+		return false;
+	}
+	$hash = get_transient( 'atmo_capc_' . $id );
+	delete_transient( 'atmo_capc_' . $id );
+	return is_string( $hash ) && hash_equals( $hash, wp_hash( strtoupper( trim( $answer ) ) ) );
+}
+
+/**
+ * Handles the enquiry. Answers JSON; says "received" only once the enquiry is stored.
  */
 function atmocare_contact_submit(): void {
-	$fail = static fn( string $msg, int $code = 400 ) => wp_send_json_error( array( 'message' => $msg ), $code );
+	$fail = static fn( string $msg, int $code = 400, string $field = '' ) => wp_send_json_error( array_filter( array( 'message' => $msg, 'field' => $field ) ), $code );
 
 	if ( ! check_ajax_referer( 'atmocare_contact', 'nonce', false ) ) {
 		$fail( __( 'Your session expired. Please reload the page and try again.', 'atmocare' ), 403 );
 	}
-	// Bots fill the hidden field; answer as if sent so they learn nothing.
+	// Bots fill the hidden field; answer as if accepted so they learn nothing.
 	if ( '' !== trim( (string) wp_unslash( $_POST['website'] ?? '' ) ) ) {
-		wp_send_json_success();
+		wp_send_json_success( array( 'message' => atmocare_contact_message( 'success', absint( $_POST['page'] ?? 0 ) ) ) );
 	}
 	$token = explode( '.', (string) wp_unslash( $_POST['started'] ?? '' ) );
 	if ( 2 !== count( $token ) || ! hash_equals( wp_hash( 'atmocare_contact|' . $token[0] ), $token[1] ) || time() - (int) $token[0] < 3 ) {
 		$fail( __( 'Please take a moment to check your details, then send again.', 'atmocare' ) );
 	}
-	$ip_key = 'atmo_cf_' . md5( (string) ( $_SERVER['REMOTE_ADDR'] ?? '' ) );
-	$count  = (int) get_transient( $ip_key );
-	if ( $count >= 5 ) {
+	if ( ! atmocare_contact_allow( 'cf', 5, 10 * MINUTE_IN_SECONDS ) ) {
 		$fail( __( 'Too many enquiries from this connection. Please try again later.', 'atmocare' ), 429 );
 	}
 
 	$data = array(
 		'name'     => sanitize_text_field( wp_unslash( $_POST['name'] ?? '' ) ),
 		'email'    => sanitize_email( wp_unslash( $_POST['email'] ?? '' ) ),
-		'phone'    => preg_replace( '/[^0-9+ ]/', '', (string) wp_unslash( $_POST['phone'] ?? '' ) ),
+		'phone'    => trim( (string) preg_replace( '/[^0-9+ ]/', '', (string) wp_unslash( $_POST['phone'] ?? '' ) ) ),
 		'location' => sanitize_text_field( wp_unslash( $_POST['location'] ?? '' ) ),
 		'comments' => sanitize_textarea_field( wp_unslash( $_POST['comments'] ?? '' ) ),
 	);
-	$data['phone'] = trim( (string) $data['phone'] );
 	if ( '' === $data['name'] || ! is_email( $data['email'] ) || strlen( preg_replace( '/\D/', '', $data['phone'] ) ) < 4 || strlen( $data['phone'] ) > 15 || '' === $data['location'] ) {
 		$fail( __( 'Please check the highlighted fields.', 'atmocare' ) );
 	}
 	foreach ( $data as $key => $value ) {
 		$data[ $key ] = mb_substr( $value, 0, 'comments' === $key ? 5000 : 200 );
 	}
+	// Checked after the fields, so a typo elsewhere does not spend the code.
+	if ( ! atmocare_captcha_valid( (string) wp_unslash( $_POST['captcha_id'] ?? '' ), (string) wp_unslash( $_POST['captcha'] ?? '' ) ) ) {
+		$fail( __( 'The code doesn’t match. Please enter the new code.', 'atmocare' ), 400, 'captcha' );
+	}
 
 	$page_id = absint( $_POST['page'] ?? 0 );
-	$to      = is_email( (string) atmocare_field( 'form_recipient', $page_id ) ) ?: get_option( 'admin_email' );
 	$body    = sprintf(
 		"Name: %s\nEmail: %s\nPhone: %s\nLocation: %s\n\nMessage / Requirement:\n%s\n\nSent from %s",
 		$data['name'],
@@ -92,12 +182,25 @@ function atmocare_contact_submit(): void {
 	);
 	/* translators: %s: sender name. */
 	$subject = sprintf( __( 'Website enquiry from %s', 'atmocare' ), $data['name'] );
-	$sent    = wp_mail( $to, $subject, $body, array( 'Reply-To: ' . str_replace( array( "\r", "\n" ), '', $data['name'] ) . ' <' . $data['email'] . '>' ) );
 
-	set_transient( $ip_key, $count + 1, 10 * MINUTE_IN_SECONDS );
-	if ( ! $sent ) {
+	$saved = wp_insert_post(
+		array(
+			'post_type'    => 'atmocare_enquiry',
+			'post_status'  => 'private',
+			'post_title'   => $subject,
+			'post_content' => $body,
+		),
+		true
+	);
+	if ( is_wp_error( $saved ) ) {
 		$fail( atmocare_contact_message( 'failure', $page_id ), 500 );
 	}
+
+	// Recipient comes only from the page settings (trusted), never from the request.
+	$to   = is_email( (string) atmocare_field( 'form_recipient', $page_id ) ) ?: get_option( 'admin_email' );
+	$sent = wp_mail( $to, $subject, $body, array( 'Reply-To: ' . str_replace( array( "\r", "\n", '<', '>' ), '', $data['name'] ) . ' <' . $data['email'] . '>' ) );
+	update_post_meta( $saved, '_atmo_mail', $sent ? 'sent' : 'failed' );
+
 	wp_send_json_success( array( 'message' => atmocare_contact_message( 'success', $page_id ) ) );
 }
 add_action( 'wp_ajax_atmocare_contact', 'atmocare_contact_submit' );

@@ -1,5 +1,5 @@
-/* Contact page: validates the enquiry form (including the "Enter the Code" check) and posts it to admin-ajax.
-   The code check runs in the browser only; the server adds a nonce, honeypot, minimum fill time and rate limit. */
+/* Contact page: validates the enquiry form and posts it to admin-ajax. The "Enter the Code" challenge is issued
+   by the server (single use) and checked there; the browser check only gives instant feedback. */
 (() => {
   const form = document.querySelector('[data-contact-form]');
   if (!form) return;
@@ -9,14 +9,25 @@
   const codeEl = form.querySelector('[data-captcha-code]');
   const codeInput = form.querySelector('#cf-code');
 
-  const CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  const codeId = form.querySelector('[name="captcha_id"]');
+  const endpoint = form.getAttribute('action');
   let code = '';
-  const newCode = () => {
-    code = Array.from({ length: 5 }, () => CHARS[Math.floor(Math.random() * CHARS.length)]).join('');
-    codeEl.textContent = code;
-    codeEl.setAttribute('aria-label', 'Security code: ' + code.split('').join(' '));
+  const newCode = async () => {
+    code = '';
+    codeEl.textContent = '';
+    try {
+      const body = new FormData();
+      body.append('action', 'atmocare_captcha');
+      const json = await (await fetch(endpoint, { method: 'POST', body, credentials: 'same-origin' })).json();
+      if (!json.success) throw new Error();
+      code = json.data.code;
+      codeId.value = json.data.id;
+      codeEl.textContent = code;
+      codeEl.setAttribute('aria-label', 'Security code: ' + code.split('').join(' '));
+    } catch {
+      say(form.dataset.msgFailure, 'error');
+    }
   };
-  newCode();
   form.querySelector('[data-captcha-refresh]').addEventListener('click', () => {
     newCode();
     codeInput.value = '';
@@ -28,6 +39,7 @@
     status.dataset.tone = tone;
     status.hidden = false;
   };
+  newCode();
 
   const check = input => {
     let ok = input.checkValidity() && input.value.trim() !== '';
@@ -58,18 +70,21 @@
       return;
     }
     const data = new FormData(form);
-    data.delete('captcha');
     submit.disabled = true;
     say(form.dataset.msgSending, 'info');
     try {
-      const res = await fetch(form.getAttribute('action'), { method: 'POST', body: data, credentials: 'same-origin', headers: { Accept: 'application/json' } });
+      const res = await fetch(endpoint, { method: 'POST', body: data, credentials: 'same-origin', headers: { Accept: 'application/json' } });
       const json = await res.json().catch(() => ({}));
-      if (!res.ok || !json.success) throw new Error(json.data?.message || '');
+      if (!res.ok || !json.success) {
+        if (json.data?.field === 'captcha') { codeInput.value = ''; codeInput.setAttribute('aria-invalid', 'true'); }
+        throw new Error(json.data?.message || '');
+      }
       form.reset();
       fields.forEach(input => input.removeAttribute('aria-invalid'));
       newCode();
       say(json.data?.message || form.dataset.msgSuccess, 'success');
     } catch (err) {
+      newCode(); // the server spends a code on every attempt
       say(err.message || form.dataset.msgFailure, 'error');
     } finally {
       submit.disabled = false;

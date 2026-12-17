@@ -29,9 +29,11 @@ now() { date -u +%s; }
 iso() { date -u -d "@$1" +%Y-%m-%dT%H:%MZ 2>/dev/null || echo "$1"; }
 
 # Lean invocation: ignore the user's global config (plugins, MCP servers) and drop skill instructions
-# and unneeded features for this call only. Measured 2026-12-17: ~11.4k input tokens vs ~21.4k default.
+# and unneeded features for this call only. The Windows sandbox mode from the global config is
+# restated because --ignore-user-config drops it (without it every shell command is rejected).
+# Measured 2026-12-17: ~11.4k input tokens vs ~21.4k default.
 LEAN=( --skip-git-repo-check --ignore-user-config -m "$MODEL"
-       -c skills.include_instructions=false
+       -c skills.include_instructions=false -c windows.sandbox="unelevated"
        --disable plugins --disable apps --disable browser_use --disable browser_use_external
        --disable computer_use --disable image_generation --disable fast_mode --disable multi_agent
        --disable goals --disable in_app_browser --disable remote_plugin --disable tool_suggest

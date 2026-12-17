@@ -54,6 +54,133 @@
   $$('a', nav).forEach(a => a.addEventListener('click', () => menu.close()));
   window.addEventListener('resize', () => { if (window.innerWidth > 1024 && menu.isOpen()) menu.close(); });
 
+  /* ---------- cart drawer (approved design): the header / floating cart icon opens a preview of the WooCommerce cart from
+     the right. Reads and changes the cart through the Store API; badges refresh through cart fragments. On the cart and
+     checkout pages the icon stays a plain link. ---------- */
+  const D = window.atmocareData || {};
+  const cartLinks = $$('[data-cart-link]');
+  if (D.cartApi && !D.onCart && cartLinks.length) {
+    const t = D.i18n || {};
+    const svg = d => `<svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    const ICON = { close: 'm6 6 12 12M18 6 6 18', minus: 'M6 12h12', plus: 'M12 6v12M6 12h12', arrow: 'M4 12h15m-5-5 5 5-5 5', bag: 'M5 8h14l-1 12H6L5 8ZM9 8V6.5a3 3 0 0 1 6 0V8' };
+    const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    const fill = (tpl, name) => String(tpl || '').replace('%s', name);
+    const money = (minor, cur) => {
+      const n = Number(minor) / 10 ** (cur.currency_minor_unit ?? 2);
+      return (cur.currency_prefix || '') + n.toLocaleString('en-US', { maximumFractionDigits: cur.currency_minor_unit ?? 2 }) + (cur.currency_suffix || '');
+    };
+    const drawer = document.createElement('div');
+    drawer.className = 'cart-drawer';
+    drawer.hidden = true;
+    drawer.innerHTML = `
+      <div class="cart-drawer__backdrop" data-cart-close></div>
+      <aside class="cart-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title">
+        <div class="cart-drawer__head">
+          <h2 class="cart-drawer__title" id="cart-drawer-title">${esc(t.yourCart)} <span data-cd-count></span></h2>
+          <button class="icon-btn" type="button" aria-label="${esc(t.close)}" data-cart-close>${svg(ICON.close)}</button>
+        </div>
+        <ul class="cart-drawer__list" data-cd-list></ul>
+        <div class="cart-drawer__empty" data-cd-empty hidden>
+          <span class="cart-drawer__empty-icon" aria-hidden="true">${svg(ICON.bag)}</span>
+          <p data-cd-empty-text>${esc(t.empty)}</p>
+          <a class="btn btn--primary" href="${esc(D.shopUrl)}">${esc(t.continue)}${svg(ICON.arrow)}</a>
+        </div>
+        <div class="cart-drawer__foot" data-cd-foot hidden>
+          <p class="cart-drawer__sub"><span>${esc(t.subtotal)}</span><strong data-cd-subtotal></strong></p>
+          <p class="cart-drawer__note">${esc(t.note)}</p>
+          <div class="cart-drawer__actions">
+            <a class="btn btn--ghost" href="${esc(D.cartUrl)}">${esc(t.viewCart)}</a>
+            <a class="btn btn--primary" href="${esc(D.checkoutUrl)}">${esc(t.checkout)}${svg(ICON.arrow)}</a>
+          </div>
+        </div>
+      </aside>`;
+    document.body.appendChild(drawer);
+    const list = $('[data-cd-list]', drawer);
+    let busy = false;
+
+    const api = async (path = '', body = null) => {
+      const res = await fetch(D.cartApi + path, {
+        method: body ? 'POST' : 'GET',
+        credentials: 'same-origin',
+        headers: Object.assign({ Accept: 'application/json', Nonce: D.storeNonce }, body ? { 'Content-Type': 'application/json' } : {}),
+        body: body ? JSON.stringify(body) : null,
+      });
+      const nonce = res.headers.get('Nonce');
+      if (nonce) D.storeNonce = nonce;
+      if (!res.ok) throw new Error(res.status);
+      return res.json();
+    };
+
+    const render = cart => {
+      const items = cart.items || [];
+      $('[data-cd-count]', drawer).textContent = cart.items_count ? `(${cart.items_count})` : '';
+      $('[data-cd-empty]', drawer).hidden = items.length > 0;
+      $('[data-cd-foot]', drawer).hidden = items.length === 0;
+      list.hidden = items.length === 0;
+      $('[data-cd-subtotal]', drawer).textContent = money(cart.totals.total_items, cart.totals);
+      list.innerHTML = items.map(i => {
+        const img = i.images && i.images[0];
+        const type = (i.variation || []).map(v => v.value).join(' · ');
+        const max = i.quantity_limits ? i.quantity_limits.maximum : 99;
+        return `
+        <li class="cart-drawer__item">
+          <a class="cart-drawer__media" href="${esc(i.permalink)}" tabindex="-1" aria-hidden="true">${img ? `<img src="${esc(img.thumbnail)}" alt="">` : ''}</a>
+          <div class="cart-drawer__info">
+            <a class="cart-drawer__name" href="${esc(i.permalink)}">${esc(i.name)}</a>
+            ${type ? `<span class="cart-drawer__type">${esc(type)}</span>` : ''}
+            <div class="cart-drawer__row">
+              <div class="qty qty--sm">
+                <button class="qty__btn" type="button" aria-label="${esc(fill(t.decrease, i.name))}" data-cd-dec="${esc(i.key)}" data-qty="${i.quantity}"${i.quantity <= 1 ? ' disabled' : ''}>${svg(ICON.minus)}</button>
+                <span class="qty__value" aria-live="polite">${i.quantity}</span>
+                <button class="qty__btn" type="button" aria-label="${esc(fill(t.increase, i.name))}" data-cd-inc="${esc(i.key)}" data-qty="${i.quantity}"${i.quantity >= max ? ' disabled' : ''}>${svg(ICON.plus)}</button>
+              </div>
+              <span class="cart-drawer__price">${money(i.totals.line_total, i.totals)}</span>
+            </div>
+          </div>
+          <button class="cart-drawer__remove" type="button" aria-label="${esc(fill(t.remove, i.name))}" data-cd-remove="${esc(i.key)}">${svg(ICON.close)}</button>
+        </li>`;
+      }).join('');
+    };
+    const showError = () => {
+      list.hidden = true;
+      $('[data-cd-foot]', drawer).hidden = true;
+      $('[data-cd-empty]', drawer).hidden = false;
+      $('[data-cd-empty-text]', drawer).textContent = t.loadError;
+    };
+    const load = () => api().then(render).catch(showError);
+    const refreshBadges = () => window.jQuery && window.jQuery(document.body).trigger('wc_fragment_refresh');
+
+    list.addEventListener('click', async e => {
+      const b = e.target.closest('[data-cd-dec], [data-cd-inc], [data-cd-remove]');
+      if (!b || busy) return;
+      busy = true;
+      list.setAttribute('aria-busy', 'true');
+      const key = b.dataset.cdDec || b.dataset.cdInc || b.dataset.cdRemove;
+      const which = 'cdRemove' in b.dataset ? 'remove' : 'cdInc' in b.dataset ? 'inc' : 'dec';
+      try {
+        const cart = which === 'remove'
+          ? await api('/remove-item', { key })
+          : await api('/update-item', { key, quantity: Number(b.dataset.qty) + (which === 'inc' ? 1 : -1) });
+        render(cart);
+        refreshBadges();
+        const again = list.querySelector(`[data-cd-${which}="${CSS.escape(key)}"]`);
+        (again && !again.disabled ? again : $('button[data-cart-close]', drawer)).focus();
+      } catch {
+        load();
+      } finally {
+        busy = false;
+        list.removeAttribute('aria-busy');
+      }
+    });
+
+    const cartDrawer = overlay(drawer, [], '[data-cart-close]', () => { load(); $('button[data-cart-close]', drawer).focus(); });
+    cartLinks.forEach(a => {
+      a.setAttribute('aria-haspopup', 'dialog');
+      a.addEventListener('click', e => { e.preventDefault(); cartDrawer.open(); });
+    });
+    if (window.jQuery) window.jQuery(document.body).on('added_to_cart removed_from_cart', () => { if (!drawer.hidden) load(); });
+  }
+
 
   /* ---------- search: live product results from the WooCommerce Store API; the form itself is a real product search ---------- */
   const results = $('[data-search-results]');

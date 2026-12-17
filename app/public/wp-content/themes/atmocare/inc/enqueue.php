@@ -40,6 +40,26 @@ add_action(
 				'searchEndpoint' => esc_url_raw( rest_url( 'wc/store/v1/products' ) ),
 				'shopUrl'        => function_exists( 'wc_get_page_permalink' ) ? esc_url_raw( wc_get_page_permalink( 'shop' ) ) : esc_url_raw( home_url( '/' ) ),
 				'currency'       => function_exists( 'get_woocommerce_currency' ) ? get_woocommerce_currency() : 'AED',
+				// Side cart: WooCommerce Store API (cart read, quantity, remove) with its nonce.
+				'cartApi'        => esc_url_raw( rest_url( 'wc/store/v1/cart' ) ),
+				'storeNonce'     => wp_create_nonce( 'wc_store_api' ),
+				'cartUrl'        => function_exists( 'wc_get_cart_url' ) ? esc_url_raw( wc_get_cart_url() ) : '',
+				'checkoutUrl'    => function_exists( 'wc_get_checkout_url' ) ? esc_url_raw( wc_get_checkout_url() ) : '',
+				'onCart'         => function_exists( 'is_cart' ) && ( is_cart() || is_checkout() ),
+				'i18n'           => array(
+					'yourCart'  => __( 'Your Cart', 'atmocare' ),
+					'close'     => __( 'Close cart', 'atmocare' ),
+					'empty'     => __( 'Your cart is empty.', 'atmocare' ),
+					'continue'  => __( 'Continue Shopping', 'atmocare' ),
+					'subtotal'  => __( 'Subtotal', 'atmocare' ),
+					'note'      => __( 'Shipping and VAT are calculated at checkout.', 'atmocare' ),
+					'viewCart'  => __( 'View Cart', 'atmocare' ),
+					'checkout'  => __( 'Checkout', 'atmocare' ),
+					'decrease'  => __( 'Decrease quantity of %s', 'atmocare' ),
+					'increase'  => __( 'Increase quantity of %s', 'atmocare' ),
+					'remove'    => __( 'Remove %s', 'atmocare' ),
+					'loadError' => __( 'The cart could not be loaded. Please open the cart page.', 'atmocare' ),
+				),
 			)
 		);
 

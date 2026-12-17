@@ -1,0 +1,42 @@
+# Whitelist repository: the Local site folder holds WordPress core, the database config and logs,
+# none of which belong in Git. Only project-owned code and documentation are tracked.
+/*
+!/.gitignore
+!/.gitattributes
+!/CLAUDE.md
+!/AGENTS.md
+!/README.md
+!/docs/
+!/scripts/
+!/.collaboration/
+!/app/
+
+# Collaboration run artifacts (prompts, event logs, transient state) stay local
+/.collaboration/runs/
+/.collaboration/state.env
+/.collaboration/usage.tsv
+/.collaboration/worktrees/
+
+# Inside app/public only the project theme (and a project plugin, if one is approved) are tracked
+/app/*
+!/app/public/
+/app/public/*
+!/app/public/wp-content/
+/app/public/wp-content/*
+!/app/public/wp-content/themes/
+/app/public/wp-content/themes/*
+!/app/public/wp-content/themes/atmocare/
+!/app/public/wp-content/plugins/
+/app/public/wp-content/plugins/*
+!/app/public/wp-content/plugins/atmocare-core/
+
+# Never commit
+.env
+.env.*
+!.env.example
+*.sql
+*.sql.gz
+*.log
+node_modules/
+.DS_Store
+Thumbs.db

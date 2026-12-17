@@ -16,7 +16,7 @@
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-COLLAB="$ROOT/.collaboration"
+COLLAB="${ASTRA_COLLAB_DIR:-$ROOT/.collaboration}"   # override only for the self-test
 RUNS="$COLLAB/runs"
 STATE="$COLLAB/state.env"
 USAGE="$COLLAB/usage.tsv"
@@ -40,7 +40,12 @@ LEAN=( --skip-git-repo-check --ignore-user-config -m "$MODEL"
        --disable personality --json )
 
 load_state() { ASTRA_STATE=AVAILABLE; RESET_AT=0; REASON=""; [ -f "$STATE" ] && . "$STATE"; }
-save_state() { printf 'ASTRA_STATE=%s\nRESET_AT=%s\nREASON=%q\nUPDATED=%s\n' "$1" "$2" "$3" "$(now)" > "$STATE"; }
+# ponytail: no cross-process lock on state; Claude starts runs one at a time. Blocks only ever extend.
+block() { # $1 state, $2 reset epoch, $3 reason — never shortens an unexpired block
+  load_state; local r="$2"; [ "$RESET_AT" -gt "$r" ] && [ "$ASTRA_STATE" != AVAILABLE ] && [ "$ASTRA_STATE" != RECOVERY ] && r="$RESET_AT"
+  save_state "$1" "$r" "$3"; }
+save_state() { # atomic replace, so a reader never sees a half-written file
+  printf 'ASTRA_STATE=%s\nRESET_AT=%s\nREASON=%q\nUPDATED=%s\n' "$1" "$2" "$3" "$(now)" > "$STATE.$$" && mv -f "$STATE.$$" "$STATE"; }
 
 gate() {
   load_state
@@ -68,21 +73,23 @@ usage_of() {
 
 classify_failure() { # $1 run dir; sets state when the failure is availability-related
   local d="$1" text reset
-  text="$(cat "$d/events.jsonl" "$d/stderr.log" 2>/dev/null)"
-  if grep -qiE 'usage_limit_reached|hit your usage limit|quota' <<<"$text"; then
-    reset="$(grep -oE '"resets_at":[0-9]+' <<<"$text" | head -1 | cut -d: -f2)"
+  # Only Codex's own error events and its non-tool log lines are inspected. Tool output and agent text
+  # (which may quote "quota" or "429" from project files) must never block Astra.
+  text="$(grep -E '"type":"(error|turn\.failed)"' "$d/events.jsonl" 2>/dev/null; grep -v 'tools::' "$d/stderr.log" 2>/dev/null)"
+  if grep -qiE 'usage_limit_reached|hit your usage limit' <<<"$text"; then
+    reset="$(grep -oE 'resets_at\\?"?:[0-9]+' <<<"$text" | head -1 | grep -oE '[0-9]+$')"
     if [ -z "$reset" ]; then
       local when; when="$(grep -oE 'try again at [^.]+' <<<"$text" | head -1 | sed 's/try again at //')"
       [ -n "$when" ] && reset="$(date -u -d "$(sed -E 's/(st|nd|rd|th),/,/' <<<"$when")" +%s 2>/dev/null || true)"
     fi
     [ -n "$reset" ] || reset=$(( $(now) + 3600 ))   # unknown reset: back off 1h, then one check at a checkpoint
-    save_state QUOTA_EXHAUSTED "$reset" "usage limit reached"; echo "QUOTA_EXHAUSTED until $(iso "$reset")" > "$d/availability"; return 75
+    block QUOTA_EXHAUSTED "$reset" "usage limit reached"; echo "QUOTA_EXHAUSTED until $(iso "$reset")" > "$d/availability"; return 75
   fi
-  if grep -qiE 'rate.?limit|429|too many requests' <<<"$text"; then
-    save_state RATE_LIMITED $(( $(now) + 900 )) "rate limited"; echo "RATE_LIMITED" > "$d/availability"; return 75
+  if grep -qiE 'rate_limit_exceeded|rate limit reached|429 Too Many Requests' <<<"$text"; then
+    block RATE_LIMITED $(( $(now) + 900 )) "rate limited"; echo "RATE_LIMITED" > "$d/availability"; return 75
   fi
-  if grep -qiE 'stream disconnected|error sending request|connection (refused|reset)|503|502|timed out' <<<"$text"; then
-    save_state TEMPORARILY_UNAVAILABLE $(( $(now) + 600 )) "network/service error"; echo "TEMPORARILY_UNAVAILABLE" > "$d/availability"; return 75
+  if grep -qiE 'stream disconnected|error sending request|connection (refused|reset)|503 Service Unavailable|502 Bad Gateway' <<<"$text"; then
+    block TEMPORARILY_UNAVAILABLE $(( $(now) + 600 )) "network/service error"; echo "TEMPORARILY_UNAVAILABLE" > "$d/availability"; return 75
   fi
   return 1
 }
@@ -100,13 +107,17 @@ execute() { # $1 dir, $2 kind, $3 effort, rest = codex args (prompt arrives on s
   [ -n "$tid" ] && echo "$tid" > "$d/thread_id"
   if [ "$rc" -eq 0 ] && grep -q '"type":"turn.failed"\|"type":"error"' "$d/events.jsonl" && ! grep -q '"turn.completed"' "$d/events.jsonl"; then rc=1; fi
   if [ "$rc" -ne 0 ] && [ "$rc" -ne 130 ]; then classify_failure "$d"; rc=$?; fi
-  if [ "$rc" -eq 0 ]; then load_state; [ "$ASTRA_STATE" != AVAILABLE ] && save_state AVAILABLE 0 "last call succeeded"; fi
+  # a success clears the state, but never an unexpired block recorded by another run meanwhile
+  if [ "$rc" -eq 0 ]; then load_state
+    if [ "$ASTRA_STATE" != AVAILABLE ] && [ "$RESET_AT" -le "$(now)" ]; then save_state AVAILABLE 0 "last call succeeded"; fi; fi
   printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$(date -u +%FT%TZ)" "$(basename "$d")" "$kind" "$effort" "$rc" \
     "$(usage_of "$d/events.jsonl")" "$(( $(now) - t0 ))" >> "$USAGE"
   echo "exit=$rc" > "$d/meta"
   echo "astra.sh: task $(basename "$d") finished, exit $rc, result: $d/result.md"
   return "$rc"
 }
+
+lock() { mkdir "$RUNS/.$1.lock" 2>/dev/null || die "task $1 is already running"; trap 'rmdir "$RUNS/.'"$1"'.lock" 2>/dev/null' EXIT; }
 
 cmd="${1:-}"; shift || true
 case "$cmd" in
@@ -118,13 +129,15 @@ case "$cmd" in
     case "$effort" in low|medium|high) ;; *) die "effort must be low|medium|high" ;; esac
     [ -d "$work" ] || die "workdir not found: $work"; [ -f "$prompt" ] || die "prompt file not found: $prompt"
     gate
-    d="$RUNS/$task"; mkdir -p "$d"; rm -f "$d/cancelled"; cp "$prompt" "$d/prompt.md"
+    d="$RUNS/$task"; lock "$task"
+    mkdir -p "$d"; rm -f "$d/cancelled" "$d/result.md" "$d/availability"; cp "$prompt" "$d/prompt.md" || die "cannot copy prompt"
     execute "$d" "$kind" "$effort" exec "${LEAN[@]}" -c model_reasoning_effort="$effort" -s "$sb" -C "$work" -o "$d/result.md" - ;;
   resume)
     [ $# -eq 3 ] || die "resume <task-id> <low|medium|high> <prompt-file>"
     task="$1" effort="$2" prompt="$3"; d="$RUNS/$task"
     [ -f "$d/thread_id" ] || die "no recorded Astra session for task $task"
-    gate; cp "$prompt" "$d/prompt.md"; rm -f "$d/cancelled"
+    [ -f "$prompt" ] || die "prompt file not found: $prompt"; lock "$task"
+    gate; rm -f "$d/cancelled" "$d/result.md" "$d/availability"; cp "$prompt" "$d/prompt.md" || die "cannot copy prompt"
     # sandbox and workdir are inherited from the original session
     execute "$d" resume "$effort" exec resume "${LEAN[@]}" -c model_reasoning_effort="$effort" -o "$d/result.md" "$(cat "$d/thread_id")" - ;;
   cancel)
@@ -133,9 +146,13 @@ case "$cmd" in
     pid="$(cat "$d/pid" 2>/dev/null)"; winpid="$(cat "$d/winpid" 2>/dev/null)"
     touch "$d/cancelled"
     # taskkill /T ends the whole Windows process tree (node wrapper + native codex.exe)
-    [ -n "$winpid" ] && taskkill //PID "$winpid" //T //F >/dev/null 2>&1
+    if [ -n "$winpid" ]; then
+      taskkill //PID "$winpid" //T //F >/dev/null 2>&1 || { tasklist //FI "PID eq $winpid" 2>/dev/null | grep -q "$winpid" && { echo "astra.sh: taskkill failed for task $1" >&2; exit 1; }; }
+    fi
     [ -n "$pid" ] && kill "$pid" 2>/dev/null
-    echo "astra.sh: cancel sent to task $1" ;;
+    for i in 1 2 3 4 5 6 7 8 9 10; do kill -0 "$pid" 2>/dev/null || break; sleep 0.5; done
+    if kill -0 "$pid" 2>/dev/null; then echo "astra.sh: task $1 still running after cancel" >&2; exit 1; fi
+    echo "astra.sh: task $1 cancelled" ;;
   status)
     load_state; echo "state=$ASTRA_STATE reset=$( [ "$RESET_AT" -gt 0 ] && iso "$RESET_AT" || echo none) reason=${REASON:-}"
     for d in "$RUNS"/*/; do [ -d "$d" ] || continue; t=$(basename "$d")

@@ -1,15 +1,12 @@
 #!/usr/bin/env bash
 # Offline self-check for scripts/astra.sh: a fake `codex` on PATH simulates success, a usage-limit
 # error and a long run, so failover, gating, usage parsing and cancel are tested without spending tokens.
-# Run: bash scripts/test-astra.sh   (restores .collaboration/state.env and usage.tsv afterwards)
+# Run: bash scripts/test-astra.sh   (uses a temporary collaboration directory; real state is untouched)
 set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-R="$ROOT/scripts/astra.sh"; C="$ROOT/.collaboration"
-T="$(mktemp -d)"; fail=0
-for f in state.env usage.tsv; do [ -f "$C/$f" ] && cp "$C/$f" "$T/$f.bak"; done
-restore() { for f in state.env usage.tsv; do rm -f "$C/$f"; [ -f "$T/$f.bak" ] && cp "$T/$f.bak" "$C/$f"; done; rm -rf "$C/runs"/selftest-* "$T"; }
-trap restore EXIT
-rm -f "$C/state.env"
+R="$ROOT/scripts/astra.sh"
+T="$(mktemp -d)"; fail=0; trap 'rm -rf "$T"' EXIT
+export ASTRA_COLLAB_DIR="$T/collab"; C="$ASTRA_COLLAB_DIR"
 
 mkdir -p "$T/bin"
 cat > "$T/bin/codex" <<'EOF'
@@ -20,8 +17,9 @@ case "${FAKE_MODE:-ok}" in
          echo '{"type":"item.completed","item":{"type":"agent_message","text":"DONE"}}'
          echo '{"type":"turn.completed","usage":{"input_tokens":1000,"cached_input_tokens":800,"output_tokens":20,"reasoning_output_tokens":5}}'
          for a in "$@"; do [ "$prev" = "-o" ] && echo DONE > "$a"; prev="$a"; done; exit 0 ;;
-  quota) echo '{"type":"error","message":"{\"type\":\"usage_limit_reached\",\"resets_at\":4102444800}"}'
-         echo "You've hit your usage limit. try again at Jan 1st, 2100 12:00 AM." >&2; exit 1 ;;
+  quota) echo '{"type":"error","message":"{\"type\":\"usage_limit_reached\",\"resets_at\":4102444800}"}'; exit 1 ;;
+  toolquota) echo '{"type":"item.completed","item":{"type":"command_execution","aggregated_output":"quota 429 usage_limit_reached"}}'
+         echo '{"type":"turn.failed","error":{"message":"model crashed"}}'; exit 1 ;;
   slow)  sleep 60; exit 0 ;;
 esac
 EOF
@@ -43,6 +41,10 @@ FAKE_MODE=ok bash "$R" run selftest-gated review low "$T" "$T/p.md" >/dev/null 2
 check "gated call made no run" "$([ -d "$C/runs/selftest-gated" ] && echo yes || echo no)" no
 
 rm -f "$C/state.env"
+FAKE_MODE=toolquota bash "$R" run selftest-toolquota review low "$T" "$T/p.md" >/dev/null 2>&1; check "tool output never blocks (exit)" $? 1
+check "tool output never blocks (state)" "$([ -f "$C/state.env" ] && echo blocked || echo clear)" clear
+check "resume with missing prompt refused" "$(FAKE_MODE=ok bash "$R" resume selftest-ok low "$T/nope.md" >/dev/null 2>&1; echo $?)" 2
+
 FAKE_MODE=slow bash "$R" run selftest-slow review low "$T" "$T/p.md" >/dev/null 2>&1 & bg=$!
 for i in 1 2 3 4 5 6 7 8 9 10; do [ -f "$C/runs/selftest-slow/pid" ] && break; sleep 0.5; done
 bash "$R" cancel selftest-slow >/dev/null; wait "$bg"; check "cancel exit" $? 130

@@ -55,7 +55,11 @@ $atmocare_title = get_the_title( $atmocare_pid );
 	<?php
 	while ( have_posts() ) :
 		the_post();
-		if ( $atmocare_wc ) {
+		if ( is_account_page() ) {
+			echo '<section class="account"><div class="container">';
+			the_content();
+			echo '</div></section>';
+		} elseif ( $atmocare_wc ) {
 			the_content();
 		} else {
 			echo '<section class="section"><div class="container entry-content">';

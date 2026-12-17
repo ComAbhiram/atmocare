@@ -147,6 +147,12 @@ add_action(
 			wp_enqueue_script( 'atmocare-confirmation', get_theme_file_uri( 'assets/js/confirmation.js' ), array(), atmocare_asset_version( 'assets/js/confirmation.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
 			return;
 		}
+		if ( is_account_page() ) {
+			// Edit-address emirate select in the site style, as on checkout.
+			wp_dequeue_script( 'selectWoo' );
+			wp_dequeue_style( 'select2' );
+			return;
+		}
 		if ( ! is_checkout() ) {
 			return;
 		}
@@ -193,6 +199,30 @@ add_action(
 	static function ( WC_Order $order, array $data ) {
 		if ( empty( $data['ship_to_different_address'] ) && $order->has_shipping_address() ) {
 			$order->set_shipping_last_name( $order->get_billing_last_name() );
+		}
+	},
+	10,
+	2
+);
+
+// The catalogue has no downloadable products: hide the empty Downloads tab (it returns if any product becomes downloadable).
+add_filter(
+	'woocommerce_account_menu_items',
+	static function ( array $items ): array {
+		global $wpdb;
+		$has = (int) $wpdb->get_var( "SELECT 1 FROM {$wpdb->postmeta} WHERE meta_key = '_downloadable' AND meta_value = 'yes' LIMIT 1" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		if ( ! $has ) {
+			unset( $items['downloads'] );
+		}
+		return $items;
+	}
+);
+// Same for the customer's saved shipping address (My Account > Addresses).
+add_action(
+	'woocommerce_checkout_update_customer',
+	static function ( WC_Customer $customer, array $data ) {
+		if ( empty( $data['ship_to_different_address'] ) ) {
+			$customer->set_shipping_last_name( $customer->get_billing_last_name() );
 		}
 	},
 	10,

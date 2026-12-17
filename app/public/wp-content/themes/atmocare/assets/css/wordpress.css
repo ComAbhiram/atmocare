@@ -60,3 +60,65 @@
 :is(.cart, .co, .account) :is(.woocommerce-error, .woocommerce-message, .woocommerce-info) a:not(.btn) { text-decoration: underline; text-underline-offset: 2px; }
 :is(.cart, .co, .account) :is(.woocommerce-message, .woocommerce-info) .button { float: right; margin-left: 1rem; text-decoration: underline; }
 .oc-note { margin-top: 1.5rem; color: var(--muted); font-size: var(--fs-sm); }
+
+/* My Account: WooCommerce's native account screens (no approved HTML design; decision Q6) in the site's form style */
+.account { padding-block: clamp(2rem, 1.25rem + 2.5vw, 3.75rem) var(--section-pad); }
+.account .woocommerce { display: grid; grid-template-columns: minmax(13rem, 16rem) minmax(0, 1fr); align-items: start; gap: clamp(1.5rem, 1rem + 3vw, 4rem); }
+.account .woocommerce > :is(.woocommerce-notices-wrapper, .u-columns, form, .woocommerce-error, .woocommerce-message, .woocommerce-info) { grid-column: 1 / -1; }
+.account .woocommerce-notices-wrapper:empty { display: none; }
+.account .u-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 1rem + 2vw, 3rem); }
+.account :is(#customer_login > .u-column1, #customer_login > .u-column2, form.lost_reset_password, form.woocommerce-ResetPassword, .woocommerce-MyAccount-content) { padding: clamp(1.5rem, 1rem + 2.5vw, 3rem); border-radius: calc(var(--radius) - 5px); background: #F2F1EF; }
+.account form.lost_reset_password, .account form.woocommerce-ResetPassword { max-width: 40rem; }
+.account h2, .account h3 { margin-bottom: 1.25rem; font-size: var(--fs-h3); font-weight: 400; letter-spacing: -.01em; }
+.account form { display: grid; gap: 1.1rem; }
+.account .form-row { display: grid; gap: .5rem; margin: 0; }
+.account label { font-size: var(--fs-sm); font-weight: 500; }
+.account .required { color: inherit; text-decoration: none; }
+.account .optional { color: var(--muted); font-weight: 400; }
+.account :is(.input-text, select, textarea):not(.field__input) { display: block; width: 100%; min-height: 3.25rem; padding: .8rem 1rem; border: 1px solid transparent; border-radius: calc(var(--radius) - 5px); background: #fff; color: var(--ink); font: inherit; font-size: 1rem; outline: none; transition: border-color .25s, box-shadow .25s; }
+.account :is(.input-text, select, textarea):hover { border-color: #dcd9d4; }
+.account :is(.input-text, select, textarea):focus { border-color: var(--brand-purple); box-shadow: 0 0 0 1px var(--brand-purple); }
+.account .password-input { position: relative; display: block; }
+.account .show-password-input { position: absolute; top: 50%; right: .75rem; translate: 0 -50%; width: 2rem; height: 2rem; border: 0; background: none; color: var(--muted); cursor: pointer; }
+.account .show-password-input::before { content: ""; display: block; width: 1.1rem; height: 1.1rem; margin: auto; background: currentColor; -webkit-mask: var(--eye) center / contain no-repeat; mask: var(--eye) center / contain no-repeat; --eye: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E"); }
+.account .show-password-input.display-password::before { opacity: .45; }
+.account .woocommerce-form-login__rememberme { display: inline-flex; align-items: center; gap: .5rem; font-weight: 400; }
+.account .woocommerce-form-login__rememberme input { width: 1.1rem; height: 1.1rem; accent-color: #5E2187; }
+.account .form-row:has(.woocommerce-form-login__submit) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.account :is(.button, button[type="submit"]):not(.show-password-input) { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.25rem; padding: .85rem 1.6rem; border: 1px solid transparent; border-radius: 999px; background: var(--ink); color: #fff; font: inherit; font-size: .9375rem; font-weight: 500; cursor: pointer; transition: background-color .3s var(--ease); }
+.account :is(.button, button[type="submit"]):not(.show-password-input):hover { background: #5E2187; }
+.account :is(.lost_password, .woocommerce-privacy-policy-text, .woocommerce-form-register > p:not(.form-row)) { color: var(--muted); font-size: var(--fs-sm); }
+.account a:not(.button):not(.btn) { text-decoration: underline; text-underline-offset: 2px; }
+.account .woocommerce-MyAccount-navigation ul { display: grid; gap: .25rem; margin: 0; padding: 0; list-style: none; }
+.account .woocommerce-MyAccount-navigation a { display: block; padding: .75rem 1rem; border-radius: calc(var(--radius) - 5px); text-decoration: none !important; font-size: var(--fs-sm); transition: background-color .25s; }
+.account .woocommerce-MyAccount-navigation a:hover { background: #F2F1EF; }
+.account .woocommerce-MyAccount-navigation .is-active a { background: var(--ink); color: #fff; }
+.account .woocommerce-MyAccount-content { display: grid; gap: 1.25rem; min-width: 0; }
+.account .woocommerce-MyAccount-content > p { margin: 0; }
+.account table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.account :is(th, td) { padding: .85rem .5rem; border-bottom: 1px solid #DDDAD5; text-align: left; vertical-align: top; }
+.account thead th { color: var(--muted); font-size: var(--fs-xs); font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+.account td .button { min-height: 2.5rem; padding: .5rem 1.1rem; font-size: var(--fs-xs); }
+.account .woocommerce-Addresses > * { padding: 0; }
+.account .woocommerce-Addresses { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem; }
+.account .woocommerce-Address-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem; }
+.account .woocommerce-Address-title h2 { margin: 0; }
+.account address { font-style: normal; line-height: 1.7; }
+.account fieldset { display: grid; gap: 1rem; margin: .5rem 0 0; padding: 1.25rem 0 0; border: 0; border-top: 1px solid #DDDAD5; }
+.account legend { float: left; width: 100%; margin-bottom: .5rem; font-size: var(--fs-h3); }
+.account .woocommerce-address-fields__field-wrapper, .account .woocommerce-EditAccountForm { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 1.25rem; }
+.account :is(.woocommerce-address-fields__field-wrapper, .woocommerce-EditAccountForm) > :is(.form-row-wide, fieldset, p:not(.form-row-first):not(.form-row-last), .clear) { grid-column: 1 / -1; }
+.account .clear { display: none; }
+.account .woocommerce-pagination { display: flex; gap: .75rem; }
+@media (max-width: 48rem) {
+  .account .woocommerce, .account .u-columns, .account .woocommerce-address-fields__field-wrapper, .account .woocommerce-EditAccountForm { grid-template-columns: minmax(0, 1fr); }
+  .account table.shop_table_responsive thead { display: none; }
+  .account table.shop_table_responsive tr { display: grid; padding-block: .5rem; border-bottom: 1px solid #DDDAD5; }
+  .account table.shop_table_responsive td { display: flex; justify-content: space-between; gap: 1rem; padding: .35rem 0; border: 0; text-align: right; }
+  .account table.shop_table_responsive td::before { content: attr(data-title); color: var(--muted); font-weight: 500; text-align: left; }
+}
+.account :is(.woocommerce-error, .woocommerce-message, .woocommerce-info) .button { order: 2; justify-self: start; min-height: 0; padding: 0; background: none; color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.account :is(.woocommerce-error, .woocommerce-message, .woocommerce-info) .button:hover { background: none; color: #5E2187; }
+.account td .button.button { min-height: 2.5rem; padding: .5rem 1.1rem; font-size: var(--fs-xs); }
+.account mark { background: none; color: inherit; font-weight: 500; }
+.account :is(#billing_country_field, #shipping_country_field) { display: none !important; } /* UAE is the only allowed country */

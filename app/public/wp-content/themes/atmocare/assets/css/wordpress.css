@@ -15,3 +15,18 @@
 .alignright { float: right; margin: 0 0 1em 1.5em; }
 .aligncenter { display: block; margin-inline: auto; }
 .screen-reader-text { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px); white-space: nowrap; }
+
+/* Card rails (Document 07, Section 21.6): static grid until the cards exceed the measured capacity. */
+.card-rail { --card-min: 16rem; --card-gap: 1.5rem; position: relative; }
+.card-rail .swiper-wrapper { list-style: none; margin: 0; padding: 0; }
+.card-rail[data-carousel="static"] .swiper-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--card-min)), 1fr));
+  gap: var(--card-gap);
+}
+.card-rail[data-carousel="static"] .swiper-slide { width: auto; height: auto; }
+.card-rail[data-carousel="active"] .swiper-slide { height: auto; }
+.card-rail [hidden] { display: none !important; }
+.card-rail__controls { display: flex; gap: .5rem; justify-content: flex-end; margin-top: 1rem; }
+.card-rail .swiper-button-disabled { opacity: .35; cursor: default; }
+.icon--flip { transform: scaleX(-1); }

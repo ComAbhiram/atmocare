@@ -48,3 +48,4 @@ Thumbs.db
 /.collaboration/queue/fallback.log
 /.collaboration/queue/running/
 /.collaboration/queue/loop.*
+**/graphify-out/

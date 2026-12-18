@@ -4,7 +4,7 @@
 HTML → WordPress + WooCommerce conversion of the approved Atmocare site. Local site root `D:\wp sites\atmocare` (Local by Flywheel, `http://atmocare.local`), repo `ComAbhiram/atmocare` (local commits only, nothing pushed).
 
 ## Current phase
-Development by Claude in Economy mode. Development complete except the mega menu (mock-up awaiting approval, Q10) and the testimonials reel Swiper choice (Q17). Launch is blocked by owner inputs: prices, VAT, shipping, policy approval (see PENDING_DECISIONS). The wp-a / wp-b worktrees were removed after verification.
+Development by Claude in Economy mode. Development complete. Launch is blocked by owner inputs: prices, VAT, shipping, policy approval (see PENDING_DECISIONS). The wp-a / wp-b worktrees were removed after verification.
 
 ## Completed
 - 2026-12-17 Collaboration setup: repo, `CLAUDE.md`, `AGENTS.md`, `.collaboration/`, `scripts/astra.sh` runner (self-test 14/14).
@@ -27,15 +27,17 @@ Development by Claude in Economy mode. Development complete except the mega menu
 - 2026-12-18 Isolated restore test (`scripts/test-restore.sh`): backup loaded into a temporary database, 52/52 tables, row counts identical (except 2 options rows written to live after the backup), temporary database dropped.
 - 2026-12-18 Graphify (theme code, AST only): `graphify-out/` (git-ignored).
 
+- 2026-12-18 Mega menu (approved Q10) built: data from product_cat, cached and cleared on product/category changes, disclosure button with Esc/outside-click/focus return, category panes on hover/focus, mobile accordion. Order email footer uses support@atmocare.com (Theme Settings).
+
 ## In progress
-- Waiting for owner: Q10 mega menu approval, Q17 testimonials reel.
+- Nothing. Launch waits on owner inputs (PENDING_DECISIONS).
 
 ## Pending
 - Final QA record: `docs/QA_REPORT.md`.
 - Open owner decisions and launch gates: `docs/PENDING_DECISIONS.md`.
 
 ## Next session — exact starting point
-Implement the mega menu once Q10 is approved (data from product_cat, accessible disclosure, mobile accordion); apply the Q17 choice; re-run `scripts/tests/commerce-security.sh` and `scripts/check-launch.php`.
+When the owner supplies prices, VAT, shipping and policy approval: configure them, then re-run `scripts/tests/commerce-security.sh` and `scripts/check-launch.php`.
 
 ## Memory / graph
 Repo docs are the durable memory. Graphify to be initialised now that the theme foundation exists (`graphify-out/`, git-ignored).

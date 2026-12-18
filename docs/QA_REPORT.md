@@ -21,6 +21,7 @@ Recorded 2026-12-18 on `http://atmocare.local` (Local by Flywheel, WooCommerce 1
 - Swiper: product tracks step one card and stop at the ends; hero dots/next and swipe; clients coverflow next/prev, rewind both ways, drag. Visuals match the HTML screenshots.
 - Policy pages and the project page: text identical to the HTML (word-level diff). Scent Contracting identical after the banner subline was added.
 - Home page (warm cache, local): CLS 0.000, DOMContentLoaded 1.1 s, 14 scripts. Local TTFB (~0.9 s) is not representative of production hosting.
+- Mega menu: Enter opens, Tab reaches categories (pane follows focus), Escape closes and returns focus to the button, outside click closes; mobile accordion 6 links, 375 px no overflow. Page sweep re-run after it: 30/30 clean.
 - `noindex, nofollow, noarchive` present (development).
 
 ## Not tested (do not treat as passed)
@@ -28,9 +29,8 @@ Recorded 2026-12-18 on `http://atmocare.local` (Local by Flywheel, WooCommerce 1
 - Firefox and WebKit/Safari: Playwright engines are not installed on this machine (`playwright-cli install-browser firefox|webkit` needed, approval required). Real iOS/Android devices not tested.
 - Screen reader (NVDA/VoiceOver) pass; full WCAG contrast audit; Lighthouse/PageSpeed on production-like hosting.
 - Real email delivery (SMTP not configured; Mailpit only).
-- Mega menu (not built; awaiting approval Q10).
 
 ## Development complete vs launch ready
 
-Development: complete except the mega menu (Q10) and the testimonials reel choice (Q17).
+Development: complete.
 Launch: **not ready**. Blockers are owner inputs, enforced by `check-launch.php`: real prices (43 at AED 1), VAT decision, approved shipping rates, client approval of the 4 policy pages, SMTP, removing noindex at launch. See `docs/PENDING_DECISIONS.md`.

@@ -62,8 +62,12 @@ function atmocare_menu_link( array $item ): void {
  *
  * @param string $location Theme menu location.
  */
-function atmocare_menu_list( string $location ): void {
+function atmocare_menu_list( string $location, string $context = 'desktop' ): void {
 	foreach ( atmocare_menu_items( $location ) as $item ) {
+		if ( function_exists( 'atmocare_is_mega_item' ) && atmocare_is_mega_item( $item ) ) {
+			'mobile' === $context ? atmocare_mega_menu_mobile( $item ) : atmocare_mega_menu_desktop( $item );
+			continue;
+		}
 		echo '<li>';
 		atmocare_menu_link( $item );
 		echo '</li>';

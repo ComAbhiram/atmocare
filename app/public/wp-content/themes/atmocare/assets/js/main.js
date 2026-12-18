@@ -54,6 +54,36 @@
   $$('a', nav).forEach(a => a.addEventListener('click', () => menu.close()));
   window.addEventListener('resize', () => { if (window.innerWidth > 1024 && menu.isOpen()) menu.close(); });
 
+  /* ---------- mega menu "Shop by Category" (disclosure: click/Enter toggles, hover opens on mouse devices, Esc and
+     outside click close, focus returns to the button; hovering or focusing a category shows its pane) ---------- */
+  const mega = $('[data-mega]');
+  if (mega) {
+    const btn = $('[data-mega-toggle]', mega);
+    const panel = $('#mega-menu');
+    let timer = 0;
+    const setOpen = open => { clearTimeout(timer); btn.setAttribute('aria-expanded', String(open)); panel.hidden = !open; };
+    const isOpen = () => btn.getAttribute('aria-expanded') === 'true';
+    btn.addEventListener('click', () => setOpen(!isOpen()));
+    if (window.matchMedia('(hover: hover)').matches) {
+      mega.addEventListener('mouseenter', () => { clearTimeout(timer); timer = setTimeout(() => setOpen(true), 120); });
+      mega.addEventListener('mouseleave', () => { clearTimeout(timer); timer = setTimeout(() => setOpen(false), 220); });
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { const inside = mega.contains(document.activeElement); setOpen(false); if (inside) btn.focus(); } });
+    mega.addEventListener('focusout', e => { if (!mega.contains(e.relatedTarget)) setOpen(false); });
+    document.addEventListener('click', e => { if (isOpen() && !mega.contains(e.target)) setOpen(false); });
+    const cats = $$('[data-mega-cat]', mega);
+    const show = i => {
+      cats.forEach(c => c.classList.toggle('is-active', c.dataset.megaCat === i));
+      $$('[data-mega-pane]', mega).forEach(p => { p.hidden = p.dataset.megaPane !== i; });
+    };
+    cats.forEach(c => { c.addEventListener('mouseenter', () => show(c.dataset.megaCat)); c.addEventListener('focus', () => show(c.dataset.megaCat)); });
+  }
+  $$('[data-mobile-group]').forEach(b => b.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', String(open));
+    document.getElementById(b.getAttribute('aria-controls')).hidden = !open;
+  }));
+
   /* ---------- cart drawer (approved design): the header / floating cart icon opens a preview of the WooCommerce cart from
      the right. Reads and changes the cart through the Store API; badges refresh through cart fragments. On the cart and
      checkout pages the icon stays a plain link. ---------- */

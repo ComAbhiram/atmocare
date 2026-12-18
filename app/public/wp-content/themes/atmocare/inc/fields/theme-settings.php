@@ -89,6 +89,7 @@ acf_add_local_field_group(
 			),
 			atmocare_f( $g, 'text', 'copyright', __( 'Copyright line', 'atmocare' ), array( 'instructions' => __( 'Use {year} for the current year.', 'atmocare' ) ) ),
 			atmocare_f( $g, 'text', 'company_name', __( 'Legal company name', 'atmocare' ), array( 'instructions' => __( 'Shown before the address in the order email footer.', 'atmocare' ) ) ),
+			atmocare_f( $g, 'email', 'order_email_support', __( 'Order email support address', 'atmocare' ), array( 'instructions' => __( 'Shown in the footer of the order confirmation email. Empty = the first email under Contact details.', 'atmocare' ) ) ),
 			atmocare_f_image( $g, 'credit_image', __( 'Credit logo', 'atmocare' ), __( 'Recommended 349 × 44 px, transparent PNG. Shown 36 px tall.', 'atmocare' ), array( 'mime_types' => 'png,webp' ) ),
 			atmocare_f( $g, 'link', 'credit_link', __( 'Credit link', 'atmocare' ) ),
 

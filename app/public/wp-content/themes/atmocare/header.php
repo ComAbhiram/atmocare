@@ -84,7 +84,7 @@ $atmocare_search = atmocare_text( 'search_placeholder', 'option' );
 			</button>
 		</div>
 		<?php if ( $atmocare_primary ) : ?>
-			<ul class="mobile-nav__list"><?php atmocare_menu_list( 'primary' ); ?></ul>
+			<ul class="mobile-nav__list"><?php atmocare_menu_list( 'primary', 'mobile' ); ?></ul>
 		<?php endif; ?>
 		<?php if ( $atmocare_utility ) : ?>
 			<ul class="mobile-nav__list mobile-nav__list--small"><?php atmocare_menu_list( 'utility' ); ?></ul>

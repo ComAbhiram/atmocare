@@ -41,6 +41,10 @@ foreach ( (array) atmocare_field( 'contact_groups', 'option' ) as $atmocare_grou
 		}
 	}
 }
+$atmocare_support = atmocare_text( 'order_email_support', 'option' );
+if ( $atmocare_support && is_email( $atmocare_support ) ) {
+	$atmocare_mail = $atmocare_support;
+}
 $atmocare_company = implode( ' · ', array_filter( array( atmocare_text( 'company_name', 'option' ), trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( str_replace( array( '<br />', '<br>' ), ' ', (string) atmocare_field( 'address', 'option' ) ) ) ), ' ,' ) ) ) );
 $atmocare_copy    = str_replace( '{year}', wp_date( 'Y' ), atmocare_text( 'copyright', 'option' ) );
 ?>

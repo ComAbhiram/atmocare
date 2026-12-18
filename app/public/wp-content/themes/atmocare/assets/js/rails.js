@@ -71,6 +71,29 @@
     rails.forEach(rail => { evaluateRail(rail); observer.observe(rail); });
   }
 
-  window.atmocareRails = { init: initCardRails, evaluate: evaluateRail };
+  /* Product tracks (best sellers, featured): the approved "shop-slider". Card width and gap stay in CSS
+     (--per, --gutter), so Swiper uses slidesPerView "auto" and reads the resolved gap from the track's column-gap. */
+  function initShopSliders(scope = document) {
+    scope.querySelectorAll('[data-shop-slider]').forEach(root => {
+      const track = root.querySelector('.swiper');
+      if (!track || track.swiper) return;
+      const gap = () => parseFloat(getComputedStyle(track).columnGap) || 0;
+      new window.Swiper(track, {
+        slidesPerView: 'auto',
+        spaceBetween: gap(),
+        watchOverflow: true,
+        grabCursor: true,
+        keyboard: { enabled: true, onlyInViewport: true },
+        mousewheel: { forceToAxis: true, releaseOnEdges: true, thresholdDelta: 10 },
+        navigation: { prevEl: root.querySelector('[data-prev]'), nextEl: root.querySelector('[data-next]') },
+        a11y: { enabled: true },
+        speed: reduce.matches ? 0 : 500,
+        on: { resize: s => { if (s.params.spaceBetween !== gap()) { s.params.spaceBetween = gap(); s.update(); } } },
+      });
+    });
+  }
+
+  window.atmocareRails = { init: initCardRails, evaluate: evaluateRail, shop: initShopSliders };
   initCardRails();
+  initShopSliders();
 })();

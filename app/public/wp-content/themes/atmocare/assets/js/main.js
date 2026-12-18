@@ -415,18 +415,6 @@
     go(0);
   }
 
-  /* ---------- scroll-snap tracks (best sellers, testimonials) ---------- */
-  $$('[data-snap]').forEach(root => {
-    const track = $('[data-snap-track]', root);
-    const by = dir => {
-      const card = track.firstElementChild;
-      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-      track.scrollBy({ left: dir * (card.offsetWidth + gap), behavior: reduceMotion ? 'auto' : 'smooth' });
-    };
-    $('[data-snap-prev]', root).addEventListener('click', () => by(-1));
-    $('[data-snap-next]', root).addEventListener('click', () => by(1));
-  });
-
   /* ---------- testimonials reel: endless slow drift, pauses on hover/focus/off-screen; arrows step one tile ---------- */
   const reel = $('[data-testi]');
   if (reel) {

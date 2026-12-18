@@ -31,7 +31,7 @@ if ( ! $atmocare_cards ) {
 ?>
 <section class="section section--flush-top" id="best-sellers" aria-labelledby="best-title">
 	<div class="container">
-		<div data-snap>
+		<div>
 			<?php
 			atmocare_section_heading( 'best', 'best-title', 'section-heading--center section-heading--wide reveal', $atmocare_pid );
 			get_template_part( 'template-parts/sections/product-track', null, array( 'cards' => $atmocare_cards, 'label' => __( 'Best sellers, scroll horizontally', 'atmocare' ) ) );

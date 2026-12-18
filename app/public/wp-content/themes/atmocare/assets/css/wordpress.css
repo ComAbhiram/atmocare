@@ -122,3 +122,12 @@
 .account td .button.button { min-height: 2.5rem; padding: .5rem 1.1rem; font-size: var(--fs-xs); }
 .account mark { background: none; color: inherit; font-weight: 500; }
 .account :is(#billing_country_field, #shipping_country_field) { display: none !important; } /* UAE is the only allowed country */
+
+/* Product tracks on Swiper (template-parts/sections/product-track.php). Same look as the HTML scroll-snap track:
+   card width from --per / --gutter. Without JavaScript the wrapper is the native scroll-snap row. */
+.shop-track.swiper { display: block; overflow: hidden; }
+.shop-track:not(.swiper-initialized) .swiper-wrapper { display: grid; grid-auto-flow: column; grid-auto-columns: var(--card-w); gap: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.shop-track:not(.swiper-initialized) .swiper-slide { scroll-snap-align: start; }
+.shop-track .swiper-slide { width: var(--card-w); height: auto; }
+.shop-slider .swiper-button-disabled { opacity: .35; cursor: default; }
+.shop-slider .swiper-button-lock { display: none; }

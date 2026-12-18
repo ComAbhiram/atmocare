@@ -28,7 +28,7 @@ if ( ! $atmocare_cards ) {
 }
 ?>
 <section class="section section--featured" id="featured" aria-labelledby="featured-title">
-	<div class="container" data-snap>
+	<div class="container">
 		<div class="split-heading split-heading--plain featured-head reveal">
 			<?php
 			atmocare_section_heading( 'featured', 'featured-title', '', $atmocare_pid );

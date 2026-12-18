@@ -37,7 +37,7 @@ add_action(
 			'atmocare-main',
 			'atmocareData',
 			array(
-				'searchEndpoint' => esc_url_raw( rest_url( 'wc/store/v1/products' ) ),
+				'searchEndpoint' => esc_url_raw( rest_url( 'atmocare/v1/search' ) ),
 				'shopUrl'        => function_exists( 'wc_get_page_permalink' ) ? esc_url_raw( wc_get_page_permalink( 'shop' ) ) : esc_url_raw( home_url( '/' ) ),
 				'currency'       => function_exists( 'get_woocommerce_currency' ) ? get_woocommerce_currency() : 'AED',
 				// Side cart: WooCommerce Store API (cart read, quantity, remove) with its nonce.

@@ -212,7 +212,7 @@
   }
 
 
-  /* ---------- search: live product results from the WooCommerce Store API; the form itself is a real product search ---------- */
+  /* ---------- search: live product results from the theme's search route (inc/woocommerce.php); the form itself is a real product search ---------- */
   const results = $('[data-search-results]');
   const label = $('[data-search-label]');
   const input = $('[data-search-input]');
@@ -228,14 +228,13 @@
       searchAbort && searchAbort.abort();
       searchAbort = new AbortController();
       const url = new URL(cfg.searchEndpoint);
-      url.searchParams.set('per_page', '6');
-      if (term) url.searchParams.set('search', term); else url.searchParams.set('orderby', 'popularity');
+      url.searchParams.set('q', term);
       try {
         const res = await fetch(url, { signal: searchAbort.signal, credentials: 'same-origin' });
         const list = res.ok ? await res.json() : [];
         label.textContent = term ? `${list.length} result${list.length === 1 ? '' : 's'}` : popularLabel;
         results.innerHTML = list.map(p => {
-          const img = p.images && p.images[0] ? `<img src="${esc(p.images[0].thumbnail || p.images[0].src)}" alt="" width="56" height="56" loading="lazy">` : '';
+          const img = p.image ? `<img src="${esc(p.image)}" alt="" width="56" height="56" loading="lazy">` : '';
           return `<li><a href="${esc(p.permalink)}"><span class="search-panel__thumb">${img}</span><span>${esc(p.name)}</span></a></li>`;
         }).join('') || '<li class="search-panel__empty">No products found. Try “diffuser” or “oil”.</li>';
       } catch (err) { if (err.name !== 'AbortError') results.innerHTML = ''; }

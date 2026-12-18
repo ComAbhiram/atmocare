@@ -34,3 +34,37 @@ add_filter(
 	PHP_INT_MAX, // after Yoast, which adds its own block
 	2
 );
+
+/**
+ * REST API and author archives are not public. Visitors (and customers) get the theme's 404 page for:
+ * - any REST route except the two the front end uses: the WooCommerce Store API cart and the theme's search
+ *   (/wp-json/, /wp-json/wp/v2/users, ?rest_route=/ ...); staff who can edit posts keep the full API for wp-admin;
+ * - author archives and ?author=N (user-name enumeration).
+ * ponytail: cookie login only; Application Passwords cannot reach the API. Allow them here if an integration needs it.
+ */
+add_filter(
+	'request',
+	static function ( array $query_vars ): array {
+		if ( is_admin() ) {
+			return $query_vars;
+		}
+		if ( isset( $query_vars['rest_route'] ) ) {
+			$route = '/' . ltrim( (string) $query_vars['rest_route'], '/' );
+			if ( preg_match( '#^/(wc/store/v1/cart|atmocare/v1/search)(/|$)#', $route ) || current_user_can( 'edit_posts' ) ) {
+				return $query_vars;
+			}
+			return array( 'error' => '404' );
+		}
+		if ( isset( $query_vars['author'] ) || isset( $query_vars['author_name'] ) ) {
+			return array( 'error' => '404' );
+		}
+		return $query_vars;
+	}
+);
+
+// Do not advertise the API: no REST discovery link (head and HTTP header), no oEmbed discovery or RSD link.
+remove_action( 'wp_head', 'rest_output_link_wp_head', 10 );
+remove_action( 'template_redirect', 'rest_output_link_header', 11 );
+remove_action( 'wp_head', 'wp_oembed_add_discovery_links' );
+remove_action( 'wp_head', 'rsd_link' );
+add_filter( 'xmlrpc_enabled', '__return_false' );

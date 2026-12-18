@@ -94,3 +94,81 @@ add_filter(
 	},
 	20
 );
+
+/**
+ * Live search suggestions: GET /wp-json/atmocare/v1/search?q=term (public, read-only).
+ * Uses the same WordPress search as the results page (title, excerpt and description), so the suggestions match
+ * what "search" shows; the Store API only matches titles. An empty term returns the best sellers.
+ */
+add_action(
+	'rest_api_init',
+	static function () {
+		register_rest_route(
+			'atmocare/v1',
+			'/search',
+			array(
+				'methods'             => 'GET',
+				'permission_callback' => '__return_true',
+				'args'                => array(
+					'q' => array(
+						'type'              => 'string',
+						'default'           => '',
+						'sanitize_callback' => 'sanitize_text_field',
+					),
+				),
+				'callback'            => static function ( WP_REST_Request $request ) {
+					$term    = mb_substr( trim( (string) $request['q'] ), 0, 100 );
+					$visible = wc_get_product_visibility_term_ids();
+					$hidden  = array( $visible['exclude-from-search'] );
+					if ( 'yes' === get_option( 'woocommerce_hide_out_of_stock_items' ) ) {
+						$hidden[] = $visible['outofstock'];
+					}
+					$args = array(
+						'post_type'      => 'product',
+						'post_status'    => 'publish',
+						'posts_per_page' => '' !== $term ? -1 : 6,
+						'no_found_rows'  => true,
+						'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
+							array(
+								'taxonomy' => 'product_visibility',
+								'field'    => 'term_taxonomy_id',
+								'terms'    => array_filter( $hidden ),
+								'operator' => 'NOT IN',
+							),
+						),
+					);
+					if ( '' !== $term ) {
+						$args['s'] = $term;
+					} else {
+						$args += array( 'meta_key' => 'total_sales', 'orderby' => 'meta_value_num', 'order' => 'DESC' ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+					}
+					$posts = ( new WP_Query( $args ) )->posts;
+					if ( '' !== $term ) {
+						// Best match first: the name, then the URL slug or a category name (e.g. "diffuser", "oil"),
+						// then the description only. Ties keep WordPress's order.
+						// ponytail: ranks every match in PHP; fine for a catalogue of hundreds, use a search plugin beyond that.
+						$rank = static function ( WP_Post $post ) use ( $term ): int {
+							$cats = implode( ' ', wp_list_pluck( get_the_terms( $post, 'product_cat' ) ?: array(), 'name' ) );
+							return ( false !== mb_stripos( $post->post_title, $term ) ? 4 : 0 )
+								+ ( false !== mb_stripos( str_replace( '-', ' ', $post->post_name ) . ' ' . $cats, $term ) ? 2 : 0 );
+						};
+						$scores = array_map( $rank, $posts );
+						$order  = array_keys( $posts );
+						usort( $order, static fn( $a, $b ) => $scores[ $b ] <=> $scores[ $a ] ?: $a <=> $b );
+						$posts = array_slice( array_map( static fn( $i ) => $posts[ $i ], $order ), 0, 6 );
+					}
+					$items = array();
+					foreach ( $posts as $post ) {
+						$image   = get_post_thumbnail_id( $post );
+						$items[] = array(
+							'name'      => wp_strip_all_tags( $post->post_title ),
+							'permalink' => get_permalink( $post ),
+							'image'     => $image ? (string) wp_get_attachment_image_url( $image, 'thumbnail' ) : '',
+						);
+					}
+					return rest_ensure_response( $items );
+				},
+			)
+		);
+	}
+);

@@ -48,4 +48,11 @@ foreach ( $map as $key => list( $slug, $banner ) ) {
 		update_field( 'intro', $intros[ $key ], $id );
 	}
 }
+// Category banner sublines, copied from the approved shop.js (CATEGORY_SUBLINES). Fills only empty fields.
+foreach ( array( 'scent-solutions' => 'Signature scents and diffusers that shape how every space feels.', 'aromatic-oils' => 'Pure fragrance drawn from flowers, fruits, leaves and bark.' ) as $slug => $line ) {
+	$term = get_term_by( 'slug', $slug, 'product_cat' );
+	if ( $term ) {
+		atmo_field( 'banner_text', $line, 'term_' . $term->term_id );
+	}
+}
 WP_CLI::success( 'Shop banner and category banners/intros prefilled (' . count( $intros ) . ' intros found).' );

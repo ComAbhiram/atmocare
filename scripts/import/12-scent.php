@@ -67,6 +67,7 @@ $x   = atmo_xpath( 'scent-contracting.html' );
 $img = atmo_node( $x, '//img[' . $c( 'page-hero__img' ) . ']' );
 atmo_field( 'banner_image', atmo_media( $img->getAttribute( 'src' ) ), $id );
 atmo_field( 'banner_title', atmo_text( $x, '//h1' ), $id );
+atmo_field( 'banner_text', atmo_text( $x, '//p[' . $c( 'page-hero__sub' ) . ']' ), $id );
 foreach ( array( 'intro' => 'sc-intro', 'projects' => 'projects' ) as $prefix => $cls ) {
 	$s = atmo_node( $x, '//section[' . $c( $cls ) . ']' );
 	atmo_field( "{$prefix}_eyebrow", atmo_text( $x, './/*[' . $c( 'section-heading__eyebrow' ) . ']', $s ), $id );

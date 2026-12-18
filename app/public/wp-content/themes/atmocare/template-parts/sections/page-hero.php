@@ -32,6 +32,10 @@ if ( ! atmocare_is_visible( 'banner_visible', $atmocare_pid ) ) {
 					</ol>
 				</nav>
 				<h1 class="page-hero__title" id="page-title"><?php echo esc_html( $atmocare_title ); ?></h1>
+				<?php $atmocare_sub = atmocare_text( 'banner_text', $atmocare_pid ); ?>
+				<?php if ( $atmocare_sub ) : ?>
+					<p class="page-hero__sub"><?php echo esc_html( $atmocare_sub ); ?></p>
+				<?php endif; ?>
 			</div>
 		</div>
 	</div>

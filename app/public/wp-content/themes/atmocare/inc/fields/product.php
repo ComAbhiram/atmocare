@@ -118,6 +118,7 @@ acf_add_local_field_group(
 		'location' => array( array( array( 'param' => 'taxonomy', 'operator' => '==', 'value' => 'product_cat' ) ) ),
 		'fields'   => array(
 			atmocare_f_image( 'pcat', 'banner_image', __( 'Banner image', 'atmocare' ), __( 'Recommended 2560 × 800 px (16:5), minimum 1600 px wide. JPEG or WebP under 350 KB. Shown full width at the top of this category; the sides crop on phones, so keep the subject in the centre.', 'atmocare' ) ),
+			atmocare_f( 'pcat', 'text', 'banner_text', __( 'Banner text', 'atmocare' ), array( 'instructions' => __( 'One short line under the shop heading on this category. Leave empty to hide it.', 'atmocare' ) ) ),
 			atmocare_f( 'pcat', 'textarea', 'intro', __( 'Category introduction', 'atmocare' ), array( 'rows' => 6, 'new_lines' => 'wpautop', 'instructions' => __( 'Shown below the product grid. Separate paragraphs with an empty line.', 'atmocare' ) ) ),
 			atmocare_f_image( 'pcat', 'menu_image', __( 'Menu image', 'atmocare' ), __( 'Recommended 800 × 600 px (4:3). Shown in the Categories menu next to this category.', 'atmocare' ) ),
 		),

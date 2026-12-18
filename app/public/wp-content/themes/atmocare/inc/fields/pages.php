@@ -27,6 +27,7 @@ acf_add_local_field_group(
 			atmocare_f_visible( 'banner', 'banner', __( 'page banner', 'atmocare' ) ),
 			atmocare_f_image( 'banner', 'banner_image', __( 'Banner photo', 'atmocare' ), __( 'Recommended 2560 × 646 px (about 4:1), minimum 1920 px wide. JPEG or WebP under 300 KB. The title sits on the left over a dark fade; phones crop the sides, so keep the subject in the centre-right.', 'atmocare' ) ),
 			atmocare_f( 'banner', 'text', 'banner_title', __( 'Banner heading', 'atmocare' ), array( 'instructions' => __( 'Empty = the page title.', 'atmocare' ) ) ),
+			atmocare_f( 'banner', 'text', 'banner_text', __( 'Banner text', 'atmocare' ), array( 'instructions' => __( 'One short line under the heading. Leave empty to hide it.', 'atmocare' ) ) ),
 		),
 	)
 );

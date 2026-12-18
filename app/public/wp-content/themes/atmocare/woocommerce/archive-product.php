@@ -50,6 +50,10 @@ remove_action( 'woocommerce_no_products_found', 'wc_no_products_found', 10 );
 						<li aria-current="page"><?php echo esc_html( $atmocare_term ? $atmocare_term->name : __( 'Shop', 'atmocare' ) ); ?></li>
 					</ol></nav>
 					<h1 class="page-hero__title" id="page-title"><?php echo esc_html( atmocare_text( 'banner_title', $atmocare_context ) ?: atmocare_text( 'banner_title', wc_get_page_id( 'shop' ) ) ?: __( 'Explore Our Products', 'atmocare' ) ); ?></h1>
+					<?php $atmocare_sub = $atmocare_term ? atmocare_text( 'banner_text', $atmocare_context ) : ''; ?>
+					<?php if ( $atmocare_sub ) : ?>
+						<p class="page-hero__sub"><?php echo esc_html( $atmocare_sub ); ?></p>
+					<?php endif; ?>
 				</div></div>
 			</div>
 		</section>

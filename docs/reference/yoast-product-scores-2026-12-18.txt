@@ -1,0 +1,51 @@
+/product-details/vanilla-foody seo=91 read=90 | Alt text length, Outbound links, Keyphrase density, Text length
+/product-details/trendy-breeze-aquatic seo=92 read=90 | Outbound links, Keyphrase density, Text length
+/product-details/toxic-killi-luxurious seo=94 read=90 | Outbound links, Keyphrase density
+/product-details/touch-me-fresh-and-sweet seo=93 read=90 | Alt text length, Outbound links, Keyphrase density
+/product-details/taj-sunset-signature-collection seo=93 read=90 | Alt text length, Outbound links, Keyphrase density
+/product-details/stormy-desert-arabic seo=94 read=90 | Outbound links, Keyphrase density
+/product-details/sensense-luxurious seo=93 read=60 | Alt text length, Outbound links, Keyphrase density
+/product-details/sandal-woody seo=91 read=60 | Alt text length, Outbound links, Keyphrase density, Text length
+/product-details/regal-luxury-home-and-office-scent-diffuser seo=91 read=90 | Alt text length, Outbound links, Keyphrase density, Text length
+/product-details/paradise-fresh-and-sweet seo=93 read=90 | Alt text length, Outbound links, Keyphrase density
+/product-details/musk-arabic seo=93 read=30 | Alt text length, Outbound links, Keyphrase density
+/product-details/mistral-lobby-scent-diffuser seo=93 read=90 | Alt text length, Outbound links, Keyphrase density
+/product-details/mist-small-to-medium-area-scent-diffuser seo=87 read=90 | Alt text length, Outbound links, Keyphrase density, Text length, SEO title width
+/product-details/mellow-medium-area-scent-diffuser seo=91 read=90 | Alt text length, Outbound links, Keyphrase density, Text length
+/product-details/mandarin-fruity seo=91 read=90 | Alt text length, Outbound links, Keyphrase density, Text length
+/product-details/lemon-grass-citrus seo=92 read=90 | Outbound links, Keyphrase density, Text length
+/product-details/leather-touch-signature-collection seo=94 read=60 | Outbound links, Keyphrase density
+/product-details/lavender-floral seo=93 read=90 | Alt text length, Outbound links, Keyphrase density
+/product-details/kalemat-oudh-arabic seo=92 read=90 | Outbound links, Keyphrase density, Text length
+/product-details/jasmine-floral seo=93 read=90 | Alt text length, Outbound links, Keyphrase density
+/product-details/isseymiyake-fresh-and-sweet seo=94 read=90 | Outbound links, Keyphrase density
+/product-details/harmony-signature-collection seo=93 read=90 | Alt text length, Outbound links, Keyphrase density
+/product-details/green-tea-citrus seo=93 read=90 | Alt text length, Outbound links, Keyphrase density
+/product-details/grace-small-area-scent-diffuser seo=91 read=90 | Alt text length, Outbound links, Keyphrase density, Text length
+/product-details/fresh-leaf-signature-collection seo=93 read=30 | Alt text length, Outbound links, Keyphrase density
+/product-details/fragrance-mist-commercial seo=61 read=90 | Outbound links, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/exotica-luxurious seo=93 read=90 | Alt text length, Outbound links, Keyphrase density
+/product-details/eucalyptus-citrus seo=93 read=60 | Alt text length, Outbound links, Keyphrase density
+/product-details/east-wood-woody seo=93 read=90 | Alt text length, Outbound links, Keyphrase density
+/product-details/diamond-signature-collection seo=93 read=60 | Alt text length, Outbound links, Keyphrase density
+/product-details/dew seo=91 read=90 | Alt text length, Outbound links, Keyphrase density, Meta description length
+/product-details/corporate-or-white-label-gifts seo=33 read=90 | Outbound links, Keyphrase density, Keyphrase in slug, Keyphrase in subheading, Text length
+/product-details/coffee-bean-foody seo=94 read=90 | Outbound links, Keyphrase density
+/product-details/coco-lush-foody seo=93 read=90 | Alt text length, Outbound links, Keyphrase density
+/product-details/breeze-small-area-scent-diffuser seo=93 read=90 | Alt text length, Outbound links, Keyphrase density
+/product-details/blue-host-aquatic seo=91 read=60 | Alt text length, Outbound links, Keyphrase density, Text length
+/product-details/aromax-medium-area-scent-diffuser seo=93 read=90 | Alt text length, Outbound links, Keyphrase density
+/product-details/aroma-pro-large-area-commercial-scent-diffuser seo=87 read=90 | Alt text length, Outbound links, Keyphrase density, Text length, SEO title width
+/product-details/ambri-fierce-arabic seo=94 read=90 | Outbound links, Keyphrase density
+/product-details/perfumes seo=64 read=90 | Outbound links, Images, Internal links, Keyphrase density, Meta description length, Keyphrase in subheading, Text length
+/product-details/car-mist seo=56 read=90 | Outbound links, Images, Internal links, Keyphrase in introduction, Keyphrase density, Meta description length, Keyphrase in subheading, Text length
+/product-details/fabric-spray seo=58 read=90 | Outbound links, Images, Internal links, Keyphrase in introduction, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/aromatic-candles seo=40 read=90 | Outbound links, Keyphrase density, Text length
+/product-details/passion-fresh-and-sweet seo=93 read=90 | Alt text length, Outbound links, Keyphrase density
+/product-details/crystal-aquatic seo=93 read=90 | Alt text length, Outbound links, Keyphrase density
+/product-details/luxury-air-luxurious seo=91 read=90 | Alt text length, Outbound links, Keyphrase density, Text length
+/product-details/mistral-pro seo=63 read=90 | Outbound links, Internal links, Keyphrase in introduction, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/aura seo=89 read=90 | Alt text length, Outbound links, Keyphrase density, Meta description length, Text length
+/product-details/glimmer-small-area-scent-diffuser seo=91 read=90 | Alt text length, Outbound links, Keyphrase density, Text length
+/product-details/spark seo=61 read=90 | Alt text length, Outbound links, Internal links, Keyphrase in introduction, Keyphrase density, Meta description length, Keyphrase in subheading, Text length
+/product-details/spark-pro seo=63 read=90 | Alt text length, Outbound links, Internal links, Keyphrase in introduction, Keyphrase density, Keyphrase in subheading, Text length

@@ -36,8 +36,7 @@ in the title, slug and text for blog posts.
 Scores: see `docs/QA_REPORT.md`. Green on every page needs content the client must supply or approve:
 product descriptions of ~300 words (most have 40–130), an internal link in each, and shorter sentences in some posts.
 
-## Not carried over (decide before launch)
-- Old blog: 137 posts redirect to /blog. They can be imported (text, images, original URLs) if the client wants them.
-- Google Tag Manager `GTM-MR75WXZ` and the Facebook Pixel from the old site: add at launch on production only (with a
-  cookie notice), not on staging.
+## Not carried over (owner decisions 2026-12-18)
+- Old blog: the 137 old posts are not imported; they redirect to /blog.
+- Old tracking (Google Tag Manager, Facebook Pixel): not needed, not added.
 - Staging is `noindex`; canonical tags and the XML sitemap (`/sitemap_index.xml`) become active when indexing is enabled at launch.

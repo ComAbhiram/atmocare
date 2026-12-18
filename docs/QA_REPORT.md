@@ -28,7 +28,8 @@ Recorded 2026-12-18 on `http://atmocare.local` (Local by Flywheel, WooCommerce 1
 
 - Old URLs: all 198 URLs in the old site's sitemap plus 4 earlier new-site URLs reach a 200 page (50 at the same URL, 152 after one 301), checked on local and staging.
 - Yoast SEO scores read from Yoast's own editor analysis for all 86 indexable items (`docs/reference/yoast-scores-2026-12-18.txt`, re-run with `scripts/tests/yoast-score.sh`). SEO: 28 green, 53 orange, 5 red. By type: blog posts 14/18 green, pages 7/12, categories 2/5, products 5/51. Readability: 67 green, 8 orange, 11 red.
-- What keeps the rest from green is content, not meta: most products have 40–130 words (Yoast wants 300) with no internal link; some posts have long sentences. Needs client-approved copy.
+- After the product description drafts (docs/PRODUCT_COPY_DRAFTS.md): products 42/51 green, 7 orange, 2 red (`docs/reference/yoast-product-scores-2026-12-18.txt`). Not green: the 6 products with no stored information (Car Mist, Fabric Spray, Mistral Pro, Perfumes, Spark, Spark Pro), plus Corporate Gifts, Aromatic Candles and Fragrance Mist (little source text).
+- Before the drafts, what kept products from green was content, not meta: most products have 40–130 words (Yoast wants 300) with no internal link; some posts have long sentences. Needs client-approved copy.
 - Lighthouse SEO on staging: 63 on home, a product and a post; the only failing audit is `is-crawlable` (staging is noindex on purpose). All other SEO audits pass, so 100 is expected once indexing is enabled at launch.
 
 ## Not tested (do not treat as passed)

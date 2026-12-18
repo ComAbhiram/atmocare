@@ -15,6 +15,12 @@ $price = atmocare_product_price( $product );
 $tagline     = trim( wp_strip_all_tags( $product->get_short_description() ) );
 $description = trim( $product->get_description() );
 $description = '' !== $description ? apply_filters( 'the_content', $description ) : '';
+// Long descriptions: the text from the first heading on folds into "More details" so the price and buy button stay near the top.
+$more = '';
+if ( preg_match( '/<h2\b/i', $description, $m, PREG_OFFSET_CAPTURE ) && $m[0][1] > 0 ) {
+	$more        = substr( $description, $m[0][1] );
+	$description = substr( $description, 0, $m[0][1] );
+}
 if ( '' !== $tagline || '' !== $description ) : ?>
 	<div class="pd-info__desc">
 		<?php if ( '' !== $tagline ) : ?><p class="pd-info__tagline"><?php echo esc_html( $tagline ); ?></p><?php endif; ?>
@@ -29,3 +35,9 @@ if ( $features ) : ?>
 	</ul>
 <?php endif; ?>
 <?php get_template_part( 'template-parts/product/notes' ); ?>
+<?php if ( '' !== $more ) : ?>
+	<details class="pd-more">
+		<summary class="pd-more__head"><?php esc_html_e( 'More details', 'atmocare' ); ?><span class="pd-notes__toggle" aria-hidden="true"></span></summary>
+		<div class="pd-info__desc pd-more__body"><?php echo wp_kses_post( $more ); ?></div>
+	</details>
+<?php endif; ?>

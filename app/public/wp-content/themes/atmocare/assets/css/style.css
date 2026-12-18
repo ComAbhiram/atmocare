@@ -4,11 +4,11 @@
    black hardware, monochrome logo.
    ========================================================== */
 
-@font-face { font-family: "Neue Montreal"; src: url("../fonts/NeueMontreal-Light.otf") format("opentype"); font-weight: 300; font-display: swap; }
-@font-face { font-family: "Neue Montreal"; src: url("../fonts/NeueMontreal-LightItalic.otf") format("opentype"); font-weight: 300; font-style: italic; font-display: swap; }
-@font-face { font-family: "Neue Montreal"; src: url("../fonts/NeueMontreal-Regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Neue Montreal"; src: url("../fonts/NeueMontreal-Medium.otf") format("opentype"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Neue Montreal"; src: url("../fonts/NeueMontreal-Bold.otf") format("opentype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Neue Montreal"; src: url("../fonts/NeueMontreal-Light.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Neue Montreal"; src: url("../fonts/NeueMontreal-LightItalic.woff2") format("woff2"); font-weight: 300; font-style: italic; font-display: swap; }
+@font-face { font-family: "Neue Montreal"; src: url("../fonts/NeueMontreal-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Neue Montreal"; src: url("../fonts/NeueMontreal-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Neue Montreal"; src: url("../fonts/NeueMontreal-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
 :root {
   /* colour */
@@ -247,8 +247,8 @@ address { font-style: normal; }
 
 /* pagination: pill dots (active one stretches and fills over the slide) · "up next" glass card with a countdown ring */
 .hero-pager { position: absolute; z-index: 2; left: 0; right: 0; bottom: clamp(1.25rem, 3vw, 2.5rem); display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
-.hero-pager__dots { display: flex; align-items: center; gap: .25rem; }
-.hero-pager__dot { display: grid; place-items: center; height: 1.75rem; padding-inline: .25rem; }
+.hero-pager__dots { display: flex; align-items: center; gap: 0; }
+.hero-pager__dot { display: grid; place-items: center; height: 1.75rem; min-width: 1.5rem; padding-inline: .25rem; }
 .hero-pager__dot > span { position: relative; display: block; width: .5rem; height: .5rem; overflow: hidden; border-radius: 999px; background: rgb(255 255 255 / .4); transition: width .6s var(--ease), background .3s; }
 .hero-pager__dot:hover > span { background: rgb(255 255 255 / .75); }
 .hero-pager__dot[aria-current="true"] > span { width: 3rem; background: rgb(255 255 255 / .3); }
@@ -1085,7 +1085,7 @@ details[open] > summary > .filter-acc__chev { rotate: -90deg; }
 /* agency credit: right end of the bottom row (2x image with built-in padding, shown at 36px tall) */
 .site-footer__credit { justify-self: end; opacity: .9; transition: opacity .25s; }
 .site-footer__credit:hover { opacity: 1; }
-.site-footer__credit img { width: auto; height: 2.25rem; }
+.site-footer__credit img { width: auto; height: 2.25rem; object-fit: contain; }
 @media (max-width: 60rem) { .site-footer__bottom { grid-template-columns: 1fr; justify-items: center; text-align: center; padding-bottom: 6rem; } .site-footer__credit { justify-self: center; margin-right: 0; } }
 
 @media (max-width: 80rem) { .site-footer__top { grid-template-columns: repeat(4, max-content); column-gap: clamp(2rem, 1rem + 3vw, 4rem); } .footer-brand { grid-column: 1 / -1; max-width: 30rem; } }

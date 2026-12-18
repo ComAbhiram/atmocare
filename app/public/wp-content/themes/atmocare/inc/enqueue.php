@@ -68,12 +68,29 @@ add_action(
 	}
 );
 
+// Every front-end script prints in the footer, so jQuery and the WooCommerce scripts do not block the first paint
+// (theme scripts already run deferred from the footer; nothing here needs to run in the head).
+// jQuery Migrate is dropped: nothing on this site needs it.
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		$scripts = wp_scripts();
+		foreach ( array_keys( $scripts->registered ) as $handle ) {
+			$scripts->add_data( $handle, 'group', 1 );
+		}
+		if ( isset( $scripts->registered['jquery'] ) ) {
+			$scripts->registered['jquery']->deps = array_diff( $scripts->registered['jquery']->deps, array( 'jquery-migrate' ) );
+		}
+	},
+	100
+);
+
 // The HTML preloads its two body weights; keep that.
 add_action(
 	'wp_head',
 	function () {
 		foreach ( array( 'Regular', 'Light' ) as $weight ) {
-			printf( '<link rel="preload" href="%s" as="font" type="font/otf" crossorigin>' . "\n", esc_url( get_theme_file_uri( "assets/fonts/NeueMontreal-{$weight}.otf" ) ) );
+			printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( get_theme_file_uri( "assets/fonts/NeueMontreal-{$weight}.woff2" ) ) );
 		}
 		echo "<script>document.documentElement.classList.add('js');</script>\n";
 	},

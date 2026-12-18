@@ -39,7 +39,10 @@ Development by Claude in Economy mode. Development complete. Launch is blocked b
 - 2026-12-18 Performance/accessibility: Lighthouse baseline on staging (mobile perf 36-64, desktop 56-88, accessibility 96-100). Fixed: hero and shop-filter layout shifts, Swiper slide roles, pager label, contrast, touch targets, credit image ratio; gzip + browser caching on staging; Cache Enabler page cache on staging.
 
 ## In progress
-- Re-run Lighthouse on staging now that the page cache is verified (cached pages ~1.1 s and gzipped vs 5-7 s uncached; request with `Accept: text/html`, since curl's default `*/*` is skipped by Cache Enabler by design). Fixes from 85a0748 are deployed.
+- 2026-12-18 Lighthouse re-run on staging (page cache on): mobile perf 74-94, desktop 71-97, accessibility 95-100 (baseline 36-64 / 56-88). Report files were in the session scratchpad; pages with TTFB ~5 s were page-cache misses.
+- Fixed locally, not yet committed or deployed: fonts OTF to WOFF2 (about 45% smaller; the OTF files are removed); every front-end script prints in the footer and jQuery Migrate is dropped (no render-blocking scripts left in the head); resized images are generated as WebP (`image_editor_output_format` in `inc/setup.php`; local thumbnails regenerated, 320/321; DB backup `backups/20261218-1704-pre-webp.sql`); product-track slides get list/listitem roles; footer credit image no longer distorted; variable-product card button's accessible name contains "Add to Cart"; hero pager dots are 24 px targets. Local checks: no broken images, 0 console errors on 10 pages, AJAX add to cart, variation selection, checkout review all work; local Lighthouse accessibility 100 on contact and shop.
+- Deploy steps once approved: commit, push, `bash deploy/deploy-theme.sh`, then on staging `wp media regenerate --yes` (the WebP filter only applies to newly generated sizes), clear Cache Enabler, re-run Lighthouse.
+- Not changed: Google Maps iframe on Contact (already lazy; a click-to-load placeholder would change the approved design, owner decision). style.css is not minified (gzip already applied; about 10 KB saving).
 
 ## Pending
 - Performance 100 on mobile depends on the host: WordPress needs 2-4 s to start there; only the page cache avoids it. Production hosting choice matters (say so to the owner).

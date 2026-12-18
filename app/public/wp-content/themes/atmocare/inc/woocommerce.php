@@ -68,8 +68,18 @@ function atmocare_product_saving( WC_Product $product ): int {
 
 // Approved copy: "Add to Cart" on cards and product pages (WooCommerce default is "Add to cart"); other button texts unchanged.
 add_filter( 'woocommerce_product_single_add_to_cart_text', static fn( $text ) => 'Add to cart' === $text ? __( 'Add to Cart', 'atmocare' ) : $text );
-// Variable cards keep the approved "Add to Cart" label but link to the product page (aria-label still says "Select options").
+// Variable cards keep the approved "Add to Cart" label but link to the product page (aria-label below names the options step).
 add_filter( 'woocommerce_product_add_to_cart_text', static fn( $text, $product = null ) => ( 'Add to cart' === $text || ( $product instanceof WC_Product && $product->is_type( 'variable' ) && $product->is_purchasable() ) ) ? __( 'Add to Cart', 'atmocare' ) : $text, 10, 2 );
+// The accessible name must contain the visible "Add to Cart" (WCAG 2.5.3 label in name).
+add_filter(
+	'woocommerce_product_add_to_cart_description',
+	static fn( $text, $product = null ) => ( $product instanceof WC_Product && $product->is_type( 'variable' ) && $product->is_purchasable() )
+		/* translators: %s: product name */
+		? sprintf( __( 'Add to Cart: choose options for &ldquo;%s&rdquo;', 'atmocare' ), $product->get_name() )
+		: $text,
+	10,
+	2
+);
 
 // Approved tab label is "Reviews"; the count is added only once reviews exist.
 add_filter(

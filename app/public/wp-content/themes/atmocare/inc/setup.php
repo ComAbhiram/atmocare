@@ -45,3 +45,13 @@ add_filter(
 		return $robots;
 	}
 );
+
+// Resized copies (every size WordPress generates) are saved as WebP; the uploaded original keeps its format.
+// About 30% smaller than JPEG at the same quality, and WebP keeps PNG transparency.
+add_filter(
+	'image_editor_output_format',
+	static fn( array $formats ): array => $formats + array(
+		'image/jpeg' => 'image/webp',
+		'image/png'  => 'image/webp',
+	)
+);

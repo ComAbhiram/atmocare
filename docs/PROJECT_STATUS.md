@@ -1,7 +1,7 @@
 # Project status — Atmocare
 
 ## Project
-HTML → WordPress + WooCommerce conversion of the approved Atmocare site. Local site root `D:\wp sites\atmocare` (Local by Flywheel, `http://atmocare.local`), repo `ComAbhiram/atmocare` (local commits only, nothing pushed).
+HTML → WordPress + WooCommerce conversion of the approved Atmocare site. Local site root `D:\wp sites\atmocare` (Local by Flywheel, `http://atmocare.local`), repo `ComAbhiram/atmocare` (branch `main`, pushed to GitHub). Staging: `https://wp.intersmarthosting.in/sites/atmocare/` (deploy: `deploy/README.md`).
 
 ## Current phase
 Development by Claude in Economy mode. Development complete. Launch is blocked by owner inputs: prices, VAT, shipping, policy approval (see PENDING_DECISIONS). The wp-a / wp-b worktrees were removed after verification.
@@ -29,15 +29,27 @@ Development by Claude in Economy mode. Development complete. Launch is blocked b
 
 - 2026-12-18 Mega menu (approved Q10) built: data from product_cat, cached and cleared on product/category changes, disclosure button with Esc/outside-click/focus return, category panes on hover/focus, mobile accordion. Order email footer uses support@atmocare.com (Theme Settings).
 
+- 2026-12-18 GitHub: repo pushed (owner request). Staging set up on the cPanel host (`deploy/`, database, WordPress 7.2, WooCommerce, SCF, theme from GitHub, content and media copied).
+- 2026-12-18 SEO: old-site URL structure (`/product-details/<old slug>`, `/products/<category>`, `/blog-details/<post>`, `/about-us`, no trailing slash), 301s for every old sitemap URL (198/198 reach a 200 page), Yoast SEO with old-site titles/descriptions (`docs/SEO.md`). Owner: old blog not imported, old tracking not needed.
+- 2026-12-18 Product description drafts for 45 products from stored facts, folded into "More details" (`docs/PRODUCT_COPY_DRAFTS.md`, awaiting client approval; originals kept in `_atmocare_desc_original`). Yoast product SEO 42/51 green.
+- 2026-12-18 Footer layout fixed on laptops/tablets.
+- 2026-12-18 Security headers (X-Frame-Options, X-Content-Type-Options, X-XSS-Protection, HSTS, Referrer-Policy, Permissions-Policy) in `inc/security.php`; robots.txt "Disallow: /" while not public; W3C validator: 0 errors on 11 staging pages (duplicate add-to-cart ids, aria-label on divs/span fixed).
+- 2026-12-18 Email: SMTP settings in Theme Settings > Email sending (SMTP) (`inc/mail.php`); staging uses Gmail SMTP (test sent OK). Branded emails for every order status (processing, on-hold, delivered = completed, cancelled, refunded, failed, note, invoice), admin new/cancelled/failed order, new account, password reset, and enquiry (admin + customer confirmation): layout `template-parts/email/`, texts `inc/woocommerce-emails.php`. All 16 + enquiry tested in Mailpit.
+- 2026-12-18 reCAPTCHA v3 (`inc/recaptcha.php`, `assets/js/recaptcha.js`): enquiry, login, register, lost password, checkout, reviews. Off until keys are entered in Theme Settings > reCAPTCHA (keys come at launch).
+- 2026-12-18 Performance/accessibility: Lighthouse baseline on staging (mobile perf 36-64, desktop 56-88, accessibility 96-100). Fixed: hero and shop-filter layout shifts, Swiper slide roles, pager label, contrast, touch targets, credit image ratio; gzip + browser caching on staging; Cache Enabler page cache on staging.
+
 ## In progress
-- Nothing. Launch waits on owner inputs (PENDING_DECISIONS).
+- Last theme commit (layout-shift and accessibility fixes) is pushed to GitHub but NOT yet deployed to staging: the host was overloaded (SSH timing out). Run `bash deploy/deploy-theme.sh` when it responds.
+- Verify the staging page cache serves cached pages (request with `Accept: text/html`; `curl` default `*/*` is skipped by Cache Enabler by design), then re-run Lighthouse (script used: Lighthouse 12 performance/accessibility/best-practices, mobile + desktop, on /, /shop, a product, a category, /contact, /about-us).
 
 ## Pending
-- Final QA record: `docs/QA_REPORT.md`.
-- Open owner decisions and launch gates: `docs/PENDING_DECISIONS.md`.
+- Performance 100 on mobile depends on the host: WordPress needs 2-4 s to start there; only the page cache avoids it. Production hosting choice matters (say so to the owner).
+- reCAPTCHA keys (at launch). Rotate the Gmail app password after the owner confirms email (it was shared in chat).
+- Product copy: client approval; 6 products have no information (Car Mist, Fabric Spray, Mistral Pro, Perfumes, Spark, Spark Pro).
+- Open owner decisions and launch gates: `docs/PENDING_DECISIONS.md`. Final QA record: `docs/QA_REPORT.md`.
 
 ## Next session — exact starting point
-When the owner supplies prices, VAT, shipping and policy approval: configure them, then re-run `scripts/tests/commerce-security.sh` and `scripts/check-launch.php`.
+1. `bash deploy/deploy-theme.sh` (deploys the pushed fixes). 2. Check the page cache and re-run Lighthouse on staging; fix what remains. 3. Then wait for owner inputs (prices, VAT, shipping, policy approval, reCAPTCHA keys).
 
 ## Memory / graph
 Repo docs are the durable memory. Graphify to be initialised now that the theme foundation exists (`graphify-out/`, git-ignored).

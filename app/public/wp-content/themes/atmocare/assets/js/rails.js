@@ -40,7 +40,7 @@
         keyboard: { enabled: true, onlyInViewport: true },
         mousewheel: { forceToAxis: true, releaseOnEdges: true, thresholdDelta: 10 },
         navigation: controls ? { prevEl: controls.querySelector('[data-prev]'), nextEl: controls.querySelector('[data-next]') } : false,
-        a11y: { enabled: true },
+        a11y: { enabled: true, slideRole: 'listitem' }, // slides are <li> in a <ul>
         speed: reduce.matches ? 0 : 400,
         on: {
           lock: () => { if (controls) controls.hidden = true; },
@@ -86,7 +86,7 @@
         keyboard: { enabled: true, onlyInViewport: true },
         mousewheel: { forceToAxis: true, releaseOnEdges: true, thresholdDelta: 10 },
         navigation: { prevEl: root.querySelector('[data-prev]'), nextEl: root.querySelector('[data-next]') },
-        a11y: { enabled: true },
+        a11y: { enabled: true, slideRole: 'listitem' }, // slides are <li> in a <ul>
         speed: reduce.matches ? 0 : 500,
         on: { resize: s => { if (s.params.spaceBetween !== gap()) { s.params.spaceBetween = gap(); s.update(); } } },
       });

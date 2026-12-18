@@ -23,7 +23,7 @@ $atmocare_follow      = atmocare_text( 'follow_title', 'option' );
 $atmocare_address     = atmocare_field( 'address', 'option' );
 $atmocare_groups      = array_filter( (array) atmocare_field( 'contact_groups', 'option' ), fn( $g ) => is_array( $g ) && ! empty( $g['entries'] ) );
 $atmocare_copyright   = str_replace( '{year}', wp_date( 'Y' ), atmocare_text( 'copyright', 'option' ) );
-$atmocare_credit_img  = atmocare_image( atmocare_field( 'credit_image', 'option' ), 'full', array( 'loading' => 'lazy' ) );
+$atmocare_credit_img  = atmocare_image( atmocare_field( 'credit_image', 'option' ), 'full', array( 'loading' => 'lazy', 'srcset' => false, 'sizes' => false ) ); // One 2x image: srcset picked a resized copy with a slightly different ratio.
 $atmocare_credit_link = atmocare_link( atmocare_field( 'credit_link', 'option' ) );
 $atmocare_legal       = atmocare_menu_items( 'legal' );
 ?>

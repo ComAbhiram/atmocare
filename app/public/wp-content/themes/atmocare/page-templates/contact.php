@@ -118,7 +118,7 @@ $atmocare_icons = array(
 							<div class="field field--full" data-captcha>
 								<label class="visually-hidden" for="cf-code"><?php esc_html_e( 'Enter the Code (required)', 'atmocare' ); ?></label>
 								<div class="cu-captcha">
-									<span class="cu-captcha__code" data-captcha-code aria-label="<?php esc_attr_e( 'Security code', 'atmocare' ); ?>"></span>
+									<span class="screen-reader-text"><?php esc_html_e( 'Security code:', 'atmocare' ); ?></span><span class="cu-captcha__code" data-captcha-code></span>
 									<button class="cu-captcha__refresh" type="button" aria-label="<?php esc_attr_e( 'Show a new code', 'atmocare' ); ?>" data-captcha-refresh><?php echo atmocare_icon( 'i-refresh', 'icon icon--sm' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
 									<input class="field__input" id="cf-code" name="captcha" type="text" placeholder="<?php esc_attr_e( 'Enter the Code *', 'atmocare' ); ?>" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="5" required>
 								</div>

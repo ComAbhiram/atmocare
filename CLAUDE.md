@@ -1,6 +1,6 @@
 # Atmocare — Claude Code project instructions
 
-Open this project from `D:\wp sites\atmocare` (Local by Flywheel site root). Git remote: `https://github.com/ComAbhiram/atmocare.git` (branch `main`). Do not push, deploy or change production without explicit owner approval.
+Open this project from `D:\wp sites\atmocare` (Local by Flywheel site root). Git remote: `https://github.com/ComAbhiram/atmocare.git` (branch `main`). Staging and deploy: `deploy/README.md` (SSH and server details in `deploy/config.sh`, local only, git-ignored; key in `~/.ssh`). Do not push, deploy or change production without explicit owner approval; on the staging host touch only `sites/atmocare`, `~/atmocare-repo` and `~/atmocare-backups` (other folders are other client sites).
 
 ## Session start
 1. Confirm the Caveman and Ponytail banners (global `~/.claude/CLAUDE.md`, Section 0).
@@ -21,6 +21,9 @@ Full log: `docs/DECISIONS.md` (authoritative; read it each session). Key points:
 - Approved HTML is the design source of truth. Custom sliders become Swiper with the same look. The approved `smoothscroll.js` is added.
 - Never invent product data, prices, stock or business rules. The mega menu is built from product categories, never hardcoded.
 - Astra (GPT-6 Astra via Codex CLI) gets large work packages only. Reviews are limited to 2 rounds. If Astra is unavailable, Claude continues alone. Never use the manual usage-limit reset, fast mode or paid API billing.
+
+## Never store
+- Passwords, app passwords, API keys or reCAPTCHA secrets in files, Git, docs or memory. SMTP and reCAPTCHA credentials live only in each site's database (Theme Settings).
 
 ## Memory and knowledge
 - Durable project memory is in this repo: `docs/PROJECT_STATUS.md`, `docs/DECISIONS.md`, `docs/IMPLEMENTATION_PLAN.md`, `.collaboration/`. Do not rely on Claude memory stored for other folders.

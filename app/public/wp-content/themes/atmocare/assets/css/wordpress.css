@@ -191,3 +191,14 @@
 @media (min-width: 60.0625rem) and (max-width: 100rem) {
   .site-footer__credit { margin-right: 4.5rem; }
 }
+
+/* Hero with several banners: slides are stacked from the first paint (not only once main.js adds .is-carousel), so
+   starting the carousel moves nothing (Lighthouse layout shift on the home page). */
+.hero__media > .hero__slide { position: absolute; inset: 0; }
+.hero__media > .hero__slide + .hero__slide .hero__banner { opacity: 0; }
+.hero:has(.hero__slide + .hero__slide) .hero__inner { padding-bottom: calc(clamp(2rem, 8svh, 6rem) + 3.5rem); }
+
+/* Accessibility (Lighthouse): readable "more" link on category intros; phone and email links on the contact cards
+   are at least 24 px tall touch targets. */
+.shop-intro__more { opacity: 1; }
+.cu-item__text a { display: inline-block; min-height: 1.5rem; }

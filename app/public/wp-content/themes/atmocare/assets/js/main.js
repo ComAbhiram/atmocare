@@ -409,7 +409,7 @@
       hero.classList.add('is-running');
       thumb.src = banners[nx].currentSrc || banners[nx].src;
       meta.querySelector('strong').outerHTML = `<strong>${labelOf(nx)}</strong>`;
-      nextBtn.setAttribute('aria-label', `Next slide: ${labelOf(nx)}`);
+      nextBtn.setAttribute('aria-label', `Up next: ${labelOf(nx)}`);
       if (!paused) schedule(DUR); else remaining = DUR;
     };
     const pause = () => {

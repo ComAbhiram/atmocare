@@ -290,17 +290,14 @@
     return { start, stop };
   }
 
-  /* ---------- about fade slider ---------- */
-  const fade = $('[data-fade-slider]');
-  if (fade) {
-    const imgs = $$('.fade-slider__img', fade);
-    let i = 0;
-    const go = n => { i = (n + imgs.length) % imgs.length; imgs.forEach((im, k) => im.classList.toggle('is-active', k === i)); };
-    const play = autoplay(fade, () => go(i + 1), 4500);
-    $('[data-prev]', fade).addEventListener('click', () => { go(i - 1); play.start(); });
-    $('[data-next]', fade).addEventListener('click', () => { go(i + 1); play.start(); });
-    play.start();
-  }
+  /* ---------- Swiper as the slide controller (approved decision: sliders run on Swiper with the HTML's look).
+     Swiper owns the index, dragging/swiping and slide semantics; virtualTranslate leaves the approved visual
+     (fade, coverflow stack) to the existing CSS/JS, which reads the index on slideChange. Swiper is a deferred
+     footer script printed after main.js, so wait for DOMContentLoaded. ---------- */
+  const withSwiper = fn => (window.Swiper ? fn() : document.addEventListener('DOMContentLoaded', () => window.Swiper && fn()));
+  const slideController = (container, opts) => new window.Swiper(container, Object.assign({
+    slidesPerView: 'auto', centeredSlides: true, virtualTranslate: true, rewind: true, speed: 0, threshold: 8, a11y: { enabled: false },
+  }, opts));
 
   /* ---------- star ratings: stars fill from a real data-rating; outline stars + invitation until then ---------- */
   $$('.rating').forEach(el => {
@@ -325,7 +322,7 @@
 
   /* ---------- hero carousel: only activates when more than one .hero__banner is present ---------- */
   const banners = $$('.hero__banner');
-  if (hero && banners.length > 1) {
+  if (hero && banners.length > 1) withSwiper(() => {
     const DUR = 6000;
     const pad = n => String(n).padStart(2, '0');
     hero.classList.add('is-carousel');
@@ -369,8 +366,10 @@
       remaining = ms;
       timer = setTimeout(() => go(cur + 1), ms);
     };
-    const go = n => {
-      cur = (n + banners.length) % banners.length;
+    const swiper = slideController(hero, { wrapperClass: 'hero__media', slideClass: 'hero__slide', simulateTouch: false });
+    const go = n => swiper.slideTo((n + banners.length) % banners.length);
+    const show = () => {
+      cur = swiper.activeIndex;
       const nx = (cur + 1) % banners.length;
       banners.forEach((b, k) => b.classList.toggle('is-active', k === cur));
       dots.forEach(d => d.removeAttribute('aria-current'));
@@ -403,17 +402,9 @@
     document.addEventListener('visibilitychange', () => (document.hidden ? pause() : resume()));
     dots.forEach((d, n) => d.addEventListener('click', () => go(n)));
     nextBtn.addEventListener('click', () => go(cur + 1));
-    // touch: horizontal swipe changes slide
-    let x0 = null, y0 = null;
-    hero.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
-    hero.addEventListener('touchend', e => {
-      if (x0 === null) return;
-      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
-      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1));
-      x0 = y0 = null;
-    }, { passive: true });
-    go(0);
-  }
+    swiper.on('slideChange', show);
+    show();
+  });
 
   /* ---------- testimonials reel: endless slow drift, pauses on hover/focus/off-screen; arrows step one tile ---------- */
   const reel = $('[data-testi]');
@@ -496,7 +487,7 @@
 
   /* ---------- clients coverflow ---------- */
   const cf = $('[data-coverflow]');
-  if (cf) {
+  if (cf) withSwiper(() => {
     const items = $$('.coverflow__item', cf);
     let cur = 0;
     const layout = () => {
@@ -522,7 +513,9 @@
         item.setAttribute('aria-hidden', String(abs !== 0));
       });
     };
-    const go = n => { cur = (n + items.length) % items.length; layout(); };
+    const swiper = slideController(cf, { wrapperClass: 'coverflow__track', slideClass: 'coverflow__item' });
+    const go = n => swiper.slideTo((n + items.length) % items.length);
+    swiper.on('slideChange', () => { cur = swiper.activeIndex; layout(); });
     const play = autoplay(cf, () => go(cur + 1), 3000);
     $('[data-coverflow-prev]', cf).addEventListener('click', () => { go(cur - 1); play.start(); });
     $('[data-coverflow-next]', cf).addEventListener('click', () => { go(cur + 1); play.start(); });
@@ -531,18 +524,11 @@
       if (e.key === 'ArrowLeft') go(cur - 1);
       if (e.key === 'ArrowRight') go(cur + 1);
     });
-    // swipe
-    let x0 = null;
-    cf.addEventListener('pointerdown', e => { x0 = e.clientX; });
-    cf.addEventListener('pointerup', e => {
-      if (x0 === null) return;
-      const dx = e.clientX - x0; x0 = null;
-      if (Math.abs(dx) > 40) { go(cur + (dx < 0 ? 1 : -1)); play.start(); }
-    });
+    swiper.on('touchEnd', () => play.start());
     window.addEventListener('resize', layout);
     layout();
     play.start();
-  }
+  });
 
   /* ---------- in-place film: poster + play button; plays with sound and controls, back to the poster when it ends ---------- */
   $$('[data-film]').forEach(film => {

@@ -12,6 +12,7 @@ $atmocare_logos = array_filter( array_map( 'atmocare_image_id', (array) atmocare
 if ( ! atmocare_is_visible( 'clients_visible', $atmocare_pid ) || ! $atmocare_logos ) {
 	return;
 }
+wp_enqueue_script( 'swiper' );
 ?>
 <section class="section" id="clients" aria-labelledby="clients-title">
 	<div class="container">

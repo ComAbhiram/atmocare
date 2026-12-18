@@ -18,6 +18,9 @@ if ( ! $atmocare_slides && '' === $atmocare_title ) {
 }
 $atmocare_eyebrow = atmocare_text( 'hero_eyebrow', $atmocare_pid );
 $atmocare_text    = atmocare_text( 'hero_text', $atmocare_pid );
+if ( count( $atmocare_slides ) > 1 ) {
+	wp_enqueue_script( 'swiper' );
+}
 ?>
 <section class="hero" aria-labelledby="hero-title">
 	<?php if ( $atmocare_slides ) : ?>
@@ -40,7 +43,7 @@ $atmocare_text    = atmocare_text( 'hero_text', $atmocare_pid );
 					$atmocare_attr['style'] = 'object-position: ' . $atmocare_focus . ';';
 				}
 				?>
-				<picture>
+				<picture class="hero__slide">
 					<?php if ( $atmocare_mobile ) : ?>
 						<source media="(max-width: 48rem)" srcset="<?php echo esc_attr( (string) wp_get_attachment_image_srcset( $atmocare_mobile, 'atmocare_hero_mobile' ) ?: wp_get_attachment_image_url( $atmocare_mobile, 'atmocare_hero_mobile' ) ); ?>" sizes="100vw">
 					<?php endif; ?>

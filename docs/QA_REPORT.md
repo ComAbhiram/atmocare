@@ -24,6 +24,13 @@ Recorded 2026-12-18 on `http://atmocare.local` (Local by Flywheel, WooCommerce 1
 - Mega menu: Enter opens, Tab reaches categories (pane follows focus), Escape closes and returns focus to the button, outside click closes; mobile accordion 6 links, 375 px no overflow. Page sweep re-run after it: 30/30 clean.
 - `noindex, nofollow, noarchive` present (development).
 
+## SEO (2026-12-18, see docs/SEO.md)
+
+- Old URLs: all 198 URLs in the old site's sitemap plus 4 earlier new-site URLs reach a 200 page (50 at the same URL, 152 after one 301), checked on local and staging.
+- Yoast SEO scores read from Yoast's own editor analysis for all 86 indexable items (`docs/reference/yoast-scores-2026-12-18.txt`, re-run with `scripts/tests/yoast-score.sh`). SEO: 28 green, 53 orange, 5 red. By type: blog posts 14/18 green, pages 7/12, categories 2/5, products 5/51. Readability: 67 green, 8 orange, 11 red.
+- What keeps the rest from green is content, not meta: most products have 40–130 words (Yoast wants 300) with no internal link; some posts have long sentences. Needs client-approved copy.
+- Lighthouse SEO on staging: 63 on home, a product and a post; the only failing audit is `is-crawlable` (staging is noindex on purpose). All other SEO audits pass, so 100 is expected once indexing is enabled at launch.
+
 ## Not tested (do not treat as passed)
 
 - Firefox and WebKit/Safari: Playwright engines are not installed on this machine (`playwright-cli install-browser firefox|webkit` needed, approval required). Real iOS/Android devices not tested.

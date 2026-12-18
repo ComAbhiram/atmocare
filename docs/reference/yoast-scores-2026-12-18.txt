@@ -1,0 +1,86 @@
+/scent-contracting/corporate-scent-contracting seo=76 read=90 | Internal links, Keyphrase in introduction, Keyphrase density, Keyphrase in meta description, Meta description length, Keyphrase in slug, Keyphrase in subheading, Text length
+/product-details/vanilla-foody seo=70 read=90 | Alt text length, Outbound links, Internal links, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/trendy-breeze-aquatic seo=70 read=90 | Outbound links, Internal links, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/toxic-killi-luxurious seo=70 read=90 | Outbound links, Internal links, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/touch-me-fresh-and-sweet seo=70 read=90 | Alt text length, Outbound links, Internal links, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/taj-sunset-signature-collection seo=70 read=90 | Alt text length, Outbound links, Internal links, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/stormy-desert-arabic seo=70 read=90 | Outbound links, Internal links, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/sensense-luxurious seo=76 read=90 | Alt text length, Outbound links, Internal links, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/sandal-woody seo=70 read=90 | Alt text length, Outbound links, Internal links, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/regal-luxury-home-and-office-scent-diffuser seo=69 read=90 | Alt text length, Outbound links, Internal links, Keyphrase in introduction, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/paradise-fresh-and-sweet seo=58 read=90 | Alt text length, Outbound links, Internal links, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/musk-arabic seo=70 read=90 | Alt text length, Outbound links, Internal links, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/mistral-lobby-scent-diffuser seo=69 read=90 | Alt text length, Outbound links, Internal links, Keyphrase in introduction, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/mist-small-to-medium-area-scent-diffuser seo=65 read=90 | Alt text length, Outbound links, Internal links, Keyphrase in introduction, Keyphrase density, Keyphrase in subheading, Text length, SEO title width
+/product-details/mellow-medium-area-scent-diffuser seo=69 read=90 | Alt text length, Outbound links, Internal links, Keyphrase in introduction, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/mandarin-fruity seo=31 read=90 | Alt text length, Outbound links, Internal links, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/lemon-grass-citrus seo=70 read=90 | Outbound links, Internal links, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/leather-touch-signature-collection seo=70 read=90 | Outbound links, Internal links, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/lavender-floral seo=31 read=90 | Alt text length, Outbound links, Internal links, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/kalemat-oudh-arabic seo=63 read=90 | Outbound links, Internal links, Keyphrase in introduction, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/jasmine-floral seo=31 read=90 | Alt text length, Outbound links, Internal links, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/isseymiyake-fresh-and-sweet seo=70 read=90 | Outbound links, Internal links, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/harmony-signature-collection seo=73 read=90 | Alt text length, Outbound links, Internal links, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/green-tea-citrus seo=38 read=90 | Alt text length, Outbound links, Internal links, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/grace-small-area-scent-diffuser seo=69 read=90 | Alt text length, Outbound links, Internal links, Keyphrase in introduction, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/fresh-leaf-signature-collection seo=76 read=90 | Alt text length, Outbound links, Internal links, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/fragrance-mist-commercial seo=66 read=90 | Outbound links, Internal links, Keyphrase in introduction, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/exotica-luxurious seo=70 read=90 | Alt text length, Outbound links, Internal links, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/eucalyptus-citrus seo=31 read=90 | Alt text length, Outbound links, Internal links, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/east-wood-woody seo=70 read=90 | Alt text length, Outbound links, Internal links, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/diamond-signature-collection seo=73 read=90 | Alt text length, Outbound links, Internal links, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/dew seo=71 read=90 | Alt text length, Outbound links, Internal links, Keyphrase in introduction, Keyphrase density, Meta description length, Keyphrase in subheading, Text length
+/product-details/corporate-or-white-label-gifts seo=70 read=90 | Outbound links, Internal links, Keyphrase density, Keyphrase in slug, Keyphrase in subheading, Text length
+/product-details/coffee-bean-foody seo=70 read=90 | Outbound links, Internal links, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/coco-lush-foody seo=70 read=90 | Alt text length, Outbound links, Internal links, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/breeze-small-area-scent-diffuser seo=69 read=90 | Alt text length, Outbound links, Internal links, Keyphrase in introduction, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/blue-host-aquatic seo=70 read=90 | Alt text length, Outbound links, Internal links, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/aromax-medium-area-scent-diffuser seo=69 read=90 | Alt text length, Outbound links, Internal links, Keyphrase in introduction, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/aroma-pro-large-area-commercial-scent-diffuser seo=65 read=90 | Alt text length, Outbound links, Internal links, Keyphrase in introduction, Keyphrase density, Keyphrase in subheading, Text length, SEO title width
+/product-details/ambri-fierce-arabic seo=70 read=90 | Outbound links, Internal links, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/perfumes seo=64 read=90 | Outbound links, Images, Internal links, Keyphrase density, Meta description length, Keyphrase in subheading, Text length
+/product-details/car-mist seo=56 read=90 | Outbound links, Images, Internal links, Keyphrase in introduction, Keyphrase density, Meta description length, Keyphrase in subheading, Text length
+/product-details/fabric-spray seo=58 read=90 | Outbound links, Images, Internal links, Keyphrase in introduction, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/aromatic-candles seo=57 read=90 | Outbound links, Internal links, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/passion-fresh-and-sweet seo=70 read=90 | Alt text length, Outbound links, Internal links, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/crystal-aquatic seo=70 read=90 | Alt text length, Outbound links, Internal links, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/luxury-air-luxurious seo=70 read=90 | Alt text length, Outbound links, Internal links, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/mistral-pro seo=63 read=90 | Outbound links, Internal links, Keyphrase in introduction, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/aura seo=67 read=90 | Alt text length, Outbound links, Internal links, Keyphrase in introduction, Keyphrase density, Meta description length, Keyphrase in subheading, Text length
+/product-details/glimmer-small-area-scent-diffuser seo=69 read=90 | Alt text length, Outbound links, Internal links, Keyphrase in introduction, Keyphrase density, Keyphrase in subheading, Text length
+/product-details/spark seo=61 read=90 | Alt text length, Outbound links, Internal links, Keyphrase in introduction, Keyphrase density, Meta description length, Keyphrase in subheading, Text length
+/product-details/spark-pro seo=63 read=90 | Alt text length, Outbound links, Internal links, Keyphrase in introduction, Keyphrase density, Keyphrase in subheading, Text length
+/ seo=72 read=30 | Outbound links, Keyphrase in introduction, Keyphrase density, Keyphrase in SEO title, Meta description length, Keyphrase in subheading, SEO title width
+/blog seo=56 read=90 | Outbound links, Keyphrase in introduction, Keyphrase density, Keyphrase in SEO title, Keyphrase in meta description, Meta description length, Keyphrase in slug, Keyphrase in subheading, Text length
+/refund-and-returns-policy seo=68 read=60 | Outbound links, Images, Internal links, Keyphrase in introduction, Keyphrase density, Keyphrase in meta description, Meta description length, Keyphrase in slug, Keyphrase in subheading
+/shipping-and-delivery-policy seo=72 read=60 | Outbound links, Images, Keyphrase in introduction, Keyphrase density, Keyphrase in meta description, Meta description length, Keyphrase in slug, Keyphrase in subheading
+/terms-and-conditions seo=86 read=60 | Outbound links, Images, Keyphrase density, Keyphrase in subheading
+/scent-contracting seo=75 read=90 | Outbound links, Keyphrase density, Keyphrase in meta description, Meta description length, Keyphrase in subheading, Text length
+/contact seo=56 read=90 | Outbound links, Internal links, Keyphrase in introduction, Keyphrase density, Keyphrase in SEO title, Meta description length, Keyphrase in slug, Keyphrase in subheading, Text length
+/clients seo=57 read=90 | Alt text length, Outbound links, Keyphrase in introduction, Keyphrase density, Keyphrase in SEO title, Keyphrase in meta description, Non-descriptive alt text, Keyphrase in slug, Keyphrase in subheading, Text length
+/about-us seo=78 read=60 | Outbound links, Keyphrase in introduction, Keyphrase density, Meta description length, Keyphrase in slug, Keyphrase in subheading
+/shop seo=56 read=90 | Outbound links, Internal links, Keyphrase in introduction, Keyphrase density, Keyphrase in SEO title, Keyphrase in slug, Keyphrase in subheading, Text length
+/privacy-policy seo=78 read=30 | Outbound links, Images, Internal links, Keyphrase in introduction, Keyphrase density, Meta description length, Keyphrase in subheading
+/blog-details/scenting-vs-traditional-air-freshening-understanding-the-difference-in-coverage seo=84 read=90 | Outbound links, Keyphrase density, Keyphrase in SEO title, Keyphrase in subheading, SEO title width
+/blog-details/what-makes-a-scent-diffuser-suitable-for-large-spaces-understanding-the-demands-of-expansive-environments seo=69 read=30 | Outbound links, Internal links, Keyphrase in introduction, Keyphrase density, Keyphrase in SEO title, Keyphrase in meta description, Meta description length, Keyphrase in subheading, SEO title width
+/blog-details/why-aroma-diffusers-are-becoming-popular-in-uae-commercial-spaces seo=81 read=30 | Internal links, Keyphrase density, Keyphrase in SEO title, Meta description length, Keyphrase in subheading, SEO title width
+/blog-details/how-to-choose-a-signature-scent-for-your-brand-in-uae-the-evolution-of-olfactory-branding-in-the-emirates seo=69 read=30 | Outbound links, Internal links, Keyphrase in introduction, Keyphrase density, Keyphrase in SEO title, Keyphrase in meta description, Meta description length, Keyphrase in subheading, SEO title width
+/blog-details/why-scent-marketing-is-becoming-essential-for-uae-businesses-in-2026 seo=71 read=30 | Outbound links, Internal links, Keyphrase in introduction, Keyphrase density, Keyphrase in meta description, Meta description length, Keyphrase in subheading, SEO title width
+/blog-details/how-hvac-scent-diffusers-improve-indoor-air-experience-in-uae-commercial-spaces seo=78 read=30 | Outbound links, Internal links, Keyphrase density, Keyphrase in SEO title, Keyphrase in meta description, Meta description length, SEO title width
+/blog-details/air-freshener-vs-professional-scent-diffuser-which-lasts-longer seo=78 read=90 | Outbound links, Internal links, Keyphrase density, Keyphrase in SEO title, Keyphrase in meta description, Meta description length, Keyphrase in subheading
+/blog-details/why-uae-businesses-are-investing-in-scent-marketing seo=76 read=90 | Outbound links, Internal links, Keyphrase in introduction, Keyphrase density, Keyphrase in meta description, Meta description length, Keyphrase in subheading
+/blog-details/how-to-choose-the-best-automatic-fragrance-diffuser-in-dubai-for-your-business seo=66 read=30 | Outbound links, Internal links, Keyphrase in introduction, Keyphrase density, Keyphrase in SEO title, Keyphrase in meta description, Meta description length, Keyphrase in slug, Keyphrase in subheading, SEO title width
+/blog-details/from-consultation-to-installation-how-professional-aroma-diffuser-uae-services-work seo=65 read=30 | Outbound links, Internal links, Keyphrase in introduction, Keyphrase density, Keyphrase in SEO title, Keyphrase in meta description, Meta description length, Keyphrase in slug, Keyphrase in subheading, SEO title width
+/blog-details/scent-diffuser-united-arab-emirates-uae-the-benefits-of-hvac-scent-diffusion-for-large-commercial-spaces seo=77 read=30 | Outbound links, Internal links, Keyphrase density, Keyphrase in SEO title, Meta description length, Keyphrase in slug, Keyphrase in subheading, SEO title width
+/blog-details/why-professional-air-fragrance-diffusers-in-dubai-outperform-traditional-air-fresheners seo=74 read=90 | Outbound links, Internal links, Keyphrase density, Keyphrase in SEO title, Keyphrase in meta description, Meta description length, Keyphrase in slug, Keyphrase in subheading, SEO title width
+/blog-details/scent-diffuser-uae-vs-traditional-bakhoor-oud-burners-which-is-better-for-modern-spaces seo=74 read=60 | Keyphrase in introduction, Keyphrase density, Keyphrase in SEO title, Keyphrase in meta description, Meta description length, Keyphrase in subheading, SEO title width
+/blog-details/room-by-room-aroma-diffuser-guide-the-best-scents-for-every-space-in-your-home seo=74 read=60 | Keyphrase in introduction, Keyphrase density, Keyphrase in SEO title, Keyphrase in meta description, Meta description length, Keyphrase in subheading, SEO title width
+/blog-details/ramadan-fragrance-guide-the-best-scents-diffusers-for-the-holy-month-in-uae seo=76 read=60 | Outbound links, Keyphrase in introduction, Keyphrase density, Keyphrase in meta description, Meta description length, SEO title width
+/blog-details/smart-aroma-diffusers-how-app-controlled-fragrance-is-changing-the-way-we-live seo=82 read=90 | Outbound links, Keyphrase density, Keyphrase in meta description, Keyphrase in slug, Keyphrase in subheading, SEO title width
+/blog-details/how-to-choose-the-best-air-fragrance-diffuser-for-your-space seo=88 read=90 | Outbound links, Keyphrase density, Keyphrase in SEO title, Keyphrase in slug, Keyphrase in subheading
+/blog-details/which-oil-lasts-longer-in-diffuser-machines-aroma-oil-vs-essential-oil seo=78 read=90 | Outbound links, Keyphrase density, Keyphrase in SEO title, Keyphrase in meta description, Meta description length, Keyphrase in subheading, SEO title width
+/products/scent-solutions seo=79 read=30 | Keyphrase in introduction, Keyphrase density, Keyphrase in slug, SEO title width
+/products/aromatic-oils seo=93 read=60 | Keyphrase in introduction, Keyphrase density
+/products/home-fragrance seo=59 read=90 | Keyphrase in introduction, Keyphrase density, Text length
+/products/car-fragrance seo=59 read=90 | Keyphrase in introduction, Keyphrase density, Text length
+/products/perfumes seo=56 read=90 | Keyphrase in introduction, Keyphrase density, Meta description length, Text length

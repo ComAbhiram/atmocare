@@ -15,6 +15,7 @@ require get_theme_file_path( 'inc/enqueue.php' );
 require get_theme_file_path( 'inc/scf.php' );
 require get_theme_file_path( 'inc/menus.php' );
 require get_theme_file_path( 'inc/contact-form.php' );
+require get_theme_file_path( 'inc/legacy-redirects.php' );
 
 if ( class_exists( 'WooCommerce' ) ) {
 	require get_theme_file_path( 'inc/woocommerce.php' );

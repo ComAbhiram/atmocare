@@ -39,8 +39,7 @@ Development by Claude in Economy mode. Development complete. Launch is blocked b
 - 2026-12-18 Performance/accessibility: Lighthouse baseline on staging (mobile perf 36-64, desktop 56-88, accessibility 96-100). Fixed: hero and shop-filter layout shifts, Swiper slide roles, pager label, contrast, touch targets, credit image ratio; gzip + browser caching on staging; Cache Enabler page cache on staging.
 
 ## In progress
-- Last theme commit (layout-shift and accessibility fixes) is pushed to GitHub but NOT yet deployed to staging: the host was overloaded (SSH timing out). Run `bash deploy/deploy-theme.sh` when it responds.
-- Verify the staging page cache serves cached pages (request with `Accept: text/html`; `curl` default `*/*` is skipped by Cache Enabler by design), then re-run Lighthouse (script used: Lighthouse 12 performance/accessibility/best-practices, mobile + desktop, on /, /shop, a product, a category, /contact, /about-us).
+- Re-run Lighthouse on staging now that the page cache is verified (cached pages ~1.1 s and gzipped vs 5-7 s uncached; request with `Accept: text/html`, since curl's default `*/*` is skipped by Cache Enabler by design). Fixes from 85a0748 are deployed.
 
 ## Pending
 - Performance 100 on mobile depends on the host: WordPress needs 2-4 s to start there; only the page cache avoids it. Production hosting choice matters (say so to the owner).
@@ -49,7 +48,7 @@ Development by Claude in Economy mode. Development complete. Launch is blocked b
 - Open owner decisions and launch gates: `docs/PENDING_DECISIONS.md`. Final QA record: `docs/QA_REPORT.md`.
 
 ## Next session — exact starting point
-1. `bash deploy/deploy-theme.sh` (deploys the pushed fixes). 2. Check the page cache and re-run Lighthouse on staging; fix what remains. 3. Then wait for owner inputs (prices, VAT, shipping, policy approval, reCAPTCHA keys).
+1. Re-run Lighthouse on staging (mobile + desktop: /, /shop, a product, a category, /contact, /about-us) and fix what remains. 2. Then wait for owner inputs (prices, VAT, shipping, policy approval, reCAPTCHA keys).
 
 ## Memory / graph
 Repo docs are the durable memory. Graphify to be initialised now that the theme foundation exists (`graphify-out/`, git-ignored).

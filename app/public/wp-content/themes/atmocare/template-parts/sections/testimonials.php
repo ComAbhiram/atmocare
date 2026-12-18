@@ -69,7 +69,7 @@ $atmocare_photo_n = 0;
 		<button class="round-btn testi-reel__btn testi-reel__btn--prev" type="button" aria-label="<?php esc_attr_e( 'Previous', 'atmocare' ); ?>" data-testi-prev><?php echo atmocare_icon( 'i-arrow', 'icon icon--sm flip' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
 		<button class="round-btn testi-reel__btn testi-reel__btn--next" type="button" aria-label="<?php esc_attr_e( 'Next', 'atmocare' ); ?>" data-testi-next><?php echo atmocare_icon( 'i-arrow', 'icon icon--sm' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
 
-		<div class="testi-reel__track" data-testi-track tabindex="0" aria-label="<?php esc_attr_e( 'Testimonials, scrolling automatically. Hover or focus to pause.', 'atmocare' ); ?>">
+		<div class="testi-reel__track" data-testi-track role="region" tabindex="0" aria-label="<?php esc_attr_e( 'Testimonials, scrolling automatically. Hover or focus to pause.', 'atmocare' ); ?>">
 			<?php
 			foreach ( $atmocare_tiles as $atmocare_t ) :
 				$atmocare_type  = $atmocare_t['type'] ?? 'quote';

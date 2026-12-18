@@ -102,7 +102,7 @@ while ( have_posts() ) :
 							atmocare_button( atmocare_field( 'related_button', $atmocare_blog ), 'btn btn--ghost' );
 							?>
 						</div>
-						<div class="stories" tabindex="0" aria-label="<?php esc_attr_e( 'Related articles, scroll horizontally', 'atmocare' ); ?>">
+						<div class="stories" role="region" tabindex="0" aria-label="<?php esc_attr_e( 'Related articles, scroll horizontally', 'atmocare' ); ?>">
 							<?php
 							while ( $atmocare_rq->have_posts() ) :
 								$atmocare_rq->the_post();

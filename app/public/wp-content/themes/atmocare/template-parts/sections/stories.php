@@ -35,7 +35,7 @@ if ( ! $atmocare_query->have_posts() ) {
 			atmocare_button( atmocare_field( 'blog_button', $atmocare_pid ), 'btn btn--ghost' );
 			?>
 		</div>
-		<div class="stories" tabindex="0" aria-label="<?php esc_attr_e( 'Articles, scroll horizontally', 'atmocare' ); ?>">
+		<div class="stories" role="region" tabindex="0" aria-label="<?php esc_attr_e( 'Articles, scroll horizontally', 'atmocare' ); ?>">
 			<?php
 			while ( $atmocare_query->have_posts() ) :
 				$atmocare_query->the_post();

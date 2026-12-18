@@ -17,7 +17,7 @@ wp_enqueue_script( 'swiper' );
 <section class="section" id="clients" aria-labelledby="clients-title">
 	<div class="container">
 		<?php atmocare_section_heading( 'clients', 'clients-title', 'section-heading--center reveal', 'option' ); ?>
-		<div class="coverflow reveal" data-coverflow aria-roledescription="carousel" aria-label="<?php esc_attr_e( 'Client logos', 'atmocare' ); ?>">
+		<div class="coverflow reveal" data-coverflow role="region" aria-roledescription="carousel" aria-label="<?php esc_attr_e( 'Client logos', 'atmocare' ); ?>">
 			<ul class="coverflow__track" data-coverflow-track>
 				<?php foreach ( $atmocare_logos as $atmocare_logo ) : ?>
 					<?php $atmocare_alt = trim( (string) get_post_meta( $atmocare_logo, '_wp_attachment_image_alt', true ) ); ?>

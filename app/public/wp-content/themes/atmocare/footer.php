@@ -131,7 +131,7 @@ if ( atmocare_is_visible( 'float_visible', 'option' ) ) :
 	$atmocare_mail  = atmocare_text( 'contact_email', 'option' );
 	$atmocare_count = ( function_exists( 'WC' ) && WC()->cart ) ? (int) WC()->cart->get_cart_contents_count() : 0;
 	?>
-	<div class="float-actions" aria-label="<?php esc_attr_e( 'Quick contact', 'atmocare' ); ?>">
+	<div class="float-actions" role="group" aria-label="<?php esc_attr_e( 'Quick contact', 'atmocare' ); ?>">
 		<?php if ( $atmocare_wa ) : ?>
 			<a class="float-actions__btn float-actions__btn--wa" href="<?php echo esc_url( 'https://api.whatsapp.com/send?phone=' . $atmocare_wa ); ?>" target="_blank" rel="noopener" aria-label="<?php esc_attr_e( 'Chat on WhatsApp', 'atmocare' ); ?>"><?php echo atmocare_icon( 'i-whatsapp' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 		<?php endif; ?>

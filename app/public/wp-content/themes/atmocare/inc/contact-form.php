@@ -183,6 +183,9 @@ function atmocare_contact_submit(): void {
 	foreach ( $data as $key => $value ) {
 		$data[ $key ] = mb_substr( $value, 0, 'comments' === $key ? 5000 : 200 );
 	}
+	if ( function_exists( 'atmocare_recaptcha_ok' ) && ! atmocare_recaptcha_ok( 'enquiry' ) ) {
+		$fail( atmocare_recaptcha_message(), 400 );
+	}
 	// Checked after the fields, so a typo elsewhere does not spend the code.
 	if ( ! atmocare_captcha_valid( (string) wp_unslash( $_POST['captcha_id'] ?? '' ), (string) wp_unslash( $_POST['captcha'] ?? '' ) ) ) {
 		$fail( __( 'The code doesn’t match. Please enter the new code.', 'atmocare' ), 400, 'captcha' );
@@ -216,8 +219,43 @@ function atmocare_contact_submit(): void {
 
 	// Recipient comes only from the page settings (trusted), never from the request.
 	$to   = is_email( (string) atmocare_field( 'form_recipient', $page_id ) ) ?: get_option( 'admin_email' );
-	$sent = wp_mail( $to, $subject, $body, array( 'Reply-To: ' . str_replace( array( "\r", "\n", '<', '>' ), '', $data['name'] ) . ' <' . $data['email'] . '>' ) );
+	$rows = '';
+	foreach ( array( __( 'Name', 'atmocare' ) => $data['name'], __( 'Email', 'atmocare' ) => $data['email'], __( 'Phone', 'atmocare' ) => $data['phone'], __( 'Location', 'atmocare' ) => $data['location'], __( 'Message / requirement', 'atmocare' ) => '' !== $data['comments'] ? $data['comments'] : '-' ) as $label => $value ) {
+		$rows .= '<tr><td valign="top" style="padding:12px 16px 12px 0; border-bottom:1px solid #E7E2EA; color:#6E6875; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; white-space:nowrap;">' . esc_html( $label ) . '</td><td style="padding:12px 0; border-bottom:1px solid #E7E2EA; font-size:15px; line-height:22px;">' . nl2br( esc_html( $value ) ) . '</td></tr>';
+	}
+	$table = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' . $rows . '</table>';
+	$html  = array( 'Content-Type: text/html; charset=UTF-8' );
+	$sent  = wp_mail(
+		$to,
+		$subject,
+		atmocare_email(
+			$subject,
+			$subject,
+			array(
+				array( 'hero', array( 'eyebrow' => __( 'New Enquiry', 'atmocare' ), 'title' => __( 'New website enquiry.', 'atmocare' ), 'text' => esc_html( sprintf( /* translators: %s: page title */ __( 'Sent from the %s page. Reply to this email to answer the customer.', 'atmocare' ), get_the_title( $page_id ) ?: home_url( '/' ) ) ), 'icon' => 'mail' ) ),
+				array( 'text', $table ),
+				array( 'button', array( 'label' => __( 'View all enquiries', 'atmocare' ), 'url' => admin_url( 'edit.php?post_type=atmocare_enquiry' ) ) ),
+			)
+		),
+		array_merge( $html, array( 'Reply-To: ' . str_replace( array( "\r", "\n", '<', '>' ), '', $data['name'] ) . ' <' . $data['email'] . '>' ) )
+	);
 	update_post_meta( $saved, '_atmo_mail', $sent ? 'sent' : 'failed' );
+
+	// Confirmation to the customer, with a copy of what they sent.
+	wp_mail(
+		$data['email'],
+		__( 'We’ve received your enquiry – Atmocare', 'atmocare' ),
+		atmocare_email(
+			__( 'We’ve received your enquiry', 'atmocare' ),
+			__( 'Thank you for contacting Atmocare. Our team will get back to you shortly.', 'atmocare' ),
+			array(
+				array( 'hero', array( 'eyebrow' => __( 'Enquiry Received', 'atmocare' ), 'title' => sprintf( /* translators: %s: first name */ __( 'Thank you, %s.', 'atmocare' ), strtok( $data['name'], ' ' ) ), 'text' => esc_html__( 'We’ve received your enquiry and our team will get back to you shortly. Here is a copy of what you sent.', 'atmocare' ), 'icon' => 'check' ) ),
+				array( 'text', $table ),
+				array( 'button', array( 'label' => __( 'Visit Atmocare', 'atmocare' ), 'url' => home_url( '/' ) ) ),
+			)
+		),
+		$html
+	);
 
 	wp_send_json_success( array( 'message' => atmocare_contact_message( 'success', $page_id ) ) );
 }

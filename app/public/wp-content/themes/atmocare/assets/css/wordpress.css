@@ -177,3 +177,17 @@
 .mobile-nav__sub { list-style: none; margin: 0; padding: 0 0 0 1rem; display: grid; }
 .mobile-nav__sub[hidden] { display: none; }
 .mobile-nav__list .mobile-nav__sub a { display: flex; justify-content: space-between; align-items: baseline; font-size: 1rem; padding: .65rem 0; }
+
+/* Footer on laptops and tablets (owner request 2026-12-18): the approved CSS left the four columns bunched on the left
+   between 40rem and 80rem, wrapped the copyright, and let the floating buttons cover the agency credit. */
+@media (min-width: 40.0625rem) and (max-width: 80rem) {
+  .site-footer__top { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 60.0625rem) and (max-width: 80rem) {
+  .site-footer__bottom { grid-template-columns: 1fr auto; }
+  .site-footer__bottom .legal-links { grid-column: 1 / -1; order: -1; }
+}
+/* keep the credit clear of the fixed WhatsApp / mail / cart buttons while they sit over the footer's right edge */
+@media (min-width: 60.0625rem) and (max-width: 100rem) {
+  .site-footer__credit { margin-right: 4.5rem; }
+}

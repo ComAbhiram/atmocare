@@ -1,7 +1,7 @@
 <?php
 /**
- * Scent Contracting page fields and Project page fields. Projects are child pages of Scent Contracting using
- * the "Scent Contracting project" template (no custom post type, owner decision).
+ * Service page fields and project page fields (inc/services.php). Projects are child pages of a service using the
+ * "Service project" template (no custom post type, owner decision).
  *
  * @package Atmocare
  */
@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 
 $g = 'sc';
 atmocare_page_fields(
-	array( 'key' => 'group_atmo_scent_contracting', 'title' => __( 'Page sections', 'atmocare' ), 'location' => array( array( array( 'param' => 'page_template', 'operator' => '==', 'value' => 'page-templates/scent-contracting.php' ) ) ) ),
+	array( 'key' => 'group_atmo_scent_contracting', 'banner' => true, 'title' => __( 'Service page sections', 'atmocare' ), 'location' => array( array( array( 'param' => 'page_template', 'operator' => '==', 'value' => 'page-templates/scent-contracting.php' ) ) ) ),
 	array_merge(
 		array(
 			atmocare_f_tab( $g, 'intro', __( 'Introduction', 'atmocare' ) ),
@@ -32,7 +32,7 @@ atmocare_page_fields(
 				array(
 					'layout'       => 'block',
 					'button_label' => __( 'Add project card', 'atmocare' ),
-					'instructions' => __( 'Each card links to a project page (a child page of this page using the "Scent Contracting project" template).', 'atmocare' ),
+					'instructions' => __( 'Each card links to a project page. Add those under Services > Add Project Page, with this service as the parent page.', 'atmocare' ),
 					'sub_fields'   => array(
 						atmocare_f_image( "{$g}_card", 'image', __( 'Photo', 'atmocare' ), __( 'Recommended 749 × 462 px (about 8:5). JPEG or WebP under 150 KB.', 'atmocare' ), array( 'required' => 1 ) ),
 						atmocare_f( "{$g}_card", 'text', 'title', __( 'Title', 'atmocare' ), array( 'required' => 1 ) ),
@@ -56,7 +56,7 @@ $icons = array(
 	'i-sf-cost'     => __( 'Cost', 'atmocare' ),
 );
 atmocare_page_fields(
-	array( 'key' => 'group_atmo_project', 'title' => __( 'Page sections', 'atmocare' ), 'location' => array( array( array( 'param' => 'page_template', 'operator' => '==', 'value' => 'page-templates/scent-project.php' ) ) ) ),
+	array( 'key' => 'group_atmo_project', 'banner' => true, 'title' => __( 'Project page sections', 'atmocare' ), 'location' => array( array( array( 'param' => 'page_template', 'operator' => '==', 'value' => 'page-templates/scent-project.php' ) ) ) ),
 	array(
 		atmocare_f_tab( $g, 'intro', __( 'Introduction', 'atmocare' ) ),
 		atmocare_f_visible( $g, 'proj_intro', __( 'introduction', 'atmocare' ) ),

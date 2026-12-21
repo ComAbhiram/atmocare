@@ -1,6 +1,6 @@
 <?php
 /**
- * Template Name: Scent Contracting
+ * Template Name: Service
  *
  * Introduction, project cards linking to the project pages, closing banner.
  *

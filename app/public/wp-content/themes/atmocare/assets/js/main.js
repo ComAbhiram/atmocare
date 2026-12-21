@@ -64,12 +64,11 @@
     floats.addEventListener('keydown', e => { if (e.key === 'Escape') { setFloats(false); toggle.focus(); } });
   }
 
-  /* ---------- mega menu "Shop by Category" (disclosure: click/Enter toggles, hover opens on mouse devices, Esc and
+  /* ---------- header dropdowns "Shop by Category" and "Services" (disclosure: click/Enter toggles, hover opens on mouse devices, Esc and
      outside click close, focus returns to the button; hovering or focusing a category shows its pane) ---------- */
-  const mega = $('[data-mega]');
-  if (mega) {
+  $$('[data-mega]').forEach(mega => {
     const btn = $('[data-mega-toggle]', mega);
-    const panel = $('#mega-menu');
+    const panel = document.getElementById(btn.getAttribute('aria-controls'));
     let timer = 0;
     const setOpen = open => { clearTimeout(timer); btn.setAttribute('aria-expanded', String(open)); panel.hidden = !open; };
     const isOpen = () => btn.getAttribute('aria-expanded') === 'true';
@@ -87,7 +86,7 @@
       $$('[data-mega-pane]', mega).forEach(p => { p.hidden = p.dataset.megaPane !== i; });
     };
     cats.forEach(c => { c.addEventListener('mouseenter', () => show(c.dataset.megaCat)); c.addEventListener('focus', () => show(c.dataset.megaCat)); });
-  }
+  });
   $$('[data-mobile-group]').forEach(b => b.addEventListener('click', () => {
     const open = b.getAttribute('aria-expanded') !== 'true';
     b.setAttribute('aria-expanded', String(open));

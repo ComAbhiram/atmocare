@@ -13,7 +13,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Register the fields of one page (or page template) as one field group.
  *
- * @param array $page   'key', 'title', 'location' (SCF location rules) and optional 'order' (lower = higher up the page).
+ * @param array $page   'key', 'title', 'location' (SCF location rules) and optional 'banner' (true = the shared page
+ *                      banner fields come first, see inc/fields/pages.php).
  * @param array $fields Flat field list; each atmocare_f_tab() field starts a section, listed down the left side.
  */
 function atmocare_page_fields( array $page, array $fields ): void {
@@ -22,11 +23,13 @@ function atmocare_page_fields( array $page, array $fields ): void {
 			'key'        => $page['key'],
 			'title'      => $page['title'],
 			'location'   => $page['location'],
-			'menu_order' => $page['order'] ?? 10,
 			'position'   => 'acf_after_title',
 			'fields'     => array_map( static fn( $f ) => 'tab' === $f['type'] ? array( 'placement' => 'left' ) + $f : $f, $fields ),
 		)
 	);
+	if ( ! empty( $page['banner'] ) ) {
+		add_filter( 'acf/load_fields', static fn( $loaded, $parent ) => $page['key'] === ( $parent['key'] ?? '' ) ? array_merge( acf_get_fields( 'group_atmo_page_banner' ), $loaded ) : $loaded, 10, 2 );
+	}
 }
 
 /**
@@ -96,6 +99,7 @@ add_action(
 	static function () {
 		wp_enqueue_style( 'atmocare-editor', get_theme_file_uri( 'assets/css/editor.css' ), array( 'wp-edit-post' ), atmocare_asset_version( 'assets/css/editor.css' ) );
 		wp_enqueue_script( 'atmocare-editor', get_theme_file_uri( 'assets/js/editor.js' ), array( 'wp-data', 'wp-dom-ready', 'wp-edit-post', 'wp-notices', 'wp-preferences' ), atmocare_asset_version( 'assets/js/editor.js' ), true );
+		wp_add_inline_script( 'atmocare-editor', 'window.atmocareEditorTitle = ' . wp_json_encode( __( 'Page title', 'atmocare' ) ) . ';', 'before' );
 		$note = atmocare_editor_note( (int) get_the_ID() );
 		if ( $note ) {
 			wp_add_inline_script( 'atmocare-editor', 'window.atmocareEditorNote = ' . wp_json_encode( $note ) . ';', 'before' );

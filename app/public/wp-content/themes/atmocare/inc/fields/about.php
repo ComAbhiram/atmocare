@@ -39,7 +39,7 @@ $list = function ( string $name, string $label ) use ( $g ): array {
 };
 
 atmocare_page_fields(
-	array( 'key' => 'group_atmo_about', 'title' => __( 'About page sections', 'atmocare' ), 'location' => array( array( array( 'param' => 'page_template', 'operator' => '==', 'value' => 'page-templates/about.php' ) ) ) ),
+	array( 'key' => 'group_atmo_about', 'banner' => true, 'title' => __( 'About page sections', 'atmocare' ), 'location' => array( array( array( 'param' => 'page_template', 'operator' => '==', 'value' => 'page-templates/about.php' ) ) ) ),
 	array_merge(
 		array(
 			atmocare_f_tab( $g, 'profile', __( 'Who We Are', 'atmocare' ) ),

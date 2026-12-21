@@ -28,7 +28,7 @@ foreach ( atmocare_contact_texts() as $key => $default ) {
 	$texts[] = atmocare_f( $g, 'text', "form_text_{$key}", $labels[ $key ], array( 'placeholder' => $default ) );
 }
 atmocare_page_fields(
-	array( 'key' => 'group_atmo_contact', 'title' => __( 'Contact page sections', 'atmocare' ), 'location' => array( array( array( 'param' => 'page_template', 'operator' => '==', 'value' => 'page-templates/contact.php' ) ) ) ),
+	array( 'key' => 'group_atmo_contact', 'banner' => true, 'title' => __( 'Contact page sections', 'atmocare' ), 'location' => array( array( array( 'param' => 'page_template', 'operator' => '==', 'value' => 'page-templates/contact.php' ) ) ) ),
 	array_merge(
 		array(
 			atmocare_f_tab( $g, 'info', __( 'Contact details', 'atmocare' ) ),

@@ -6,6 +6,9 @@
 .atmocare-edit-fields .edit-post-meta-boxes-main__liner { display: block; flex: 1; padding: 1rem; background: #f0f0f1; }
 .atmocare-edit-fields .edit-post-layout__metaboxes .postbox { margin-bottom: 1rem; border: 1px solid #c3c4c7; }
 
+.atmocare-title { display: block; margin-bottom: 1rem; padding: 1rem; border: 1px solid #c3c4c7; background: #fff; font-weight: 600; }
+.atmocare-title input { display: block; width: 100%; margin-top: .5rem; padding: .5rem .75rem; border: 1px solid #949494; border-radius: 2px; font-size: 1.25rem; font-weight: 400; }
+
 /* Policy pages: the text above, the fields below. */
 .atmocare-edit-text .edit-post-meta-boxes-main { flex-shrink: 0; max-height: 50%; }
 

@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 
 $g = 'clients';
 atmocare_page_fields(
-	array( 'key' => 'group_atmo_clients', 'title' => __( 'Clients page sections', 'atmocare' ), 'location' => array( array( array( 'param' => 'page_template', 'operator' => '==', 'value' => 'page-templates/clients.php' ) ) ) ),
+	array( 'key' => 'group_atmo_clients', 'banner' => true, 'title' => __( 'Clients page sections', 'atmocare' ), 'location' => array( array( array( 'param' => 'page_template', 'operator' => '==', 'value' => 'page-templates/clients.php' ) ) ) ),
 	array_merge(
 		array(
 			atmocare_f_tab( $g, 'wall', __( 'Client logos', 'atmocare' ) ),

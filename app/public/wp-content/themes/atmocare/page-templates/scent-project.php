@@ -1,9 +1,9 @@
 <?php
 /**
- * Template Name: Scent Contracting project
+ * Template Name: Service project
  *
- * One scent contracting service or project: introduction, feature tiles with photos, enquiry and call buttons.
- * Create it as a child page of Scent Contracting so the breadcrumb leads back there.
+ * One project of a service: introduction, feature tiles with photos, enquiry and call buttons.
+ * Create it as a child page of the service so the breadcrumb leads back there.
  *
  * @package Atmocare
  */

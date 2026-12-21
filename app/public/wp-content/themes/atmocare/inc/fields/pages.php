@@ -7,18 +7,12 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$atmocare_banner_pages = array();
-foreach ( array( 'about', 'clients', 'contact', 'scent-contracting', 'scent-project' ) as $atmocare_tpl ) {
-	$atmocare_banner_pages[] = array( array( 'param' => 'page_template', 'operator' => '==', 'value' => "page-templates/{$atmocare_tpl}.php" ) );
-}
-$atmocare_banner_pages[] = array( array( 'param' => 'page_type', 'operator' => '==', 'value' => 'posts_page' ) );
-if ( function_exists( 'wc_get_page_id' ) && wc_get_page_id( 'shop' ) > 0 ) {
-	$atmocare_banner_pages[] = array( array( 'param' => 'page', 'operator' => '==', 'value' => (string) wc_get_page_id( 'shop' ) ) );
-}
-
+// Used on its own by the Shop page, and as the first section of every page group with 'banner' => true.
+$atmocare_shop = function_exists( 'wc_get_page_id' ) ? wc_get_page_id( 'shop' ) : 0;
 atmocare_page_fields(
-	array( 'key' => 'group_atmo_page_banner', 'title' => __( 'Page banner', 'atmocare' ), 'order' => 0, 'location' => $atmocare_banner_pages ),
+	array( 'key' => 'group_atmo_page_banner', 'title' => __( 'Shop page sections', 'atmocare' ), 'location' => array( array( array( 'param' => 'page', 'operator' => '==', 'value' => (string) $atmocare_shop ) ) ) ),
 	array(
+		atmocare_f_tab( 'banner', 'banner', __( 'Page banner', 'atmocare' ) ),
 		atmocare_f_visible( 'banner', 'banner', __( 'page banner', 'atmocare' ) ),
 		atmocare_f_image( 'banner', 'banner_image', __( 'Banner photo', 'atmocare' ), __( 'Recommended 2560 × 646 px (about 4:1), minimum 1920 px wide. JPEG or WebP under 300 KB. The title sits on the left over a dark fade; phones crop the sides, so keep the subject in the centre-right.', 'atmocare' ) ),
 		atmocare_f( 'banner', 'text', 'banner_title', __( 'Banner heading', 'atmocare' ), array( 'instructions' => __( 'Empty = the page title.', 'atmocare' ) ) ),
@@ -28,7 +22,7 @@ atmocare_page_fields(
 
 $g = 'blogpage';
 atmocare_page_fields(
-	array( 'key' => 'group_atmo_blog_page', 'title' => __( 'Blog page sections', 'atmocare' ), 'location' => array( array( array( 'param' => 'page_type', 'operator' => '==', 'value' => 'posts_page' ) ) ) ),
+	array( 'key' => 'group_atmo_blog_page', 'banner' => true, 'title' => __( 'Blog page sections', 'atmocare' ), 'location' => array( array( array( 'param' => 'page_type', 'operator' => '==', 'value' => 'posts_page' ) ) ) ),
 	array_merge(
 		array( atmocare_f_tab( $g, 'list', __( 'Listing', 'atmocare' ) ), atmocare_f_visible( $g, 'articles', __( 'article list', 'atmocare' ) ) ),
 		atmocare_f_heading( $g, 'articles' ),

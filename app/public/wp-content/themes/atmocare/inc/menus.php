@@ -67,9 +67,10 @@ function atmocare_menu_items( string $location ): array {
 			'current' => in_array( 'current-menu-item', (array) $item->classes, true ),
 			'target'  => '_blank' === $item->target ? '_blank' : '',
 			'classes' => array_filter( (array) $item->classes ),
+			'page'    => 'page' === $item->object ? (int) $item->object_id : 0,
 		);
 	}
-	return $out;
+	return 'primary' === $location ? atmocare_services_menu( $out ) : $out;
 }
 
 /**
@@ -96,6 +97,10 @@ function atmocare_menu_list( string $location, string $context = 'desktop' ): vo
 	foreach ( atmocare_menu_items( $location ) as $item ) {
 		if ( function_exists( 'atmocare_is_mega_item' ) && atmocare_is_mega_item( $item ) ) {
 			'mobile' === $context ? atmocare_mega_menu_mobile( $item ) : atmocare_mega_menu_desktop( $item );
+			continue;
+		}
+		if ( ! empty( $item['children'] ) ) {
+			atmocare_services_menu_item( $item, $context );
 			continue;
 		}
 		echo '<li>';

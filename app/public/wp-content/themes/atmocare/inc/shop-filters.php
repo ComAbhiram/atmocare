@@ -152,10 +152,18 @@ add_action( 'woocommerce_product_query', function ( WP_Query $query ) {
 
 /** Bounded existence query: options narrow against other groups, never their own group. */
 function atmocare_shop_option_available( string $group, string $value ): bool {
-	global $wp_query;
 	$state = atmocare_shop_state();
 	$state[ $group ] = array( $value );
+	return atmocare_shop_has_products( $state );
+}
+
+/** Whether the current list would show anything with this filter state, optionally inside one category. */
+function atmocare_shop_has_products( array $state, int $category = 0 ): bool {
+	global $wp_query;
 	$args = atmocare_shop_filter_args( (array) $wp_query->get( 'atmocare_shop_base' ), $state );
+	if ( $category ) {
+		$args['tax_query'][] = array( 'taxonomy' => 'product_cat', 'terms' => $category ); // phpcs:ignore WordPress.DB.SlowDBQuery
+	}
 	$args = array_merge( $args, array( 'post_type' => 'product', 'post_status' => 'publish', 'fields' => 'ids', 'posts_per_page' => 1, 'no_found_rows' => true, 'orderby' => 'none', 'update_post_meta_cache' => false, 'update_post_term_cache' => false, 'atmocare_shop_facet' => true ) );
 	return (bool) ( new WP_Query( $args ) )->posts;
 }

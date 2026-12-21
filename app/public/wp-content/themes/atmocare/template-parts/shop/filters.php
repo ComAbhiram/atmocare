@@ -38,6 +38,14 @@ wp_parse_str( (string) wp_parse_url( atmocare_shop_base_url(), PHP_URL_QUERY ), 
 						if ( is_wp_error( $atmocare_link ) ) {
 							continue;
 						}
+						// Best Sellers, Sale and New stay selected when a category is opened; categories without such products are left out.
+						if ( ! $atmocare_current && $atmocare_state['show'] ) {
+							if ( ! atmocare_shop_has_products( array_merge( $atmocare_state, array_fill_keys( array_keys( $atmocare_groups ), array() ) ), $atmocare_category->term_id ) ) {
+								$atmocare_rendered = array_merge( $atmocare_rendered, array_keys( $atmocare_branch ) );
+								continue;
+							}
+							$atmocare_link = add_query_arg( 'show', implode( ',', $atmocare_state['show'] ), $atmocare_link );
+						}
 						$atmocare_open = (bool) $atmocare_current;
 						foreach ( array_keys( $atmocare_branch ) as $atmocare_name ) {
 							$atmocare_open = $atmocare_open || ! empty( $atmocare_state[ $atmocare_name ] );

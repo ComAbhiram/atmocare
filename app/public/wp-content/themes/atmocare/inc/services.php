@@ -211,3 +211,19 @@ add_action(
 	10,
 	2
 );
+
+// "Sub-service page" of a card: the list is part of the form, so it never has to be fetched while the editor is open.
+add_filter(
+	'acf/prepare_field/key=field_atmo_sc_card_page',
+	static function ( $field ) {
+		$subs  = __( 'Sub services', 'atmocare' );
+		$other = __( 'Other pages', 'atmocare' );
+		$list  = array( $subs => array(), $other => array() );
+		foreach ( get_pages( array( 'post_status' => array( 'publish', 'draft', 'pending', 'private', 'future' ) ) ) ?: array() as $page ) {
+			$group = ATMOCARE_SERVICE_TEMPLATES['project'] === get_page_template_slug( $page ) ? $subs : $other;
+			$list[ $group ][ $page->ID ] = 'publish' === $page->post_status ? $page->post_title : sprintf( /* translators: %s: page title */ __( '%s (not published)', 'atmocare' ), $page->post_title );
+		}
+		$field['choices'] = array_filter( $list );
+		return $field;
+	}
+);

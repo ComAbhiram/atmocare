@@ -19,7 +19,8 @@ $atmocare_cards = array_filter( (array) atmocare_field( 'projects_cards', $atmoc
 			<ul class="project-grid">
 				<?php
 				foreach ( $atmocare_cards as $atmocare_card ) :
-					$atmocare_url = (string) ( $atmocare_card['page'] ?? '' );
+					$atmocare_to  = absint( $atmocare_card['page'] ?? 0 );
+					$atmocare_url = $atmocare_to && 'publish' === get_post_status( $atmocare_to ) ? (string) get_permalink( $atmocare_to ) : '';
 					$atmocare_pic = wp_get_attachment_image( atmocare_image_id( $atmocare_card['image'] ), 'large', false, array( 'alt' => '', 'loading' => 'lazy' ) );
 					?>
 					<li class="project-card reveal">

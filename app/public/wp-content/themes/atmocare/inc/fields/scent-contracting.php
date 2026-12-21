@@ -36,7 +36,7 @@ atmocare_page_fields(
 					'sub_fields'   => array(
 						atmocare_f_image( "{$g}_card", 'image', __( 'Photo', 'atmocare' ), __( 'Recommended 749 × 462 px (about 8:5). JPEG or WebP under 150 KB.', 'atmocare' ), array( 'required' => 1 ) ),
 						atmocare_f( "{$g}_card", 'text', 'title', __( 'Title', 'atmocare' ), array( 'required' => 1 ) ),
-						atmocare_f( "{$g}_card", 'page_link', 'page', __( 'Sub-service page', 'atmocare' ), array( 'post_type' => array( 'page' ), 'allow_null' => 1, 'instructions' => __( 'Empty hides the View More button.', 'atmocare' ) ) ),
+						atmocare_f( "{$g}_card", 'select', 'page', __( 'Sub-service page', 'atmocare' ), array( 'choices' => array(), 'ui' => 1, 'allow_null' => 1, 'instructions' => __( 'Empty hides the View More button.', 'atmocare' ) ) ),
 					),
 				)
 			),

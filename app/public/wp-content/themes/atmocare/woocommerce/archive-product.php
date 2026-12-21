@@ -51,11 +51,11 @@ remove_action( 'woocommerce_no_products_found', 'wc_no_products_found', 10 );
 				<div class="container page-hero__inner"><div class="page-hero__content">
 					<nav class="breadcrumb" aria-label="<?php esc_attr_e( 'Breadcrumb', 'atmocare' ); ?>"><ol>
 						<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'atmocare' ); ?></a></li>
-						<?php if ( $atmocare_term ) : ?><li><a href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>"><?php esc_html_e( 'Shop', 'atmocare' ); ?></a></li><?php endif; ?>
-						<li aria-current="page"><?php echo esc_html( $atmocare_term ? $atmocare_term->name : ( '' !== $atmocare_search ? __( 'Search', 'atmocare' ) : __( 'Shop', 'atmocare' ) ) ); ?></li>
+						<?php if ( $atmocare_term ) : ?><li><a href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>"><?php echo esc_html( get_the_title( wc_get_page_id( 'shop' ) ) ); ?></a></li><?php endif; ?>
+						<li aria-current="page"><?php echo esc_html( $atmocare_term ? $atmocare_term->name : ( '' !== $atmocare_search ? __( 'Search', 'atmocare' ) : get_the_title( wc_get_page_id( 'shop' ) ) ) ); ?></li>
 					</ol></nav>
-					<h1 class="page-hero__title" id="page-title"><?php echo esc_html( atmocare_text( 'banner_title', $atmocare_context ) ?: atmocare_text( 'banner_title', wc_get_page_id( 'shop' ) ) ?: __( 'Explore Our Products', 'atmocare' ) ); ?></h1>
-					<?php $atmocare_sub = $atmocare_term ? atmocare_text( 'banner_text', $atmocare_context ) : ''; ?>
+					<h1 class="page-hero__title" id="page-title"><?php echo esc_html( atmocare_text( 'banner_title', $atmocare_context ) ?: atmocare_text( 'banner_title', wc_get_page_id( 'shop' ) ) ?: get_the_title( wc_get_page_id( 'shop' ) ) ); ?></h1>
+					<?php $atmocare_sub = atmocare_text( 'banner_text', $atmocare_context ); ?>
 					<?php if ( $atmocare_sub ) : ?>
 						<p class="page-hero__sub"><?php echo esc_html( $atmocare_sub ); ?></p>
 					<?php endif; ?>

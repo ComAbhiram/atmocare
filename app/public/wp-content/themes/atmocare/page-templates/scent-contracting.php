@@ -2,7 +2,7 @@
 /**
  * Template Name: Service
  *
- * Introduction, project cards linking to the project pages, closing banner.
+ * Introduction, cards linking to the sub services, closing banner.
  *
  * @package Atmocare
  */

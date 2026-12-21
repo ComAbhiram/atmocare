@@ -1,7 +1,7 @@
 <?php
 /**
- * Service page fields and project page fields (inc/services.php). Projects are child pages of a service using the
- * "Service project" template (no custom post type, owner decision).
+ * Service page fields and sub-service fields (inc/services.php). Sub services are child pages of a service using the
+ * "Sub service" template (no custom post type, owner decision).
  *
  * @package Atmocare
  */
@@ -19,8 +19,8 @@ atmocare_page_fields(
 		),
 		atmocare_f_heading( $g, 'intro', true ),
 		array(
-			atmocare_f_tab( $g, 'projects', __( 'Projects', 'atmocare' ) ),
-			atmocare_f_visible( $g, 'projects', __( 'projects', 'atmocare' ) ),
+			atmocare_f_tab( $g, 'projects', __( 'Sub services', 'atmocare' ) ),
+			atmocare_f_visible( $g, 'projects', __( 'sub services', 'atmocare' ) ),
 		),
 		atmocare_f_heading( $g, 'projects', true ),
 		array(
@@ -28,15 +28,15 @@ atmocare_page_fields(
 				$g,
 				'repeater',
 				'projects_cards',
-				__( 'Project cards', 'atmocare' ),
+				__( 'Sub-service cards', 'atmocare' ),
 				array(
 					'layout'       => 'block',
-					'button_label' => __( 'Add project card', 'atmocare' ),
-					'instructions' => __( 'Each card links to a project page. Add those under Services > Add Project Page, with this service as the parent page.', 'atmocare' ),
+					'button_label' => __( 'Add sub-service card', 'atmocare' ),
+					'instructions' => __( 'Each card opens a sub service. Add its page first under Services > Add Sub Service, then add a card for it here.', 'atmocare' ),
 					'sub_fields'   => array(
 						atmocare_f_image( "{$g}_card", 'image', __( 'Photo', 'atmocare' ), __( 'Recommended 749 × 462 px (about 8:5). JPEG or WebP under 150 KB.', 'atmocare' ), array( 'required' => 1 ) ),
 						atmocare_f( "{$g}_card", 'text', 'title', __( 'Title', 'atmocare' ), array( 'required' => 1 ) ),
-						atmocare_f( "{$g}_card", 'page_link', 'page', __( 'Project page', 'atmocare' ), array( 'post_type' => array( 'page' ), 'allow_null' => 1, 'instructions' => __( 'Empty hides the View More button.', 'atmocare' ) ) ),
+						atmocare_f( "{$g}_card", 'page_link', 'page', __( 'Sub-service page', 'atmocare' ), array( 'post_type' => array( 'page' ), 'allow_null' => 1, 'instructions' => __( 'Empty hides the View More button.', 'atmocare' ) ) ),
 					),
 				)
 			),
@@ -56,7 +56,7 @@ $icons = array(
 	'i-sf-cost'     => __( 'Cost', 'atmocare' ),
 );
 atmocare_page_fields(
-	array( 'key' => 'group_atmo_project', 'banner' => true, 'title' => __( 'Project page sections', 'atmocare' ), 'location' => array( array( array( 'param' => 'page_template', 'operator' => '==', 'value' => 'page-templates/scent-project.php' ) ) ) ),
+	array( 'key' => 'group_atmo_project', 'banner' => true, 'title' => __( 'Sub-service page sections', 'atmocare' ), 'location' => array( array( array( 'param' => 'page_template', 'operator' => '==', 'value' => 'page-templates/scent-project.php' ) ) ) ),
 	array(
 		atmocare_f_tab( $g, 'intro', __( 'Introduction', 'atmocare' ) ),
 		atmocare_f_visible( $g, 'proj_intro', __( 'introduction', 'atmocare' ) ),

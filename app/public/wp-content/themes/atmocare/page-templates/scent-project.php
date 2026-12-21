@@ -1,8 +1,8 @@
 <?php
 /**
- * Template Name: Service project
+ * Template Name: Sub service
  *
- * One project of a service: introduction, feature tiles with photos, enquiry and call buttons.
+ * One sub service of a service: introduction, feature tiles with photos, enquiry and call buttons.
  * Create it as a child page of the service so the breadcrumb leads back there.
  *
  * @package Atmocare

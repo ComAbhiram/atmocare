@@ -1,6 +1,6 @@
 <?php
 /**
- * Services: pages with the "Service" template, and their project pages (template "Service project", child pages of a
+ * Services: pages with the "Service" template, and their sub services (template "Sub service", child pages of a
  * service). They stay normal pages, so their addresses, links and SEO data never change, but the dashboard lists and adds
  * them under their own "Services" menu instead of "Pages".
  *
@@ -18,7 +18,7 @@ const ATMOCARE_SERVICE_TEMPLATES = array(
 );
 
 /**
- * Published services in menu order.
+ * Published main services in menu order. Sub services never count, so they do not turn the header link into a dropdown.
  *
  * @return WP_Post[]
  */
@@ -27,6 +27,7 @@ function atmocare_services(): array {
 		array(
 			'meta_key'     => '_wp_page_template', // phpcs:ignore WordPress.DB.SlowDBQuery
 			'meta_value'   => ATMOCARE_SERVICE_TEMPLATES['service'], // phpcs:ignore WordPress.DB.SlowDBQuery
+			'parent'       => 0,
 			'sort_column'  => 'menu_order,post_title',
 			'hierarchical' => false,
 		)
@@ -106,7 +107,7 @@ add_action(
 		add_menu_page( __( 'Services', 'atmocare' ), __( 'Services', 'atmocare' ), 'edit_pages', $list, '', 'dashicons-screenoptions', 21 );
 		add_submenu_page( $list, __( 'Services', 'atmocare' ), __( 'All Services', 'atmocare' ), 'edit_pages', $list );
 		add_submenu_page( $list, __( 'Add Service', 'atmocare' ), __( 'Add Service', 'atmocare' ), 'edit_pages', 'post-new.php?post_type=page&amp;atmocare_service=service' );
-		add_submenu_page( $list, __( 'Add Project Page', 'atmocare' ), __( 'Add Project Page', 'atmocare' ), 'edit_pages', 'post-new.php?post_type=page&amp;atmocare_service=project' );
+		add_submenu_page( $list, __( 'Add Sub Service', 'atmocare' ), __( 'Add Sub Service', 'atmocare' ), 'edit_pages', 'post-new.php?post_type=page&amp;atmocare_service=project' );
 	}
 );
 
@@ -150,7 +151,7 @@ function atmocare_service_views(): array {
 	);
 }
 
-// The Services list shows only services and projects; the Pages list shows everything else.
+// The Services list shows only services and sub services; the Pages list shows everything else.
 add_action(
 	'pre_get_posts',
 	static function ( WP_Query $query ) {
@@ -188,13 +189,14 @@ add_action(
 	}
 );
 
-// "Add Service" and "Add Project Page" start with the right template; a project starts under the only service, if there is one.
+// "Add Service" and "Add Sub Service" start with the right template; a sub service starts
+// under the first service (Page > Parent changes it), so it is never listed as a main service.
 add_filter(
 	'wp_insert_post_data',
 	static function ( array $data ): array {
 		if ( 'page' === $data['post_type'] && 'auto-draft' === $data['post_status'] && 'post-new.php' === $GLOBALS['pagenow'] && 'project' === atmocare_service_screen() ) {
 			$services            = atmocare_services();
-			$data['post_parent'] = 1 === count( $services ) ? $services[0]->ID : 0;
+			$data['post_parent'] = $services[0]->ID ?? 0;
 		}
 		return $data;
 	}

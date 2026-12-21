@@ -195,10 +195,42 @@
 /* Hero with several banners: slides are stacked from the first paint (not only once main.js adds .is-carousel), so
    starting the carousel moves nothing (Lighthouse layout shift on the home page). */
 .hero__media > .hero__slide { position: absolute; inset: 0; }
-.hero__media > .hero__slide + .hero__slide .hero__banner { opacity: 0; }
+.hero:not(.is-carousel) .hero__slide + .hero__slide .hero__banner { opacity: 0; } /* only before the carousel starts; it then fades slides itself */
 .hero:has(.hero__slide + .hero__slide) .hero__inner { padding-bottom: calc(clamp(2rem, 8svh, 6rem) + 3.5rem); }
 
 /* Accessibility (Lighthouse): readable "more" link on category intros; phone and email links on the contact cards
    are at least 24 px tall touch targets. */
 .shop-intro__more { opacity: 1; }
 .cu-item__text a { display: inline-block; min-height: 1.5rem; }
+
+/* hero slides with their own words: texts share one place, only the current slide's is visible and replays its entrance */
+.hero__contents { display: grid; }
+.hero__contents > .hero__content { grid-area: 1 / 1; align-content: center; transition: opacity .3s var(--ease), visibility .3s; }
+.hero__contents > .hero__content:not(.is-active) { opacity: 0; visibility: hidden; }
+.hero__contents > .hero__content:not(.is-active) > * { animation: none; }
+@media (max-width: 48rem) { .hero__contents > .hero__content { align-content: end; } }
+
+/* cart: amounts waiting for the server are dimmed */
+.cart-summary__status { min-height: 1.3em; margin-block: -.5rem; color: var(--muted); font-size: var(--fs-sm); }
+[data-cart][aria-busy="true"] :is(.cart-item__total, .cart__count, .cart-summary__rows dd) { opacity: .35; }
+[data-cart][aria-busy="true"] .cart-summary .btn--primary { opacity: .5; cursor: progress; }
+
+/* floating contact buttons on small screens: folded into one button; pages whose fields and amounts they would cover
+   (cart, checkout, contact) go without: the header has the cart and the page or footer the contact details */
+.float-actions__toggle { display: none; }
+@media (max-width: 64rem) {
+  .float-actions__toggle { display: grid; order: 9; }
+  .float-actions__toggle .icon { transition: transform .25s var(--ease); }
+  .float-actions.is-open .float-actions__toggle .icon { transform: rotate(45deg); }
+  .float-actions:not(.is-open) .float-actions__btn:not(.float-actions__toggle) { display: none; }
+  :is(.woocommerce-cart, .woocommerce-checkout, .page-template-contact) .float-actions { display: none; }
+}
+
+/* clients page: reel arrows sit under the quotes, never on top of the text */
+@media (min-width: 40.0625rem) {
+  #client-testimonials .testi-reel { display: grid; grid-template-columns: 1fr auto auto 1fr; gap: 1.75rem .75rem; }
+  #client-testimonials .testi-reel__track { grid-area: 1 / 1 / 2 / -1; min-width: 0; }
+  #client-testimonials .testi-reel__btn { position: static; grid-row: 2; translate: none; }
+  #client-testimonials .testi-reel__btn--prev { grid-column: 2; }
+  #client-testimonials .testi-reel__btn--next { grid-column: 3; }
+}

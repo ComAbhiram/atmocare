@@ -19,6 +19,22 @@ add_action(
 	20
 );
 
+/**
+ * Quantity changes sent by cart.js: WooCommerce has already checked the nonce and saved the quantities when this runs.
+ * Answering "not updated" skips its redirect, so the refreshed cart comes back in one request instead of two.
+ */
+add_filter(
+	'woocommerce_update_cart_action_cart_updated',
+	static function ( $updated ) {
+		if ( ! $updated || empty( $_POST['atmocare_partial'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified by WooCommerce.
+			return $updated;
+		}
+		WC()->cart->calculate_totals();
+		return false;
+	},
+	99
+);
+
 add_action(
 	'wp_loaded',
 	function () {

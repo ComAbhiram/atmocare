@@ -13,19 +13,19 @@ $atmocare_social_icons = array(
 	'linkedin'  => array( 'i-linkedin', 'LinkedIn' ),
 	'youtube'   => array( 'i-youtube', 'YouTube' ),
 );
-$atmocare_social = array_filter(
+$atmocare_social = ! atmocare_is_visible( 'footer_social_visible', 'option' ) ? array() : array_filter(
 	(array) atmocare_field( 'social_links', 'option' ),
 	fn( $row ) => is_array( $row ) && ! empty( $row['url'] ) && isset( $atmocare_social_icons[ $row['network'] ?? '' ] )
 );
 $atmocare_footer_logo = atmocare_image( atmocare_field( 'footer_logo', 'option' ), 'full', array( 'alt' => get_bloginfo( 'name' ), 'loading' => 'lazy' ) );
 $atmocare_footer_text = atmocare_text( 'footer_text', 'option' );
 $atmocare_follow      = atmocare_text( 'follow_title', 'option' );
-$atmocare_address     = atmocare_field( 'address', 'option' );
-$atmocare_groups      = array_filter( (array) atmocare_field( 'contact_groups', 'option' ), fn( $g ) => is_array( $g ) && ! empty( $g['entries'] ) );
+$atmocare_address     = atmocare_is_visible( 'footer_address_visible', 'option' ) ? atmocare_field( 'address', 'option' ) : '';
+$atmocare_groups      = ! atmocare_is_visible( 'footer_contact_visible', 'option' ) ? array() : array_filter( (array) atmocare_field( 'contact_groups', 'option' ), fn( $g ) => is_array( $g ) && ! empty( $g['entries'] ) );
 $atmocare_copyright   = str_replace( '{year}', wp_date( 'Y' ), atmocare_text( 'copyright', 'option' ) );
 $atmocare_credit_img  = atmocare_image( atmocare_field( 'credit_image', 'option' ), 'full', array( 'loading' => 'lazy', 'srcset' => false, 'sizes' => false ) ); // One 2x image: srcset picked a resized copy with a slightly different ratio.
 $atmocare_credit_link = atmocare_link( atmocare_field( 'credit_link', 'option' ) );
-$atmocare_legal       = atmocare_menu_items( 'legal' );
+$atmocare_legal       = atmocare_is_visible( 'footer_legal_visible', 'option' ) ? atmocare_menu_items( 'legal' ) : array();
 ?>
 
 <footer class="site-footer">
@@ -58,7 +58,7 @@ $atmocare_legal       = atmocare_menu_items( 'legal' );
 				'footer_quick'    => array( 'f-quick', atmocare_text( 'footer_quick_title', 'option' ) ),
 				'footer_products' => array( 'f-products', atmocare_text( 'footer_products_title', 'option' ) ),
 			) as $atmocare_location => [ $atmocare_id, $atmocare_title ] ) :
-				if ( ! atmocare_menu_items( $atmocare_location ) ) {
+				if ( ! atmocare_is_visible( "{$atmocare_location}_visible", 'option' ) || ! atmocare_menu_items( $atmocare_location ) ) {
 					continue;
 				}
 				?>
@@ -131,7 +131,8 @@ if ( atmocare_is_visible( 'float_visible', 'option' ) ) :
 	$atmocare_mail  = atmocare_text( 'contact_email', 'option' );
 	$atmocare_count = ( function_exists( 'WC' ) && WC()->cart ) ? (int) WC()->cart->get_cart_contents_count() : 0;
 	?>
-	<div class="float-actions" role="group" aria-label="<?php esc_attr_e( 'Quick contact', 'atmocare' ); ?>">
+	<div class="float-actions" role="group" data-float aria-label="<?php esc_attr_e( 'Quick contact', 'atmocare' ); ?>">
+		<button class="float-actions__btn float-actions__toggle" type="button" aria-expanded="false" aria-label="<?php esc_attr_e( 'Quick contact', 'atmocare' ); ?>" data-float-toggle><?php echo atmocare_icon( 'i-plus' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
 		<?php if ( $atmocare_wa ) : ?>
 			<a class="float-actions__btn float-actions__btn--wa" href="<?php echo esc_url( 'https://api.whatsapp.com/send?phone=' . $atmocare_wa ); ?>" target="_blank" rel="noopener" aria-label="<?php esc_attr_e( 'Chat on WhatsApp', 'atmocare' ); ?>"><?php echo atmocare_icon( 'i-whatsapp' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 		<?php endif; ?>

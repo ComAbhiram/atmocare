@@ -17,13 +17,14 @@ add_action(
 		add_theme_support( 'responsive-embeds' );
 		add_theme_support( 'woocommerce' );
 
+		// Block editor: section previews (inc/page-blocks.php) use the site's own styles.
+		add_theme_support( 'editor-styles' );
+		add_editor_style( array( 'assets/css/style.css', 'assets/css/wordpress.css', 'assets/css/editor.css' ) );
+
 		register_nav_menus(
 			array(
-				'utility'         => __( 'Header — company links (top row)', 'atmocare' ),
-				'primary'         => __( 'Header — main navigation', 'atmocare' ),
-				'footer_quick'    => __( 'Footer — Quick Links', 'atmocare' ),
-				'footer_products' => __( 'Footer — Products', 'atmocare' ),
-				'legal'           => __( 'Footer — legal links', 'atmocare' ),
+				'utility' => __( 'Header — company links (top row)', 'atmocare' ),
+				'primary' => __( 'Header — main navigation', 'atmocare' ),
 			)
 		);
 
@@ -32,6 +33,12 @@ add_action(
 		add_image_size( 'atmocare_hero_mobile', 828, 1104, true );   // 3:4 portrait crop for phones.
 	}
 );
+
+// Page cache (Cache Enabler, when installed): it empties itself when a page, article or product is saved, but not for
+// Theme Settings, Footer, Shared Sections, menus and categories. Without this those edits show up hours later.
+foreach ( array( 'acf/options_page/save', 'wp_update_nav_menu', 'created_term', 'edited_term', 'delete_term', 'customize_save_after' ) as $atmocare_hook ) {
+	add_action( $atmocare_hook, static fn() => do_action( 'cache_enabler_clear_complete_cache' ), 99, 0 );
+}
 
 // Development and staging stay out of search engines (Document 02, Section 10). The live flag is blog_public.
 add_filter(

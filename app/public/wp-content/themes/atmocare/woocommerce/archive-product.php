@@ -17,6 +17,11 @@ $atmocare_heading = $atmocare_term instanceof WP_Term ? $atmocare_term->name : _
 if ( ! $atmocare_term && 1 === count( $atmocare_state['show'] ) ) {
 	$atmocare_heading = atmocare_shop_show_labels()[ $atmocare_state['show'][0] ];
 }
+$atmocare_search = atmocare_shop_search();
+if ( '' !== $atmocare_search ) {
+	/* translators: %s: search words */
+	$atmocare_heading = sprintf( __( 'Search results for “%s”', 'atmocare' ), $atmocare_search );
+}
 $atmocare_active = count( $atmocare_state['show'] );
 foreach ( array_keys( atmocare_shop_groups() ) as $atmocare_group ) {
 	$atmocare_active += count( $atmocare_state[ $atmocare_group ] );
@@ -47,7 +52,7 @@ remove_action( 'woocommerce_no_products_found', 'wc_no_products_found', 10 );
 					<nav class="breadcrumb" aria-label="<?php esc_attr_e( 'Breadcrumb', 'atmocare' ); ?>"><ol>
 						<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'atmocare' ); ?></a></li>
 						<?php if ( $atmocare_term ) : ?><li><a href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>"><?php esc_html_e( 'Shop', 'atmocare' ); ?></a></li><?php endif; ?>
-						<li aria-current="page"><?php echo esc_html( $atmocare_term ? $atmocare_term->name : __( 'Shop', 'atmocare' ) ); ?></li>
+						<li aria-current="page"><?php echo esc_html( $atmocare_term ? $atmocare_term->name : ( '' !== $atmocare_search ? __( 'Search', 'atmocare' ) : __( 'Shop', 'atmocare' ) ) ); ?></li>
 					</ol></nav>
 					<h1 class="page-hero__title" id="page-title"><?php echo esc_html( atmocare_text( 'banner_title', $atmocare_context ) ?: atmocare_text( 'banner_title', wc_get_page_id( 'shop' ) ) ?: __( 'Explore Our Products', 'atmocare' ) ); ?></h1>
 					<?php $atmocare_sub = $atmocare_term ? atmocare_text( 'banner_text', $atmocare_context ) : ''; ?>
@@ -102,8 +107,16 @@ remove_action( 'woocommerce_no_products_found', 'wc_no_products_found', 10 );
 						<?php else : ?>
 							<?php do_action( 'woocommerce_no_products_found' ); ?>
 							<div class="shop-empty" data-shop-empty>
-								<p class="shop-empty__title"><?php esc_html_e( 'No products match these filters.', 'atmocare' ); ?></p>
-								<a class="btn btn--ghost" href="<?php echo esc_url( atmocare_shop_base_url() ); ?>" data-filter-clear><?php esc_html_e( 'Clear All Filters', 'atmocare' ); ?></a>
+								<?php if ( '' !== $atmocare_search ) : ?>
+									<p class="shop-empty__title"><?php echo esc_html( sprintf( $atmocare_active ? /* translators: %s: search words */ __( 'No products for “%s” match these filters.', 'atmocare' ) : /* translators: %s: search words */ __( 'No products found for “%s”.', 'atmocare' ), $atmocare_search ) ); ?></p>
+								<?php else : ?>
+									<p class="shop-empty__title"><?php esc_html_e( 'No products match these filters.', 'atmocare' ); ?></p>
+								<?php endif; ?>
+								<?php if ( '' !== $atmocare_search && ! $atmocare_active ) : ?>
+									<a class="btn btn--ghost" href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>"><?php esc_html_e( 'View All Products', 'atmocare' ); ?></a>
+								<?php else : ?>
+									<a class="btn btn--ghost" href="<?php echo esc_url( atmocare_shop_base_url() ); ?>" data-filter-clear><?php esc_html_e( 'Clear All Filters', 'atmocare' ); ?></a>
+								<?php endif; ?>
 							</div>
 						<?php endif; ?>
 						<?php

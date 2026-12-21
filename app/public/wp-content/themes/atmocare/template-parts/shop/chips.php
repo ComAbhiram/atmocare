@@ -3,6 +3,10 @@
 defined( 'ABSPATH' ) || exit;
 $atmocare_state = atmocare_shop_state();
 $atmocare_chips = array();
+if ( '' !== atmocare_shop_search() ) {
+	/* translators: %s: search words */
+	$atmocare_chips[] = array( 'label' => sprintf( __( 'Search: %s', 'atmocare' ), atmocare_shop_search() ), 'url' => atmocare_shop_url( null, false ) );
+}
 foreach ( array_merge( atmocare_shop_groups(), array( 'show' => array() ) ) as $atmocare_name => $atmocare_group ) {
 	foreach ( $atmocare_state[ $atmocare_name ] as $atmocare_value ) {
 		if ( 'show' === $atmocare_name ) {

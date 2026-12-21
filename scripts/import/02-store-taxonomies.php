@@ -36,8 +36,8 @@ function atmo_term( string $tax, string $name, string $slug = '', int $order = 0
 $colour = atmo_attribute( 'colour', 'Colour' );
 foreach ( array( array( 'Black', '#16141A' ), array( 'White', '#FFFFFF' ), array( 'Silver', '#C9CBCF' ) ) as $i => [ $name, $hex ] ) {
 	$id = atmo_term( $colour, $name, '', $i );
-	if ( ! get_term_meta( $id, 'swatch_hex', true ) ) {
-		update_field( 'swatch_hex', $hex, "term_{$id}" );
+	if ( ! get_term_meta( $id, 'product_attribute_color', true ) ) { // Field of the Variation Swatches plugin.
+		update_term_meta( $id, 'product_attribute_color', $hex );
 	}
 }
 

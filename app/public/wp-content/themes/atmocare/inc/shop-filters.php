@@ -179,8 +179,16 @@ add_filter( 'woocommerce_loop_add_to_cart_link', function ( string $html, WC_Pro
 	return $html;
 }, 10, 3 );
 
-/** Canonical archive URL also preserves plain-permalink routing. */
-function atmocare_shop_base_url(): string {
+/** Search words of a product search; '' on the normal shop and category pages. */
+function atmocare_shop_search(): string {
+	return is_search() ? trim( (string) get_search_query( false ) ) : '';
+}
+
+/** Canonical archive URL also preserves plain-permalink routing. A product search stays part of it unless $search is false. */
+function atmocare_shop_base_url( bool $search = true ): string {
+	if ( $search && '' !== atmocare_shop_search() ) {
+		return add_query_arg( array( 's' => rawurlencode( atmocare_shop_search() ), 'post_type' => 'product' ), wc_get_page_permalink( 'shop' ) );
+	}
 	$term = get_queried_object();
 	if ( is_product_category() && $term instanceof WP_Term ) {
 		$url = get_term_link( $term );
@@ -191,7 +199,7 @@ function atmocare_shop_base_url(): string {
 	return wc_get_page_permalink( 'shop' );
 }
 
-function atmocare_shop_url( ?array $state = null ): string {
+function atmocare_shop_url( ?array $state = null, bool $search = true ): string {
 	$state = $state ?? atmocare_shop_state();
 	$args = array();
 	foreach ( $state as $key => $value ) {
@@ -202,7 +210,7 @@ function atmocare_shop_url( ?array $state = null ): string {
 			$args[ $key ] = $value;
 		}
 	}
-	return add_query_arg( $args, atmocare_shop_base_url() );
+	return add_query_arg( $args, atmocare_shop_base_url( $search ) );
 }
 
 /** Dynamic range ceiling; no catalog IDs or prices are embedded in the UI. */

@@ -17,6 +17,15 @@ add_action( 'wp_enqueue_scripts', function () {
 	atmocare_enqueue_rails();
 } );
 
+// Variation Swatches for WooCommerce: product.css styles its swatches in the approved design instead of its own
+// stylesheet, and its script loads on product pages only.
+add_action( 'wp_enqueue_scripts', function () {
+	wp_dequeue_style( 'woo-variation-swatches' );
+	if ( ! is_product() ) {
+		wp_dequeue_script( 'woo-variation-swatches' );
+	}
+}, 99 );
+
 add_action( 'wp', function () {
 	if ( ! is_product() ) {
 		return;

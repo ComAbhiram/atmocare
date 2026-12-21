@@ -42,8 +42,9 @@
       showThumb(thumb);
       // A single-colour image also selects that colour, as in the approved page.
       const colours = tags.get(thumb);
-      const radio = colours.length === 1 && page.querySelector(`.variations_form [data-colour="${CSS.escape(colours[0])}"]`);
-      if (radio && !radio.checked && !radio.disabled) { radio.checked = true; radio.dispatchEvent(new Event('change', { bubbles: true })); }
+      const select = colours.length === 1 && page.querySelector('.variations_form select[name="attribute_pa_colour"]');
+      const option = select && [...select.options].find(item => item.value === colours[0]);
+      if (option && !option.disabled && select.value !== option.value) window.jQuery?.(select).val(option.value).trigger('change');
     });
     thumb.addEventListener('keydown', event => {
       const visible = thumbs;
@@ -87,50 +88,32 @@
     all('.variations_form').forEach(form => {
       const $form = $(form);
       const select = form.querySelector('select[name="attribute_pa_colour"]');
-      const radios = all('[data-colour]', form);
       const price = page.querySelector('[data-product-price]');
       const initialPrice = price?.innerHTML || '';
-      const variations = $form.data('product_variations');
       const buttons = all('.single_add_to_cart_button', form);
       let currentVariation = null;
       const enabled = on => buttons.forEach(button => { button.disabled = !on; });
-      const matches = (variation, colour = null) => all('.variations select', form).every(field => {
-        const value = field === select && colour !== null ? colour : field.value;
+      const matches = variation => all('.variations select', form).every(field => {
         const attribute = variation.attributes[field.name];
-        return !value || !attribute || attribute === value;
+        return !field.value || !attribute || attribute === field.value;
       });
       const complete = () => all('.variations select', form).every(field => !!field.value);
-      const syncSwatches = () => {
-        if (!select) return;
-        radios.forEach(radio => {
-          const option = [...select.options].find(item => item.value === radio.value);
-          const usable = Array.isArray(variations) && variations.some(variation =>
-            variation.is_purchasable && variation.is_in_stock && variation.variation_is_active && variation.variation_is_visible && matches(variation, radio.value));
-          radio.disabled = !option || option.disabled || !usable;
-          radio.checked = radio.value === select.value;
-        });
-        const selected = radios.find(radio => radio.checked);
-        const label = form.querySelector('[data-colour-name]');
-        if (label) label.textContent = selected?.dataset.colourLabel || '';
-      };
+      // The swatches come from the Variation Swatches plugin; the label names the chosen option.
+      const syncLabels = () => all('.variations select', form).forEach(field => {
+        const label = field.closest('.pd-option')?.querySelector('[data-option-name]');
+        if (label) label.textContent = field.value ? field.selectedOptions[0].textContent : '';
+      });
       const restore = () => {
         currentVariation = null;
         enabled(false);
         if (price) { price.innerHTML = initialPrice; price.hidden = !initialPrice.trim(); }
         filterGallery(select?.value || '');
-        syncSwatches();
+        syncLabels();
       };
-      if (select && radios.length && Array.isArray(variations)) {
-        form.querySelector('[data-colour-select]').hidden = true;
-        form.querySelector('.pd-swatches').hidden = false;
-        radios.forEach(radio => radio.addEventListener('change', () => {
-          if (radio.checked && !radio.disabled) $(select).val(radio.value).trigger('change');
-        }));
-      }
-      $form.on('woocommerce_update_variation_values.atmocare wc_variation_form.atmocare', syncSwatches);
+      $form.on('woocommerce_update_variation_values.atmocare wc_variation_form.atmocare', syncLabels);
       $form.on('change.atmocare', '.variations select', () => {
         enabled(false);
-        syncSwatches();
+        syncLabels();
       });
       $form.on('found_variation.atmocare', (event, variation) => {
         currentVariation = variation;
@@ -139,7 +122,7 @@
           price.hidden = !price.innerHTML.trim();
         }
         filterGallery(select?.value || '', variation);
-        syncSwatches();
+        syncLabels();
       });
       $form.on('show_variation.atmocare', (event, variation, purchasable) => {
         // Native events are delayed; an older selection must not enable either button.
@@ -161,10 +144,9 @@
         if (!currentVariation || !complete() || !matches(currentVariation) || String(currentVariation.variation_id) !== id || buttons.some(button => button.disabled) || !currentVariation.is_in_stock || !currentVariation.is_purchasable) event.preventDefault();
       });
       $form.on('reset_focus.atmocare', () => {
-        const first = radios.find(radio => !radio.disabled);
-        if (first) first.focus();
+        form.querySelector('.variable-item:not(.disabled)')?.focus();
       });
-      syncSwatches();
+      syncLabels();
       // WooCommerce initializes once. Recheck in case it resolved defaults before this script.
       $form.trigger('check_variations');
     });

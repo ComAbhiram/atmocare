@@ -9,12 +9,42 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
+ * Links of a footer list (Theme Settings > Footer), in the shape of atmocare_menu_items().
+ *
+ * @param string $name Repeater field: footer_quick_links, footer_products_links or footer_legal_links.
+ */
+function atmocare_footer_links( string $name ): array {
+	$path = (string) strtok( (string) wp_unslash( $_SERVER['REQUEST_URI'] ?? '/' ), '?' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- only compared.
+	$here = untrailingslashit( preg_replace( '~^(https?://[^/]+).*$~', '$1', home_url() ) . $path );
+	$out = array();
+	foreach ( (array) atmocare_field( $name, 'option' ) as $row ) {
+		$link = is_array( $row ) ? atmocare_link( $row['link'] ?? '' ) : null;
+		if ( ! $link || '' === $link['title'] ) {
+			continue;
+		}
+		$out[] = array(
+			'title'   => $link['title'],
+			'url'     => $link['url'],
+			'current' => untrailingslashit( $link['url'] ) === $here,
+			'target'  => $link['target'],
+			'classes' => array(),
+		);
+	}
+	return $out;
+}
+
+/**
  * Top-level items of the menu assigned to a location, with current-page state resolved.
  *
  * @param string $location Theme menu location.
  * @return array<int, array{title:string,url:string,current:bool,target:string,classes:array}>
  */
 function atmocare_menu_items( string $location ): array {
+	$footer = array( 'footer_quick' => 'footer_quick_links', 'footer_products' => 'footer_products_links', 'legal' => 'footer_legal_links' );
+	if ( isset( $footer[ $location ] ) && false !== get_option( 'options_' . $footer[ $location ] ) ) {
+		return atmocare_footer_links( $footer[ $location ] );
+	}
+	// Footer links that were never saved on the Footer screen still come from the menus used before it existed.
 	$locations = get_nav_menu_locations();
 	if ( empty( $locations[ $location ] ) ) {
 		return array();

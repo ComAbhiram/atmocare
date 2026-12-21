@@ -35,8 +35,6 @@ foreach ( $atmocare_parts as $atmocare_part ) {
 		'body'  => substr( $atmocare_part, strlen( $atmocare_m[0] ) ),
 	);
 }
-$atmocare_lead    = atmocare_text( 'legal_lead', $atmocare_pid );
-$atmocare_updated = (string) atmocare_field( 'legal_updated', $atmocare_pid );
 $atmocare_others  = get_pages(
 	array(
 		'meta_key'     => '_wp_page_template', // phpcs:ignore WordPress.DB.SlowDBQuery
@@ -50,27 +48,7 @@ $atmocare_more    = atmocare_text( 'legal_more_title', $atmocare_pid );
 $atmocare_num     = static fn( int $i ) => str_pad( (string) ( $i + 1 ), 2, '0', STR_PAD_LEFT );
 ?>
 <main id="main">
-	<section class="ct-hero lg-hero" aria-labelledby="page-title">
-		<div class="container">
-			<nav class="breadcrumb breadcrumb--dark" aria-label="<?php esc_attr_e( 'Breadcrumb', 'atmocare' ); ?>">
-				<ol>
-					<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'atmocare' ); ?></a></li>
-					<li aria-current="page"><?php echo esc_html( get_the_title( $atmocare_pid ) ); ?></li>
-				</ol>
-			</nav>
-			<h1 class="ct-hero__title lg-hero__title" id="page-title"><?php echo esc_html( get_the_title( $atmocare_pid ) ); ?></h1>
-			<?php if ( $atmocare_lead || $atmocare_updated ) : ?>
-				<div class="lg-hero__foot">
-					<?php if ( $atmocare_lead ) : ?>
-						<p class="lg-hero__lead"><?php echo esc_html( $atmocare_lead ); ?></p>
-					<?php endif; ?>
-					<?php if ( $atmocare_updated && strtotime( $atmocare_updated ) ) : ?>
-						<p class="lg-hero__date"><?php esc_html_e( 'Last updated', 'atmocare' ); ?> <time datetime="<?php echo esc_attr( $atmocare_updated ); ?>"><?php echo esc_html( date_i18n( 'j F Y', strtotime( $atmocare_updated ) ) ); ?></time></p>
-					<?php endif; ?>
-				</div>
-			<?php endif; ?>
-		</div>
-	</section>
+	<?php get_template_part( 'template-parts/sections/legal-hero', null, array( 'post_id' => $atmocare_pid ) ); ?>
 
 	<section class="lg-body">
 		<div class="container lg-body__inner">

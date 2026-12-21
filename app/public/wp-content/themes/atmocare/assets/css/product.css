@@ -17,8 +17,6 @@
 .atmocare-product .woocommerce-variation-add-to-cart { display: grid; gap: 1.5rem; }
 .atmocare-product .pd-buy .variations select { max-width: 100%; padding: .6rem; border: 1px solid var(--line); background: #fff; font: inherit; }
 .atmocare-product .reset_variations { justify-self: start; color: var(--muted); font-size: var(--fs-xs); text-decoration: underline; }
-.atmocare-product .pd-swatch input:disabled { cursor: not-allowed; }
-.atmocare-product .pd-swatch input:disabled + .pd-swatch__dot { opacity: .35; background-image: linear-gradient(135deg, transparent 47%, var(--muted) 48%, var(--muted) 52%, transparent 53%); }
 .atmocare-product .pd-buy .btn:disabled { opacity: .45; cursor: not-allowed; }
 .atmocare-product .quantity.qty { width: fit-content; }
 .atmocare-product input.qty__input { display: block; border: 0; border-radius: 0; }
@@ -77,3 +75,20 @@
 .atmocare-product .pd-more[open] .pd-notes__toggle::after { rotate: 0deg; }
 .atmocare-product .pd-more__body { margin: 0; padding: 0 1.15rem 1.25rem; border-top: 0; }
 .atmocare-product .pd-more__body > :first-child { margin-top: 0; }
+
+/* Variation Swatches for WooCommerce in the approved design: round colour dots with a ring around the chosen one.
+   Other attributes use the plugin's button swatches in the site's pill style. */
+.atmocare-product .variable-items-wrapper { display: flex; flex-wrap: wrap; gap: .75rem; margin: 0; padding: 0; list-style: none; }
+.atmocare-product .variable-items-wrapper .variable-item { box-sizing: border-box; margin: 0; padding: 0; background: none; box-shadow: none; cursor: pointer; }
+.atmocare-product .color-variable-items-wrapper .variable-item { width: 2.25rem; height: 2.25rem; border-radius: 50%; box-shadow: 0 0 0 1px var(--line); outline: 1px solid transparent; outline-offset: 3px; transition: outline-color .25s var(--ease); }
+.atmocare-product .color-variable-items-wrapper .variable-item-contents,
+.atmocare-product .color-variable-items-wrapper .variable-item-span-color { display: block; width: 100%; height: 100%; border-radius: 50%; }
+.atmocare-product .color-variable-items-wrapper .variable-item:hover { box-shadow: 0 0 0 1px var(--line); outline-color: var(--line); }
+.atmocare-product .color-variable-items-wrapper .variable-item.selected { box-shadow: 0 0 0 1px var(--line); outline-color: var(--ink); }
+.atmocare-product .button-variable-items-wrapper .variable-item { width: auto; height: auto; min-height: 2.75rem; padding: 0 1.25rem; border: 1px solid var(--line); border-radius: 2rem; display: flex; align-items: center; }
+.atmocare-product .button-variable-items-wrapper .variable-item.selected { border-color: var(--ink); }
+.atmocare-product .variable-items-wrapper .variable-item:focus-visible { outline: 2px solid var(--brand-purple); outline-offset: 4px; }
+.atmocare-product .variable-items-wrapper .variable-item.disabled { opacity: .35; cursor: not-allowed; }
+.atmocare-product .image-variable-items-wrapper .variable-item { border: 1px solid var(--line); border-radius: .75rem; overflow: hidden; }
+.atmocare-product .image-variable-items-wrapper .variable-item.selected { border-color: var(--ink); }
+.atmocare-product .image-variable-items-wrapper img { display: block; width: 3.5rem; height: 3.5rem; object-fit: cover; }

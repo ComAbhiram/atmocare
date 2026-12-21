@@ -1,6 +1,6 @@
 <?php
 /**
- * Store field groups: product details (fragrance notes, specifications, badge), colour swatches,
+ * Store field groups: product details (fragrance notes, specifications, badge),
  * product-category banners and fragrance-family tile images.
  *
  * Contract for templates (WP-B renders these; each section and its heading render only when it has rows):
@@ -8,7 +8,6 @@
  *   specifications                                   : repeater of { spec_label (text), spec_value (text) }
  *   product_subtitle                                 : text line shown above the title and on cards
  *   product_badge                                    : '' | 'new' | 'bestseller'  (Sale comes from the sale price)
- *   swatch_hex (pa_colour term)                      : '#RRGGBB'
  *   banner_image, intro (product_cat term)           : shop hero image ID, intro text
  *   tile_image (pa_fragrance-family term)            : filter tile image ID
  *
@@ -96,17 +95,6 @@ acf_add_local_field_group(
 					),
 				)
 			),
-		),
-	)
-);
-
-acf_add_local_field_group(
-	array(
-		'key'      => 'group_atmo_colour_term',
-		'title'    => __( 'Swatch', 'atmocare' ),
-		'location' => array( array( array( 'param' => 'taxonomy', 'operator' => '==', 'value' => 'pa_colour' ) ) ),
-		'fields'   => array(
-			atmocare_f( 'colour', 'color_picker', 'swatch_hex', __( 'Swatch colour', 'atmocare' ), array( 'instructions' => __( 'Colour of the round swatch on product pages.', 'atmocare' ) ) ),
 		),
 	)
 );

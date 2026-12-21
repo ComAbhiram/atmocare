@@ -22,7 +22,7 @@ $atmocare_total = (float) $atmocare_cart->get_cart_contents_total() + ( $atmocar
 $atmocare_count = $atmocare_cart->get_cart_contents_count();
 do_action( 'woocommerce_before_cart' );
 ?>
-<section class="cart" aria-label="<?php esc_attr_e( 'Cart items', 'atmocare' ); ?>">
+<section class="cart" aria-label="<?php esc_attr_e( 'Cart items', 'atmocare' ); ?>" data-cart data-updating="<?php esc_attr_e( 'Updating your cart…', 'atmocare' ); ?>" data-updated="<?php esc_attr_e( 'Cart updated.', 'atmocare' ); ?>">
 	<div class="container">
 		<?php wc_print_notices(); ?>
 		<div class="cart__inner">
@@ -100,6 +100,7 @@ do_action( 'woocommerce_before_cart' );
 					<?php endforeach; ?>
 					<div class="cart-summary__total"><dt><?php esc_html_e( 'Total', 'atmocare' ); ?></dt><dd><?php echo wp_kses_post( wc_price( $atmocare_total ) ); ?></dd></div>
 				</dl>
+				<p class="cart-summary__status" role="status" data-cart-status></p>
 				<a class="btn btn--primary cart-summary__btn" href="<?php echo esc_url( wc_get_checkout_url() ); ?>"><?php esc_html_e( 'Proceed to Checkout', 'atmocare' ); ?><?php echo atmocare_icon( 'i-arrow', 'icon icon--sm' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 				<a class="btn btn--ghost cart-summary__btn" href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>"><?php esc_html_e( 'Continue Shopping', 'atmocare' ); ?></a>
 			</aside>

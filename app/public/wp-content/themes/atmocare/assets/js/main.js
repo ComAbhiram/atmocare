@@ -41,7 +41,7 @@
       openBtns.forEach(b => b.setAttribute('aria-expanded', 'false'));
       document.body.style.overflow = '';
       setTimeout(() => { el.hidden = true; }, 400);
-      lastFocus && lastFocus.focus();
+      lastFocus && lastFocus.focus({ preventScroll: true }); // the opener can sit in the hidden sticky header
     };
     openBtns.forEach(b => b.addEventListener('click', open));
     el.addEventListener('click', e => { if (e.target.closest(closeSel)) close(); });
@@ -50,9 +50,19 @@
   }
 
   const nav = $('[data-mobile-nav]');
-  const menu = overlay(nav, $$('[data-menu-open]'), '[data-menu-close]', () => $('a', nav).focus());
+  const menu = overlay(nav, $$('[data-menu-open]'), '[data-menu-close]', () => $('a', nav).focus({ preventScroll: true }));
   $$('a', nav).forEach(a => a.addEventListener('click', () => menu.close()));
   window.addEventListener('resize', () => { if (window.innerWidth > 1024 && menu.isOpen()) menu.close(); });
+
+  /* ---------- floating contact buttons: on small screens one button opens the rest ---------- */
+  const floats = $('[data-float]');
+  if (floats) {
+    const toggle = $('[data-float-toggle]', floats);
+    const setFloats = open => { floats.classList.toggle('is-open', open); toggle.setAttribute('aria-expanded', String(open)); };
+    toggle.addEventListener('click', () => setFloats(!floats.classList.contains('is-open')));
+    document.addEventListener('click', e => { if (!floats.contains(e.target)) setFloats(false); });
+    floats.addEventListener('keydown', e => { if (e.key === 'Escape') { setFloats(false); toggle.focus(); } });
+  }
 
   /* ---------- mega menu "Shop by Category" (disclosure: click/Enter toggles, hover opens on mouse devices, Esc and
      outside click close, focus returns to the button; hovering or focusing a category shows its pane) ---------- */
@@ -351,6 +361,7 @@
 
   /* ---------- hero carousel: only activates when more than one .hero__banner is present ---------- */
   const banners = $$('.hero__banner');
+  const heroTexts = $$('.hero__contents > .hero__content'); // one per slide; empty when all slides share the same words
   if (hero && banners.length > 1) withSwiper(() => {
     const DUR = 6000;
     const pad = n => String(n).padStart(2, '0');
@@ -401,13 +412,16 @@
       cur = swiper.activeIndex;
       const nx = (cur + 1) % banners.length;
       banners.forEach((b, k) => b.classList.toggle('is-active', k === cur));
+      heroTexts.forEach((t, k) => { t.classList.toggle('is-active', k === cur); t.inert = k !== cur; });
       dots.forEach(d => d.removeAttribute('aria-current'));
       hero.classList.remove('is-running');
       void hero.offsetWidth; // restart the dot fill + ring countdown
       dots[cur].setAttribute('aria-current', 'true');
       hero.classList.add('is-running');
       thumb.src = banners[nx].currentSrc || banners[nx].src;
-      meta.querySelector('strong').outerHTML = `<strong>${labelOf(nx)}</strong>`;
+      const name = document.createElement('strong'); // a new element replays its entrance; text only, never HTML
+      name.textContent = labelOf(nx);
+      meta.querySelector('strong').replaceWith(name);
       nextBtn.setAttribute('aria-label', `Up next: ${labelOf(nx)}`);
       if (!paused) schedule(DUR); else remaining = DUR;
     };

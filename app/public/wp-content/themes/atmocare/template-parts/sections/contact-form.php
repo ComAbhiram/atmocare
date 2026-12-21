@@ -1,0 +1,81 @@
+<?php
+/**
+ * Contact page: enquiry form (handled in inc/contact-form.php).
+ *
+ * Args: post_id (field source).
+ *
+ * @package Atmocare
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+$atmocare_pid  = $args['post_id'] ?? get_queried_object_id();
+$atmocare_page = (int) ( $args['page_id'] ?? $atmocare_pid ); // The page itself, when post_id is an editor block.
+?>
+<?php if ( atmocare_is_visible( 'form_visible', $atmocare_pid ) ) : ?>
+	<?php $atmocare_img = atmocare_image_id( atmocare_field( 'form_image', $atmocare_pid ) ); ?>
+	<section class="section cu-form" aria-labelledby="form-title">
+		<div class="container cu-form__inner">
+			<?php if ( $atmocare_img ) : ?>
+				<figure class="cu-form__shot reveal"><?php echo wp_get_attachment_image( $atmocare_img, 'large', false, array( 'loading' => 'lazy' ) ); ?></figure>
+			<?php endif; ?>
+			<div class="cu-form__body reveal">
+				<?php atmocare_section_heading( 'form', 'form-title', '', $atmocare_pid ); ?>
+				<form class="cu-fields" action="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>" method="post" novalidate data-contact-form
+					data-msg-invalid="<?php esc_attr_e( 'Please check the highlighted fields.', 'atmocare' ); ?>"
+					data-msg-sending="<?php esc_attr_e( 'Sending…', 'atmocare' ); ?>"
+					data-msg-success="<?php echo esc_attr( atmocare_contact_message( 'success', $atmocare_page ) ); ?>"
+					data-msg-failure="<?php echo esc_attr( atmocare_contact_message( 'failure', $atmocare_page ) ); ?>">
+					<input type="hidden" name="action" value="atmocare_contact">
+					<input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( 'atmocare_contact' ) ); ?>">
+					<input type="hidden" name="started" value="<?php echo esc_attr( atmocare_contact_token() ); ?>">
+					<input type="hidden" name="captcha_id" value="">
+					<input type="hidden" name="page" value="<?php echo esc_attr( (string) $atmocare_page ); ?>">
+					<div class="visually-hidden" aria-hidden="true">
+						<label for="cf-website"><?php esc_html_e( 'Leave this field empty', 'atmocare' ); ?></label>
+						<input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+					</div>
+					<div class="contact-form__grid">
+						<div class="field">
+							<label class="visually-hidden" for="cf-name"><?php esc_html_e( 'Contact Name (required)', 'atmocare' ); ?></label>
+							<input class="field__input" id="cf-name" name="name" type="text" placeholder="<?php esc_attr_e( 'Contact Name *', 'atmocare' ); ?>" autocomplete="name" maxlength="200" required>
+							<p class="field__error" id="cf-name-err" hidden><?php esc_html_e( 'Please enter your name.', 'atmocare' ); ?></p>
+						</div>
+						<div class="field">
+							<label class="visually-hidden" for="cf-email"><?php esc_html_e( 'Email ID (required)', 'atmocare' ); ?></label>
+							<input class="field__input" id="cf-email" name="email" type="email" placeholder="<?php esc_attr_e( 'Email ID *', 'atmocare' ); ?>" autocomplete="email" maxlength="200" required>
+							<p class="field__error" id="cf-email-err" hidden><?php esc_html_e( 'Please enter a valid email address.', 'atmocare' ); ?></p>
+						</div>
+						<div class="field">
+							<label class="visually-hidden" for="cf-phone"><?php esc_html_e( 'Phone (required)', 'atmocare' ); ?></label>
+							<input class="field__input" id="cf-phone" name="phone" type="tel" placeholder="<?php esc_attr_e( 'Phone *', 'atmocare' ); ?>" autocomplete="tel" inputmode="tel" maxlength="15" pattern="[0-9+ ]{4,15}" required>
+							<p class="field__error" id="cf-phone-err" hidden><?php esc_html_e( 'Please enter a phone number (digits only).', 'atmocare' ); ?></p>
+						</div>
+						<div class="field">
+							<label class="visually-hidden" for="cf-location"><?php esc_html_e( 'Location (required)', 'atmocare' ); ?></label>
+							<input class="field__input" id="cf-location" name="location" type="text" placeholder="<?php esc_attr_e( 'Location *', 'atmocare' ); ?>" autocomplete="address-level2" maxlength="200" required>
+							<p class="field__error" id="cf-location-err" hidden><?php esc_html_e( 'Please enter your location.', 'atmocare' ); ?></p>
+						</div>
+						<div class="field field--full">
+							<label class="visually-hidden" for="cf-comments"><?php esc_html_e( 'Message / Requirement', 'atmocare' ); ?></label>
+							<textarea class="field__input field__input--area" id="cf-comments" name="comments" rows="4" maxlength="5000" placeholder="<?php esc_attr_e( 'Message / Requirement', 'atmocare' ); ?>"></textarea>
+						</div>
+						<div class="field field--full" data-captcha>
+							<label class="visually-hidden" for="cf-code"><?php esc_html_e( 'Enter the Code (required)', 'atmocare' ); ?></label>
+							<div class="cu-captcha">
+								<span class="screen-reader-text"><?php esc_html_e( 'Security code:', 'atmocare' ); ?></span><span class="cu-captcha__code" data-captcha-code></span>
+								<button class="cu-captcha__refresh" type="button" aria-label="<?php esc_attr_e( 'Show a new code', 'atmocare' ); ?>" data-captcha-refresh><?php echo atmocare_icon( 'i-refresh', 'icon icon--sm' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
+								<input class="field__input" id="cf-code" name="captcha" type="text" placeholder="<?php esc_attr_e( 'Enter the Code *', 'atmocare' ); ?>" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="5" required>
+							</div>
+							<p class="field__error" id="cf-code-err" hidden><?php esc_html_e( 'The code doesn’t match. Please try again.', 'atmocare' ); ?></p>
+						</div>
+					</div>
+					<div class="cu-fields__foot">
+						<button class="btn btn--primary" type="submit"><?php esc_html_e( 'Submit', 'atmocare' ); ?><?php echo atmocare_icon( 'i-arrow', 'icon icon--sm' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
+					</div>
+					<p class="contact-form__status" role="status" aria-live="polite" data-form-status hidden></p>
+				</form>
+			</div>
+		</div>
+	</section>
+<?php endif; ?>

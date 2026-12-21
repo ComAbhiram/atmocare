@@ -80,14 +80,16 @@ function atmocare_f_image( string $group, string $name, string $label, string $g
 }
 
 /**
- * Tab field (editor grouping only).
+ * Tab field. On options pages and products it is a normal tab; in atmocare_page_blocks() it starts a new section block.
  *
  * @param string $group Group slug.
  * @param string $name  Unique tab slug.
- * @param string $label Tab label.
+ * @param string $label Tab label (block title in the editor).
+ * @param string $part  Page sections only: template part that prints the section.
+ * @param array  $args  Page sections only: extra arguments for the template part.
  */
-function atmocare_f_tab( string $group, string $name, string $label ): array {
-	return atmocare_f( $group, 'tab', "tab_{$name}", $label, array( 'placement' => 'top' ) );
+function atmocare_f_tab( string $group, string $name, string $label, string $part = '', array $args = array() ): array {
+	return atmocare_f( $group, 'tab', "tab_{$name}", $label, array( 'placement' => 'top', 'atmocare_part' => $part, 'atmocare_args' => $args ) );
 }
 
 /**
@@ -120,6 +122,28 @@ function atmocare_f_link( string $group, string $name, string $label ): array {
 }
 
 /**
+ * Note with a link to Shared Sections, for sections whose content is the same on every page.
+ *
+ * @param string $group   Group slug.
+ * @param string $section Section slug.
+ */
+function atmocare_f_shared_help( string $group, string $section ): array {
+	return atmocare_f(
+		$group,
+		'message',
+		"{$section}_help",
+		__( 'Where to edit the content', 'atmocare' ),
+		array(
+			'message' => sprintf(
+				/* translators: %s: link to the Shared Sections screen */
+				__( 'This content is shared by several pages and edited once: %s', 'atmocare' ),
+				'<a href="' . esc_url( admin_url( 'admin.php?page=atmocare-shared' ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'Theme Settings > Shared Sections', 'atmocare' ) . '</a>'
+			),
+		)
+	);
+}
+
+/**
  * Closing call-to-action band (background photo, heading, up to two buttons), used at the end of several pages.
  *
  * @param string $group Group slug.
@@ -127,7 +151,7 @@ function atmocare_f_link( string $group, string $name, string $label ): array {
 function atmocare_f_cta( string $group ): array {
 	return array_merge(
 		array(
-			atmocare_f_tab( $group, 'cta', __( 'Closing banner', 'atmocare' ) ),
+			atmocare_f_tab( $group, 'cta', __( 'Closing banner', 'atmocare' ), 'template-parts/sections/cta' ),
 			atmocare_f_visible( $group, 'cta', __( 'closing banner', 'atmocare' ) ),
 			atmocare_f_image( $group, 'cta_image', __( 'Background photo', 'atmocare' ), __( 'Recommended 2560 × 680 px (about 4:1), minimum 1600 px wide. JPEG or WebP under 300 KB. A dark overlay sits on the left; keep the subject on the right. Phones crop the sides.', 'atmocare' ) ),
 		),
@@ -159,6 +183,15 @@ add_action(
 					'page_title'  => __( 'Shared Sections', 'atmocare' ),
 					'menu_title'  => __( 'Shared Sections', 'atmocare' ),
 					'menu_slug'   => 'atmocare-shared',
+					'parent_slug' => 'atmocare-settings',
+					'capability'  => 'edit_theme_options',
+				)
+			);
+			acf_add_options_sub_page(
+				array(
+					'page_title'  => __( 'Footer', 'atmocare' ),
+					'menu_title'  => __( 'Footer', 'atmocare' ),
+					'menu_slug'   => 'atmocare-footer',
 					'parent_slug' => 'atmocare-settings',
 					'capability'  => 'edit_theme_options',
 				)

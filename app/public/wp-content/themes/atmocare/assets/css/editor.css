@@ -11,3 +11,5 @@
 .atmocare-preview .hero + .hero { margin-top: .5rem; }
 .atmocare-preview .hero__inner { min-height: 24rem; padding-block: 3.5rem 2.5rem; }
 .atmocare-preview__slide { position: absolute; top: 0; right: 0; z-index: 20; margin: 0; padding: .35rem .75rem; background: #16141A; color: #fff; font-size: .8125rem; line-height: 1.4; }
+/* Hidden messages stay hidden, whatever display the editor gives paragraphs. */
+.atmocare-preview [hidden] { display: none !important; }

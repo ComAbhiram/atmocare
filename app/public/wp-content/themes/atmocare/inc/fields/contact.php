@@ -7,7 +7,26 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$g = 'contact';
+$g      = 'contact';
+$labels = array(
+	'name'         => __( 'Name field', 'atmocare' ),
+	'name_err'     => __( 'Name: error message', 'atmocare' ),
+	'email'        => __( 'Email field', 'atmocare' ),
+	'email_err'    => __( 'Email: error message', 'atmocare' ),
+	'phone'        => __( 'Phone field', 'atmocare' ),
+	'phone_err'    => __( 'Phone: error message', 'atmocare' ),
+	'location'     => __( 'Location field', 'atmocare' ),
+	'location_err' => __( 'Location: error message', 'atmocare' ),
+	'comments'     => __( 'Message field', 'atmocare' ),
+	'code'         => __( 'Security code field', 'atmocare' ),
+	'code_err'     => __( 'Security code: error message', 'atmocare' ),
+	'submit'       => __( 'Send button', 'atmocare' ),
+	'invalid'      => __( 'Message under the form when a field is wrong', 'atmocare' ),
+);
+$texts  = array();
+foreach ( atmocare_contact_texts() as $key => $default ) {
+	$texts[] = atmocare_f( $g, 'text', "form_text_{$key}", $labels[ $key ], array( 'placeholder' => $default ) );
+}
 atmocare_page_blocks(
 	array( 'key' => 'group_atmo_contact', 'location' => array( array( array( 'param' => 'page_template', 'operator' => '==', 'value' => 'page-templates/contact.php' ) ) ) ),
 	array_merge(
@@ -54,8 +73,10 @@ atmocare_page_blocks(
 		),
 		atmocare_f_heading( $g, 'form', true ),
 		array(
-			atmocare_f( $g, 'email', 'form_recipient', __( 'Send enquiries to', 'atmocare' ), array( 'instructions' => __( 'Enquiries are also saved under Enquiries in the admin menu. Empty = the site administration email (Settings > General).', 'atmocare' ) ) ),
+			atmocare_f( $g, 'email', 'form_recipient', __( 'Send enquiries to', 'atmocare' ), array( 'instructions' => __( 'Enquiries are also saved under Enquiries in the admin menu. Empty = the account in Theme Settings > Email sending (SMTP), or the site administration email while SMTP is not set.', 'atmocare' ) ) ),
 			atmocare_f( $g, 'text', 'form_success', __( 'Message after sending', 'atmocare' ), array( 'default_value' => __( 'Thank you. Your enquiry has been received and our team will be in touch shortly.', 'atmocare' ) ) ),
+			atmocare_f( $g, 'message', 'form_texts_help', __( 'Field texts', 'atmocare' ), array( 'message' => __( 'Empty = the grey text. Which fields exist, their order and which are required are fixed, because the server checks the same fields.', 'atmocare' ) ) ),
+			...$texts,
 			atmocare_f( $g, 'text', 'form_failure', __( 'Message when sending fails', 'atmocare' ), array( 'default_value' => __( 'Sorry, your enquiry couldn’t be sent. Please try again, or email us directly.', 'atmocare' ) ) ),
 		)
 	)

@@ -34,7 +34,7 @@ acf_add_local_field_group(
 			atmocare_f( $g, 'text', 'smtp_host', __( 'SMTP host', 'atmocare' ) ),
 			atmocare_f( $g, 'number', 'smtp_port', __( 'Port', 'atmocare' ), array( 'default_value' => 587 ) ),
 			atmocare_f( $g, 'select', 'smtp_secure', __( 'Encryption', 'atmocare' ), array( 'choices' => array( 'tls' => 'TLS (port 587)', 'ssl' => 'SSL (port 465)', '' => __( 'None', 'atmocare' ) ), 'default_value' => 'tls' ) ),
-			atmocare_f( $g, 'text', 'smtp_user', __( 'Username', 'atmocare' ) ),
+			atmocare_f( $g, 'text', 'smtp_user', __( 'Username', 'atmocare' ), array( 'instructions' => __( 'New order, stock and enquiry notifications are sent to this address too, unless another recipient is set in WooCommerce > Settings > Emails, WooCommerce > Settings > Products > Inventory, or the enquiry form on the Contact page.', 'atmocare' ) ) ),
 			atmocare_f( $g, 'password', 'smtp_pass', __( 'Password / app password', 'atmocare' ), array( 'instructions' => __( 'Stored in the database, never in the theme files.', 'atmocare' ) ) ),
 			atmocare_f( $g, 'email', 'mail_from_email', __( 'From email', 'atmocare' ), array( 'instructions' => __( 'Must be an address the mail server may send as (for Gmail: the username or one of its aliases). Empty = the username.', 'atmocare' ) ) ),
 			atmocare_f( $g, 'text', 'mail_from_name', __( 'From name', 'atmocare' ), array( 'default_value' => 'Atmocare' ) ),

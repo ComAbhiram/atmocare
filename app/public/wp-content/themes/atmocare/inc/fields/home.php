@@ -58,7 +58,7 @@ atmocare_page_blocks(
 					'layout'       => 'block',
 					'max'          => 6,
 					'button_label' => __( 'Add card', 'atmocare' ),
-					'instructions' => __( 'Three cards fill one row on desktop; phones swipe through them.', 'atmocare' ),
+					'instructions' => __( 'Three cards fill one row on desktop; phones swipe through them. The photo, title and text are written for this page only: they do not change when the category is edited under Products > Categories.', 'atmocare' ),
 					'sub_fields'   => array(
 						atmocare_f_image( 'home_cards', 'image', __( 'Photo', 'atmocare' ), __( 'Recommended 1600 × 1200 px (4:3), minimum 1000 px wide. JPEG or WebP under 250 KB. The card is tall and crops the sides; keep the subject in the middle. The title sits on the lower left.', 'atmocare' ), array( 'required' => 1 ) ),
 						atmocare_f( 'home_cards', 'text', 'title', __( 'Title', 'atmocare' ), array( 'required' => 1 ) ),
@@ -116,10 +116,10 @@ atmocare_page_blocks(
 					'layout'       => 'table',
 					'max'          => 12,
 					'button_label' => __( 'Add product', 'atmocare' ),
-					'instructions' => __( 'Each card shows a lifestyle photo instead of the product photo. Unpublished products are skipped; the section hides when none is left.', 'atmocare' ),
+					'instructions' => __( 'Name, price and photo come from the product in WooCommerce. Unpublished products are skipped; the section hides when none is left.', 'atmocare' ),
 					'sub_fields'   => array(
 						atmocare_f( 'home_feat', 'post_object', 'product', __( 'Product', 'atmocare' ), array( 'post_type' => array( 'product' ), 'return_format' => 'id', 'required' => 1 ) ),
-						atmocare_f_image( 'home_feat', 'image', __( 'Lifestyle photo', 'atmocare' ), __( 'Recommended 1080 × 1160 px (about 14:15 portrait). JPEG or WebP under 200 KB. Empty = the product photo.', 'atmocare' ) ),
+						atmocare_f_image( 'home_feat', 'image', __( 'Replacement photo (optional)', 'atmocare' ), __( 'Recommended 1080 × 1160 px (about 14:15 portrait). JPEG or WebP under 200 KB. Leave empty to use the product photo from WooCommerce; a photo here replaces it on this page and must show the same product.', 'atmocare' ) ),
 					),
 				)
 			),

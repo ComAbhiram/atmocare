@@ -143,7 +143,14 @@ function atmocare_render_section_block( array $block, $content = '', $is_preview
 		$queue = array( wp_scripts()->queue, wp_styles()->queue, $GLOBALS['post'] ?? null );
 		ob_start();
 		get_template_part( $section['part'], null, $section['args'] + array( 'post_id' => $block['id'], 'page_id' => (int) $post_id, 'preview' => true ) );
-		$html = trim( (string) ob_get_clean() );
+		// SCF drops attributes without a value from previews, so "hidden" gets one; otherwise hidden messages would show.
+		$tags = new WP_HTML_Tag_Processor( trim( (string) ob_get_clean() ) );
+		while ( $tags->next_tag() ) {
+			if ( true === $tags->get_attribute( 'hidden' ) ) {
+				$tags->set_attribute( 'hidden', 'hidden' );
+			}
+		}
+		$html = $tags->get_updated_html();
 		[ wp_scripts()->queue, wp_styles()->queue, $GLOBALS['post'] ] = $queue;
 	}
 	echo '<div class="atmocare-preview"><p class="atmocare-preview__bar">' . esc_html( $section['title'] ) . '</p>';
@@ -203,10 +210,51 @@ add_filter(
 	3
 );
 
+/**
+ * Note above the editor for pages that show WooCommerce data: what is edited elsewhere, with links to it.
+ *
+ * @param int $post_id Page being edited.
+ * @return array{text: string, links: array}|array{} Empty for other pages.
+ */
+function atmocare_editor_note( int $post_id ): array {
+	if ( $post_id <= 0 || ! function_exists( 'wc_get_page_id' ) ) {
+		return array();
+	}
+	$links = array(
+		'products'   => array( __( 'Products', 'atmocare' ), 'edit.php?post_type=product' ),
+		'categories' => array( __( 'Product categories', 'atmocare' ), 'edit-tags.php?taxonomy=product_cat&post_type=product' ),
+		'filters'    => array( __( 'Attributes (filters)', 'atmocare' ), 'edit.php?post_type=product&page=product_attributes' ),
+		'orders'     => array( __( 'Orders', 'atmocare' ), 'admin.php?page=wc-orders' ),
+		'shipping'   => array( __( 'Shipping', 'atmocare' ), 'admin.php?page=wc-settings&tab=shipping' ),
+		'payments'   => array( __( 'Payments', 'atmocare' ), 'admin.php?page=wc-settings&tab=checkout' ),
+		'accounts'   => array( __( 'Account and privacy settings', 'atmocare' ), 'admin.php?page=wc-settings&tab=account' ),
+		'coupons'    => array( __( 'Coupons', 'atmocare' ), 'edit.php?post_type=shop_coupon' ),
+		'view'       => array( __( 'View the page', 'atmocare' ), '' ),
+	);
+	$notes = array(
+		(int) get_option( 'page_on_front' ) => array( __( 'Product names, prices and photos on this page come from WooCommerce. Category pages are edited under Products > Categories.', 'atmocare' ), array( 'products', 'categories' ) ),
+		wc_get_page_id( 'shop' )            => array( __( 'This page stores only the banner. The product grid comes from WooCommerce, and its filters from the categories and attributes.', 'atmocare' ), array( 'products', 'categories', 'filters' ) ),
+		wc_get_page_id( 'cart' )            => array( __( 'WooCommerce fills this page with the visitor’s cart, so it cannot be previewed here. Keep the shortcode block.', 'atmocare' ), array( 'view', 'coupons', 'shipping' ) ),
+		wc_get_page_id( 'checkout' )        => array( __( 'WooCommerce fills this page with the checkout, so it cannot be previewed here. Keep the shortcode block.', 'atmocare' ), array( 'payments', 'shipping', 'accounts', 'orders' ) ),
+		wc_get_page_id( 'myaccount' )       => array( __( 'WooCommerce fills this page with the customer’s account, so it cannot be previewed here. Keep the shortcode block.', 'atmocare' ), array( 'view', 'accounts', 'orders' ) ),
+	);
+	if ( ! isset( $notes[ $post_id ] ) ) {
+		return array();
+	}
+	return array(
+		'text'  => $notes[ $post_id ][0],
+		'links' => array_map( static fn( $k ) => array( 'label' => $links[ $k ][0], 'url' => $links[ $k ][1] ? admin_url( $links[ $k ][1] ) : get_permalink( $post_id ) ), $notes[ $post_id ][1] ),
+	);
+}
+
 add_action(
 	'enqueue_block_editor_assets',
 	static function () {
-		wp_enqueue_script( 'atmocare-editor-blocks', get_theme_file_uri( 'assets/js/editor-blocks.js' ), array( 'acf-input', 'wp-data', 'wp-dom-ready', 'wp-element', 'wp-hooks', 'wp-preferences' ), atmocare_asset_version( 'assets/js/editor-blocks.js' ), true );
+		wp_enqueue_script( 'atmocare-editor-blocks', get_theme_file_uri( 'assets/js/editor-blocks.js' ), array( 'acf-input', 'wp-core-data', 'wp-data', 'wp-dom-ready', 'wp-editor', 'wp-element', 'wp-hooks', 'wp-notices', 'wp-preferences' ), atmocare_asset_version( 'assets/js/editor-blocks.js' ), true );
+		$note = atmocare_editor_note( (int) get_the_ID() );
+		if ( $note ) {
+			wp_add_inline_script( 'atmocare-editor-blocks', 'window.atmocareEditorNote = ' . wp_json_encode( $note ) . ';', 'before' );
+		}
 		// The settings sidebar is 280px wide by default, too narrow for photos, links and slides. The open, add and remove
 		// icons of repeater rows are always visible there, not only on hover.
 		wp_add_inline_style( 'wp-edit-post', '@media (min-width: 782px) { .interface-complementary-area { width: clamp(320px, 34vw, 520px); } } .interface-complementary-area .acf-repeater .acf-row-handle .acf-icon:not(.show-on-shift) { display: block; }' );

@@ -62,7 +62,7 @@ atmocare_page_blocks(
 				'profile_figures',
 				__( 'Figures', 'atmocare' ),
 				array(
-					'layout'       => 'table',
+					'layout'       => 'block',
 					'max'          => 3,
 					'button_label' => __( 'Add figure', 'atmocare' ),
 					'sub_fields'   => array(

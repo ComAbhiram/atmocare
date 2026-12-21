@@ -112,6 +112,27 @@ function atmocare_contact_message( string $key, int $page_id ): string {
 }
 
 /**
+ * Editable form texts and their built-in wording, which is used while a field on the Contact page is empty.
+ */
+function atmocare_contact_texts(): array {
+	return array(
+		'name'         => __( 'Contact Name', 'atmocare' ),
+		'name_err'     => __( 'Please enter your name.', 'atmocare' ),
+		'email'        => __( 'Email ID', 'atmocare' ),
+		'email_err'    => __( 'Please enter a valid email address.', 'atmocare' ),
+		'phone'        => __( 'Phone', 'atmocare' ),
+		'phone_err'    => __( 'Please enter a phone number (digits only).', 'atmocare' ),
+		'location'     => __( 'Location', 'atmocare' ),
+		'location_err' => __( 'Please enter your location.', 'atmocare' ),
+		'comments'     => __( 'Message / Requirement', 'atmocare' ),
+		'code'         => __( 'Enter the Code', 'atmocare' ),
+		'code_err'     => __( 'The code doesn’t match. Please try again.', 'atmocare' ),
+		'submit'       => __( 'Submit', 'atmocare' ),
+		'invalid'      => __( 'Please check the highlighted fields.', 'atmocare' ),
+	);
+}
+
+/**
  * Signed form-start token: "time.signature". Lets the handler reject forms sent in under 3 seconds.
  */
 function atmocare_contact_token(): string {
@@ -218,12 +239,16 @@ function atmocare_contact_submit(): void {
 	}
 
 	// Recipient comes only from the page settings (trusted), never from the request.
-	$to   = is_email( (string) atmocare_field( 'form_recipient', $page_id ) ) ?: get_option( 'admin_email' );
-	$rows = '';
-	foreach ( array( __( 'Name', 'atmocare' ) => $data['name'], __( 'Email', 'atmocare' ) => $data['email'], __( 'Phone', 'atmocare' ) => $data['phone'], __( 'Location', 'atmocare' ) => $data['location'], __( 'Message / requirement', 'atmocare' ) => '' !== $data['comments'] ? $data['comments'] : '-' ) as $label => $value ) {
-		$rows .= '<tr><td valign="top" style="padding:12px 16px 12px 0; border-bottom:1px solid #E7E2EA; color:#6E6875; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; white-space:nowrap;">' . esc_html( $label ) . '</td><td style="padding:12px 0; border-bottom:1px solid #E7E2EA; font-size:15px; line-height:22px;">' . nl2br( esc_html( $value ) ) . '</td></tr>';
-	}
-	$table = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' . $rows . '</table>';
+	$to   = is_email( (string) atmocare_field( 'form_recipient', $page_id ) ) ?: atmocare_notify_email();
+	$table = atmocare_email_rows(
+		array(
+			__( 'Name', 'atmocare' )                  => $data['name'],
+			__( 'Email', 'atmocare' )                 => $data['email'],
+			__( 'Phone', 'atmocare' )                 => $data['phone'],
+			__( 'Location', 'atmocare' )              => $data['location'],
+			__( 'Message / requirement', 'atmocare' ) => '' !== $data['comments'] ? $data['comments'] : '-',
+		)
+	);
 	$html  = array( 'Content-Type: text/html; charset=UTF-8' );
 	$sent  = wp_mail(
 		$to,

@@ -1,6 +1,6 @@
 <?php
 /**
- * Blog page: article cards of the main query with pagination ("Load More" enhances it). The editor preview lists the newest articles.
+ * Blog page: article cards of the main query with pagination ("Load More" enhances it). The editor preview runs its own query for the first page.
  *
  * Args: post_id (field source).
  *
@@ -13,7 +13,7 @@ $atmocare_pid = $args['post_id'] ?? get_queried_object_id();
 if ( ! atmocare_is_visible( 'articles_visible', $atmocare_pid ) ) {
 	return;
 }
-$atmocare_query = empty( $args['preview'] ) ? $GLOBALS['wp_query'] : new WP_Query( array( 'post_type' => 'post', 'post_status' => 'publish', 'posts_per_page' => 3 ) );
+$atmocare_query = empty( $args['preview'] ) ? $GLOBALS['wp_query'] : new WP_Query( array( 'post_type' => 'post', 'post_status' => 'publish' ) );
 ?>
 <section class="section" id="articles" aria-labelledby="articles-title">
 	<div class="container">
@@ -23,7 +23,7 @@ $atmocare_query = empty( $args['preview'] ) ? $GLOBALS['wp_query'] : new WP_Quer
 				<p class="split-heading__text" data-blog-status aria-live="polite">
 					<?php
 					$atmocare_total = (int) $atmocare_query->found_posts;
-					$atmocare_shown = min( $atmocare_total, (int) get_query_var( 'posts_per_page' ) * max( 1, (int) get_query_var( 'paged' ) ) );
+					$atmocare_shown = min( $atmocare_total, (int) $atmocare_query->get( 'posts_per_page' ) * max( 1, (int) get_query_var( 'paged' ) ) );
 					/* translators: 1: articles shown so far, 2: total articles */
 					echo esc_html( sprintf( __( 'Showing %1$d of %2$d articles', 'atmocare' ), $atmocare_shown, $atmocare_total ) );
 					?>

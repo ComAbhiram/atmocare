@@ -63,3 +63,51 @@ add_filter(
 	20,
 	2
 );
+
+/**
+ * Stock notifications (backorder, low stock, out of stock): WooCommerce sends these as one line of plain text, outside
+ * its email templates, so they get the shared layout here.
+ *
+ * @param string     $id      backorder, low_stock or no_stock.
+ * @param string     $message WooCommerce's own sentence.
+ * @param WC_Product $product Product.
+ * @param array      $args    Backorder details: quantity, order_id.
+ */
+function atmocare_stock_email( string $id, string $message, WC_Product $product, array $args = array() ): string {
+	$texts = array(
+		'backorder' => array( __( 'Backorder', 'atmocare' ), __( 'A product was backordered.', 'atmocare' ), 'info', 'brand' ),
+		'low_stock' => array( __( 'Low Stock', 'atmocare' ), __( 'A product is running low.', 'atmocare' ), 'info', 'brand' ),
+		'no_stock'  => array( __( 'Out of Stock', 'atmocare' ), __( 'A product is out of stock.', 'atmocare' ), 'cross', 'muted' ),
+	);
+	$t     = $texts[ $id ];
+	$order = empty( $args['order_id'] ) ? false : wc_get_order( $args['order_id'] );
+	$rows  = array(
+		__( 'Product', 'atmocare' )          => $product->get_name(),
+		__( 'SKU', 'atmocare' )              => $product->get_sku(),
+		__( 'Order', 'atmocare' )            => $order ? '#' . $order->get_order_number() : '',
+		__( 'Customer', 'atmocare' )         => $order ? $order->get_formatted_billing_full_name() : '',
+		__( 'Quantity ordered', 'atmocare' ) => $order ? (string) $args['quantity'] : '',
+		__( 'Stock now', 'atmocare' )        => (string) $product->get_stock_quantity(),
+	);
+	$button = $order
+		? array( 'label' => __( 'View order', 'atmocare' ), 'url' => $order->get_edit_order_url() )
+		: array( 'label' => __( 'View product', 'atmocare' ), 'url' => admin_url( 'post.php?action=edit&post=' . ( $product->get_parent_id() ?: $product->get_id() ) ) );
+	return atmocare_email(
+		$t[0],
+		$message,
+		array(
+			array( 'hero', array( 'eyebrow' => $t[0], 'title' => $t[1], 'text' => esc_html( $message ), 'icon' => $t[2], 'tone' => $t[3] ) ),
+			array( 'text', atmocare_email_rows( array_filter( $rows, 'strlen' ) ) ),
+			array( 'button', $button ),
+		)
+	);
+}
+add_filter( 'woocommerce_email_content_backorder', static fn( $message, $args ) => atmocare_stock_email( 'backorder', (string) $message, $args['product'], $args ), 20, 2 );
+add_filter( 'woocommerce_email_content_low_stock', static fn( $message, $product ) => atmocare_stock_email( 'low_stock', (string) $message, $product ), 20, 2 );
+add_filter( 'woocommerce_email_content_no_stock', static fn( $message, $product ) => atmocare_stock_email( 'no_stock', (string) $message, $product ), 20, 2 );
+add_filter(
+	'woocommerce_email_headers',
+	static fn( $headers, $id ) => in_array( $id, array( 'backorder', 'low_stock', 'no_stock' ), true ) ? 'Content-Type: text/html; charset=UTF-8' : $headers,
+	20,
+	2
+);

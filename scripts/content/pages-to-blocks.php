@@ -1,7 +1,7 @@
 <?php
 /**
  * Turn plain-HTML page content (policies: headings, paragraphs, lists) into native blocks, so the block editor does not
- * show it as one "Classic" block. Content that already has blocks, or any other tag at the top level, is left alone.
+ * show it as one "Classic" block. Existing blocks are kept as they are; a page with any other tag at the top level is left alone.
  * Run: bash scripts/wp.sh eval-file scripts/content/pages-to-blocks.php        (dry run)
  *      bash scripts/wp.sh eval-file scripts/content/pages-to-blocks.php write
  */
@@ -49,10 +49,12 @@ $convert = static function ( string $html ): ?string {
 $words = static fn( string $html ): string => preg_replace( '/\s+/u', '', html_entity_decode( wp_strip_all_tags( $html ), ENT_QUOTES, 'UTF-8' ) );
 
 foreach ( get_posts( array( 'post_type' => 'page', 'post_status' => 'any', 'numberposts' => -1 ) ) as $p ) {
-	if ( '' === trim( $p->post_content ) || has_blocks( $p->post_content ) ) {
-		continue;
+	$parts = array_filter( parse_blocks( $p->post_content ), static fn( $b ) => $b['blockName'] || '' !== trim( $b['innerHTML'] ) );
+	if ( ! array_filter( $parts, static fn( $b ) => ! $b['blockName'] ) ) {
+		continue; // Empty, or blocks only.
 	}
-	$new = $convert( $p->post_content );
+	$parts = array_map( static fn( $b ) => $b['blockName'] ? serialize_block( $b ) : $convert( $b['innerHTML'] ), $parts );
+	$new   = in_array( null, $parts, true ) ? null : implode( "\n\n", $parts );
 	if ( null === $new || $words( $new ) !== $words( $p->post_content ) ) {
 		WP_CLI::warning( "#{$p->ID} {$p->post_name}: left as it is (other markup)." );
 		continue;

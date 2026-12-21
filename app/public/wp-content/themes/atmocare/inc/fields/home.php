@@ -9,12 +9,12 @@ defined( 'ABSPATH' ) || exit;
 
 $g = 'home';
 
-atmocare_page_blocks(
-	array( 'key' => 'group_atmo_home', 'location' => array( array( array( 'param' => 'page_type', 'operator' => '==', 'value' => 'front_page' ) ) ) ),
+atmocare_page_fields(
+	array( 'key' => 'group_atmo_home', 'title' => __( 'Home page sections', 'atmocare' ), 'location' => array( array( array( 'param' => 'page_type', 'operator' => '==', 'value' => 'front_page' ) ) ) ),
 	array_merge(
 		// Hero.
 		array(
-			atmocare_f_tab( $g, 'hero', __( 'Hero banner slides', 'atmocare' ), 'template-parts/sections/hero' ),
+			atmocare_f_tab( $g, 'hero', __( 'Hero banner slides', 'atmocare' ) ),
 			atmocare_f_visible( $g, 'hero', __( 'hero', 'atmocare' ) ),
 			atmocare_f(
 				$g,
@@ -23,28 +23,27 @@ atmocare_page_blocks(
 				__( 'Slides', 'atmocare' ),
 				array(
 					'layout'       => 'block',
-					'collapsed'    => 'field_atmo_home_hero_title',
 					'min'          => 1,
 					'max'          => 10,
 					'button_label' => __( 'Add slide', 'atmocare' ),
 					'instructions' => __( 'Every slide has its own photo, heading, text and buttons. Drag to change the order. One slide shows still; two or more change automatically.', 'atmocare' ),
 					'sub_fields'   => array(
-						atmocare_f( 'home_hero', 'text', 'title', __( 'Heading', 'atmocare' ), array( 'required' => 1 ) ),
-						atmocare_f( 'home_hero', 'text', 'eyebrow', __( 'Small label above the heading', 'atmocare' ), array( 'instructions' => __( 'Optional. Empty hides it.', 'atmocare' ) ) ),
+						atmocare_f( 'home_hero', 'text', 'title', __( 'Heading', 'atmocare' ), array( 'required' => 1, 'wrapper' => array( 'width' => 50 ) ) ),
+						atmocare_f( 'home_hero', 'text', 'eyebrow', __( 'Small label above the heading', 'atmocare' ), array( 'wrapper' => array( 'width' => 50 ), 'instructions' => __( 'Optional. Empty hides it.', 'atmocare' ) ) ),
 						atmocare_f( 'home_hero', 'textarea', 'text', __( 'Subtitle', 'atmocare' ), array( 'rows' => 2, 'new_lines' => '', 'instructions' => __( 'Optional. One or two short sentences.', 'atmocare' ) ) ),
-						atmocare_f_link( 'home_hero', 'button_primary', __( 'Main button', 'atmocare' ) ),
-						atmocare_f_link( 'home_hero', 'button_secondary', __( 'Second button', 'atmocare' ) ),
-						atmocare_f_image( 'home_hero', 'image', __( 'Desktop photo', 'atmocare' ), __( 'Recommended 2560 × 1176 px (about 2.2:1), minimum 1920 px wide. JPEG or WebP under 400 KB. The heading sits over the left 45%, darkened; keep the subject on the right.', 'atmocare' ), array( 'required' => 1 ) ),
-						atmocare_f_image( 'home_hero', 'image_mobile', __( 'Mobile photo (optional)', 'atmocare' ), __( 'Recommended 828 × 1104 px (3:4 portrait). JPEG or WebP under 200 KB. Shown on screens up to 768 px wide; the text sits over the lower half. Empty = the desktop photo is cropped instead.', 'atmocare' ) ),
-						atmocare_f( 'home_hero', 'text', 'label', __( 'Short slide name', 'atmocare' ), array( 'instructions' => __( 'Shown in the "Up next" button and read by screen readers, e.g. "Scent Diffusers". Empty = the heading.', 'atmocare' ) ) ),
-						atmocare_f( 'home_hero', 'text', 'focus', __( 'Focal point', 'atmocare' ), array( 'placeholder' => '70% 60%', 'instructions' => __( 'Optional. Horizontal and vertical position kept in view when the photo is cropped, e.g. 70% 60%.', 'atmocare' ) ) ),
+						array( 'wrapper' => array( 'width' => 50 ) ) + atmocare_f_link( 'home_hero', 'button_primary', __( 'Main button', 'atmocare' ) ),
+						array( 'wrapper' => array( 'width' => 50 ) ) + atmocare_f_link( 'home_hero', 'button_secondary', __( 'Second button', 'atmocare' ) ),
+						atmocare_f_image( 'home_hero', 'image', __( 'Desktop photo', 'atmocare' ), __( 'Recommended 2560 × 1176 px (about 2.2:1), minimum 1920 px wide. JPEG or WebP under 400 KB. The heading sits over the left 45%, darkened; keep the subject on the right.', 'atmocare' ), array( 'required' => 1, 'wrapper' => array( 'width' => 50 ) ) ),
+						atmocare_f_image( 'home_hero', 'image_mobile', __( 'Mobile photo (optional)', 'atmocare' ), __( 'Recommended 828 × 1104 px (3:4 portrait). JPEG or WebP under 200 KB. Shown on screens up to 768 px wide; the text sits over the lower half. Empty = the desktop photo is cropped instead.', 'atmocare' ), array( 'wrapper' => array( 'width' => 50 ) ) ),
+						atmocare_f( 'home_hero', 'text', 'label', __( 'Short slide name', 'atmocare' ), array( 'wrapper' => array( 'width' => 50 ), 'instructions' => __( 'Shown in the "Up next" button and read by screen readers, e.g. "Scent Diffusers". Empty = the heading.', 'atmocare' ) ) ),
+						atmocare_f( 'home_hero', 'text', 'focus', __( 'Focal point', 'atmocare' ), array( 'wrapper' => array( 'width' => 50 ), 'placeholder' => '70% 60%', 'instructions' => __( 'Optional. Horizontal and vertical position kept in view when the photo is cropped, e.g. 70% 60%.', 'atmocare' ) ) ),
 					),
 				)
 			),
 		),
 		// Our products (category cards).
 		array(
-			atmocare_f_tab( $g, 'products', __( 'Our Products', 'atmocare' ), 'template-parts/sections/cat-cards' ),
+			atmocare_f_tab( $g, 'products', __( 'Our Products', 'atmocare' ) ),
 			atmocare_f_visible( $g, 'products', __( 'Our Products', 'atmocare' ) ),
 		),
 		atmocare_f_heading( $g, 'products', true ),
@@ -70,7 +69,7 @@ atmocare_page_blocks(
 		),
 		// Best sellers.
 		array(
-			atmocare_f_tab( $g, 'best', __( 'Best Sellers', 'atmocare' ), 'template-parts/sections/best-sellers' ),
+			atmocare_f_tab( $g, 'best', __( 'Best Sellers', 'atmocare' ) ),
 			atmocare_f_visible( $g, 'best', __( 'Best Sellers', 'atmocare' ) ),
 		),
 		atmocare_f_heading( $g, 'best' ),
@@ -91,7 +90,7 @@ atmocare_page_blocks(
 		),
 		// Promotional banner.
 		array(
-			atmocare_f_tab( $g, 'promo', __( 'Offer banner', 'atmocare' ), 'template-parts/sections/promo' ),
+			atmocare_f_tab( $g, 'promo', __( 'Offer banner', 'atmocare' ) ),
 			atmocare_f_visible( $g, 'promo', __( 'offer banner', 'atmocare' ) ),
 			atmocare_f_image( $g, 'promo_image', __( 'Photo', 'atmocare' ), __( 'Recommended 2560 × 936 px (about 2.7:1), minimum 1600 px wide. JPEG or WebP under 350 KB. The text sits over the left half on a dark fade; keep the subject on the right.', 'atmocare' ) ),
 			atmocare_f( $g, 'text', 'promo_title', __( 'Heading', 'atmocare' ) ),
@@ -101,7 +100,7 @@ atmocare_page_blocks(
 		),
 		// Featured products (lifestyle cards).
 		array(
-			atmocare_f_tab( $g, 'featured', __( 'Featured', 'atmocare' ), 'template-parts/sections/featured' ),
+			atmocare_f_tab( $g, 'featured', __( 'Featured', 'atmocare' ) ),
 			atmocare_f_visible( $g, 'featured', __( 'Featured', 'atmocare' ) ),
 		),
 		atmocare_f_heading( $g, 'featured' ),
@@ -126,7 +125,7 @@ atmocare_page_blocks(
 		),
 		// About.
 		array(
-			atmocare_f_tab( $g, 'about', __( 'About', 'atmocare' ), 'template-parts/sections/about-video' ),
+			atmocare_f_tab( $g, 'about', __( 'About', 'atmocare' ) ),
 			atmocare_f_visible( $g, 'about', __( 'About', 'atmocare' ) ),
 		),
 		atmocare_f_heading( $g, 'about' ),
@@ -144,7 +143,7 @@ atmocare_page_blocks(
 		),
 		// Why choose.
 		array(
-			atmocare_f_tab( $g, 'why', __( 'Why Choose', 'atmocare' ), 'template-parts/sections/why' ),
+			atmocare_f_tab( $g, 'why', __( 'Why Choose', 'atmocare' ) ),
 			atmocare_f_visible( $g, 'why', __( 'Why Choose', 'atmocare' ) ),
 		),
 		atmocare_f_heading( $g, 'why', true ),
@@ -186,7 +185,7 @@ atmocare_page_blocks(
 		),
 		// Recipients (sector marquee).
 		array(
-			atmocare_f_tab( $g, 'recipients', __( 'Recipients', 'atmocare' ), 'template-parts/sections/recipients' ),
+			atmocare_f_tab( $g, 'recipients', __( 'Recipients', 'atmocare' ) ),
 			atmocare_f_visible( $g, 'recipients', __( 'Recipients', 'atmocare' ) ),
 			atmocare_f( $g, 'text', 'recipients_title', __( 'Heading', 'atmocare' ), array( 'wrapper' => array( 'width' => 60 ) ) ),
 			atmocare_f( $g, 'text', 'recipients_highlight', __( 'Highlighted word at the end of the heading', 'atmocare' ), array( 'wrapper' => array( 'width' => 40 ) ) ),
@@ -229,16 +228,16 @@ atmocare_page_blocks(
 		),
 		// Testimonials and clients: the page only switches them on or off; their content is shared.
 		array(
-			atmocare_f_tab( $g, 'testimonials', __( 'Testimonials', 'atmocare' ), 'template-parts/sections/testimonials' ),
+			atmocare_f_tab( $g, 'testimonials', __( 'Testimonials', 'atmocare' ) ),
 			atmocare_f_visible( $g, 'testimonials', __( 'Testimonials', 'atmocare' ) ),
 			atmocare_f_shared_help( $g, 'testimonials' ),
-			atmocare_f_tab( $g, 'clients', __( 'Clients', 'atmocare' ), 'template-parts/sections/clients' ),
+			atmocare_f_tab( $g, 'clients', __( 'Clients', 'atmocare' ) ),
 			atmocare_f_visible( $g, 'clients', __( 'Clients', 'atmocare' ) ),
 			atmocare_f_shared_help( $g, 'clients' ),
 		),
 		// Blog.
 		array(
-			atmocare_f_tab( $g, 'blog', __( 'Articles', 'atmocare' ), 'template-parts/sections/stories' ),
+			atmocare_f_tab( $g, 'blog', __( 'Articles', 'atmocare' ) ),
 			atmocare_f_visible( $g, 'blog', __( 'Articles', 'atmocare' ) ),
 		),
 		atmocare_f_heading( $g, 'blog' ),

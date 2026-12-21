@@ -38,11 +38,11 @@ $list = function ( string $name, string $label ) use ( $g ): array {
 	);
 };
 
-atmocare_page_blocks(
-	array( 'key' => 'group_atmo_about', 'location' => array( array( array( 'param' => 'page_template', 'operator' => '==', 'value' => 'page-templates/about.php' ) ) ) ),
+atmocare_page_fields(
+	array( 'key' => 'group_atmo_about', 'title' => __( 'About page sections', 'atmocare' ), 'location' => array( array( array( 'param' => 'page_template', 'operator' => '==', 'value' => 'page-templates/about.php' ) ) ) ),
 	array_merge(
 		array(
-			atmocare_f_tab( $g, 'profile', __( 'Who We Are', 'atmocare' ), 'template-parts/sections/about-profile' ),
+			atmocare_f_tab( $g, 'profile', __( 'Who We Are', 'atmocare' ) ),
 			atmocare_f_visible( $g, 'profile', __( 'Who We Are', 'atmocare' ) ),
 		),
 		atmocare_f_heading( $g, 'profile' ),
@@ -76,14 +76,14 @@ atmocare_page_blocks(
 			atmocare_f( $g, 'file', 'profile_video', __( 'Video clip', 'atmocare' ), array( 'return_format' => 'id', 'mime_types' => 'mp4,webm', 'instructions' => __( 'Optional. MP4 (H.264), square or 4:5, under 8 MB. Loops silently in the box; a click plays it large with sound. Empty hides the clip.', 'atmocare' ) ) ),
 			atmocare_f_image( $g, 'profile_video_poster', __( 'Video poster', 'atmocare' ), __( 'Recommended 800 × 800 px. JPEG or WebP under 120 KB. Shown before the video loads.', 'atmocare' ) ),
 			atmocare_f( $g, 'text', 'profile_video_label', __( 'Video description (for screen readers)', 'atmocare' ) ),
-			atmocare_f_tab( $g, 'aroma', __( 'Aroma Solutions', 'atmocare' ), 'template-parts/sections/about-aroma' ),
+			atmocare_f_tab( $g, 'aroma', __( 'Aroma Solutions', 'atmocare' ) ),
 			atmocare_f_visible( $g, 'aroma', __( 'Aroma Solutions', 'atmocare' ) ),
 		),
 		atmocare_f_heading( $g, 'aroma' ),
 		array(
 			atmocare_f( $g, 'textarea', 'aroma_body', __( 'Text', 'atmocare' ), array( 'rows' => 6, 'new_lines' => 'wpautop' ) ),
 			atmocare_f_image( $g, 'aroma_image', __( 'Photo', 'atmocare' ), __( 'Recommended 1246 × 1258 px (about 1:1). JPEG or WebP under 250 KB. Set its alt text in the Media Library.', 'atmocare' ) ),
-			atmocare_f_tab( $g, 'values', __( 'Vision, Mission & Values', 'atmocare' ), 'template-parts/sections/about-values' ),
+			atmocare_f_tab( $g, 'values', __( 'Vision, Mission & Values', 'atmocare' ) ),
 			atmocare_f_visible( $g, 'values', __( 'Vision, Mission & Values', 'atmocare' ) ),
 		),
 		atmocare_f_heading( $g, 'values' ),

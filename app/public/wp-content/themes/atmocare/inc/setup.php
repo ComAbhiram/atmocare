@@ -17,10 +17,6 @@ add_action(
 		add_theme_support( 'responsive-embeds' );
 		add_theme_support( 'woocommerce' );
 
-		// Block editor: section previews (inc/page-blocks.php) use the site's own styles.
-		add_theme_support( 'editor-styles' );
-		add_editor_style( array( 'assets/css/style.css', 'assets/css/wordpress.css', 'assets/css/editor.css' ) );
-
 		register_nav_menus(
 			array(
 				'utility' => __( 'Header — company links (top row)', 'atmocare' ),

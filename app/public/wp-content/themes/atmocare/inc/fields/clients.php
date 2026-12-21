@@ -9,11 +9,11 @@
 defined( 'ABSPATH' ) || exit;
 
 $g = 'clients';
-atmocare_page_blocks(
-	array( 'key' => 'group_atmo_clients', 'location' => array( array( array( 'param' => 'page_template', 'operator' => '==', 'value' => 'page-templates/clients.php' ) ) ) ),
+atmocare_page_fields(
+	array( 'key' => 'group_atmo_clients', 'title' => __( 'Clients page sections', 'atmocare' ), 'location' => array( array( array( 'param' => 'page_template', 'operator' => '==', 'value' => 'page-templates/clients.php' ) ) ) ),
 	array_merge(
 		array(
-			atmocare_f_tab( $g, 'wall', __( 'Client logos', 'atmocare' ), 'template-parts/sections/client-wall' ),
+			atmocare_f_tab( $g, 'wall', __( 'Client logos', 'atmocare' ) ),
 			atmocare_f_visible( $g, 'wall', __( 'client logos', 'atmocare' ) ),
 		),
 		atmocare_f_heading( $g, 'wall', true ),
@@ -48,7 +48,7 @@ atmocare_page_blocks(
 					),
 				)
 			),
-			atmocare_f_tab( $g, 'testi', __( 'Testimonials', 'atmocare' ), 'template-parts/sections/testimonials', array( 'quotes_only' => true ) ),
+			atmocare_f_tab( $g, 'testi', __( 'Testimonials', 'atmocare' ) ),
 			atmocare_f_visible( $g, 'testimonials', __( 'testimonials', 'atmocare' ) ),
 			atmocare_f_shared_help( $g, 'testimonials' ),
 		),

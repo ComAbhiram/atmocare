@@ -2,8 +2,6 @@
 /**
  * Home hero: one or more slides, each with its photo (desktop + optional mobile via <picture>), heading, text and buttons.
  *
- * The editor preview shows every slide, one under the other.
- *
  * @package Atmocare
  */
 
@@ -28,22 +26,14 @@ foreach ( $atmocare_slides as $atmocare_i => $atmocare_slide ) {
 	$atmocare_copy[ $atmocare_i ]['title']   = $atmocare_copy[ $atmocare_i ]['title'] ?: get_bloginfo( 'name' );
 	$atmocare_copy[ $atmocare_i ]['buttons'] = array( $atmocare_slide['button_primary'] ?? '', $atmocare_slide['button_secondary'] ?? '' );
 }
-$atmocare_preview = ! empty( $args['preview'] );
-if ( ! $atmocare_preview && 1 === count( array_unique( $atmocare_copy, SORT_REGULAR ) ) ) {
+if ( 1 === count( array_unique( $atmocare_copy, SORT_REGULAR ) ) ) {
 	$atmocare_copy = array_slice( $atmocare_copy, 0, 1 ); // Same words on every slide: they stay still while the photos change.
 }
-
-foreach ( $atmocare_preview ? array_keys( $atmocare_slides ) : array( null ) as $atmocare_only ) :
-	$atmocare_photos = null === $atmocare_only ? $atmocare_slides : array( $atmocare_slides[ $atmocare_only ] );
-	$atmocare_texts  = null === $atmocare_only ? $atmocare_copy : array( $atmocare_copy[ $atmocare_only ] );
-	?>
+?>
 <section class="hero" aria-labelledby="hero-title">
-	<?php if ( $atmocare_preview ) : ?>
-		<p class="atmocare-preview__slide"><?php echo esc_html( sprintf( /* translators: 1: slide number, 2: number of slides */ __( 'Slide %1$d of %2$d', 'atmocare' ), $atmocare_only + 1, count( $atmocare_slides ) ) ); ?></p>
-	<?php endif; ?>
 	<div class="hero__media">
 		<?php
-		foreach ( $atmocare_photos as $atmocare_i => $atmocare_slide ) :
+		foreach ( $atmocare_slides as $atmocare_i => $atmocare_slide ) :
 			$atmocare_desktop = atmocare_image_id( $atmocare_slide['image'] );
 			$atmocare_mobile  = atmocare_image_id( $atmocare_slide['image_mobile'] ?? 0 );
 			$atmocare_focus   = preg_match( '/^\d{1,3}% \d{1,3}%$/', trim( (string) ( $atmocare_slide['focus'] ?? '' ) ) ) ? trim( $atmocare_slide['focus'] ) : '';
@@ -70,8 +60,8 @@ foreach ( $atmocare_preview ? array_keys( $atmocare_slides ) : array( null ) as 
 	</div>
 
 	<div class="container hero__inner">
-		<?php echo count( $atmocare_texts ) > 1 ? '<div class="hero__contents">' : ''; ?>
-		<?php foreach ( $atmocare_texts as $atmocare_i => $atmocare_text ) : ?>
+		<?php echo count( $atmocare_copy ) > 1 ? '<div class="hero__contents">' : ''; ?>
+		<?php foreach ( $atmocare_copy as $atmocare_i => $atmocare_text ) : ?>
 			<?php $atmocare_first = 0 === $atmocare_i; ?>
 			<div class="hero__content<?php echo $atmocare_first ? ' is-active' : ''; ?>"<?php echo $atmocare_first ? '' : ' inert'; ?>>
 				<?php if ( $atmocare_text['eyebrow'] ) : ?>
@@ -93,8 +83,6 @@ foreach ( $atmocare_preview ? array_keys( $atmocare_slides ) : array( null ) as 
 				</div>
 			</div>
 		<?php endforeach; ?>
-		<?php echo count( $atmocare_texts ) > 1 ? '</div>' : ''; ?>
+		<?php echo count( $atmocare_copy ) > 1 ? '</div>' : ''; ?>
 	</div>
 </section>
-	<?php
-endforeach;

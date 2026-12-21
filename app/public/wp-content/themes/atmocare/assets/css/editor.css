@@ -1,15 +1,13 @@
-/* Block editor only: section previews (inc/page-blocks.php). Loaded after style.css and wordpress.css. */
-.atmocare-preview { position: relative; min-height: 3rem; }
-.atmocare-preview__bar { position: absolute; top: 0; left: 0; z-index: 20; margin: 0; padding: .35rem .75rem; background: #16141A; color: #fff; font-size: .8125rem; line-height: 1.4; }
-.atmocare-preview__empty { margin: 0; padding: 3rem 1.5rem 1.5rem; background: #f4f2f7; color: #16141A; font-size: 1rem; }
-/* A click selects the section for editing instead of following links, playing videos or typing in the form. */
-.atmocare-preview :is(a, button, input, textarea, iframe, video) { pointer-events: none; }
-/* Sections fill the canvas like on the site; the page title keeps a readable width. */
-.wp-block[data-type^="acf/"] { max-width: none; margin-block: 0 .5rem; }
-.atmocare-preview .coverflow__track, .atmocare-preview .testi-reel__track { max-height: 26rem; }
-/* Hero: every slide is listed, lower than on the site so all of them fit. */
-.atmocare-preview .hero + .hero { margin-top: .5rem; }
-.atmocare-preview .hero__inner { min-height: 24rem; padding-block: 3.5rem 2.5rem; }
-.atmocare-preview__slide { position: absolute; top: 0; right: 0; z-index: 20; margin: 0; padding: .35rem .75rem; background: #16141A; color: #fff; font-size: .8125rem; line-height: 1.4; }
-/* Hidden messages stay hidden, whatever display the editor gives paragraphs. */
-.atmocare-preview [hidden] { display: none !important; }
+/* Page editor (inc/page-fields.php). */
+
+/* Pages made of sections: the fields take the place of the empty text canvas. */
+.atmocare-edit-fields :is(.editor-visual-editor, .editor-text-editor, .edit-post-meta-boxes-main__presenter) { display: none; }
+.atmocare-edit-fields .edit-post-meta-boxes-main { flex: 1; height: auto !important; min-height: 0; filter: none; }
+.atmocare-edit-fields .edit-post-meta-boxes-main__liner { display: block; flex: 1; padding: 1rem; background: #f0f0f1; }
+.atmocare-edit-fields .edit-post-layout__metaboxes .postbox { margin-bottom: 1rem; border: 1px solid #c3c4c7; }
+
+/* Policy pages: the text above, the fields below. */
+.atmocare-edit-text .edit-post-meta-boxes-main { flex-shrink: 0; max-height: 50%; }
+
+/* Repeater rows: the add and remove icons are always visible, not only on hover. */
+.edit-post-layout__metaboxes .acf-repeater .acf-row-handle .acf-icon:not(.show-on-shift) { display: block; }

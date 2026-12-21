@@ -16,14 +16,14 @@ $walk  = function ( array $fields, string $where ) use ( &$walk, &$keys ) {
 	}
 };
 $files = glob( get_theme_file_path( 'inc/fields/*.php' ) );
-/** Stand-in for atmocare_page_blocks(): page sections as one field group. */
-function atmocare_check_page_blocks( array $page, array $fields ): array {
+/** Stand-in for atmocare_page_fields(): page sections as one field group. */
+function atmocare_check_page_fields( array $page, array $fields ): array {
 	return array( 'key' => $page['key'], 'fields' => $fields );
 }
-// Re-read the definitions without registering them: capture each group passed to acf_add_local_field_group() or atmocare_page_blocks().
+// Re-read the definitions without registering them: capture each group passed to acf_add_local_field_group() or atmocare_page_fields().
 $src = '';
 foreach ( $files as $file ) {
-	$src .= preg_replace( '/^<\?php/', '', str_replace( array( 'acf_add_local_field_group(', 'atmocare_page_blocks(' ), array( '$GLOBALS[\'atmo_groups\'][] = (', '$GLOBALS[\'atmo_groups\'][] = \\atmocare_check_page_blocks(' ), file_get_contents( $file ) ) );
+	$src .= preg_replace( '/^<\?php/', '', str_replace( array( 'acf_add_local_field_group(', 'atmocare_page_fields(' ), array( '$GLOBALS[\'atmo_groups\'][] = (', '$GLOBALS[\'atmo_groups\'][] = \\atmocare_check_page_fields(' ), file_get_contents( $file ) ) );
 }
 $GLOBALS['atmo_groups'] = array();
 eval( 'namespace AtmoCheck; ' . str_replace( 'defined( \'ABSPATH\' ) || exit;', '', $src ) ); // phpcs:ignore Squiz.PHP.Eval

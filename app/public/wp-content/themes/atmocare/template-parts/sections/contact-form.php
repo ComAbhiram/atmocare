@@ -10,7 +10,7 @@
 defined( 'ABSPATH' ) || exit;
 
 $atmocare_pid  = $args['post_id'] ?? get_queried_object_id();
-$atmocare_page = (int) ( $args['page_id'] ?? $atmocare_pid ); // The page itself, when post_id is an editor block.
+$atmocare_page = (int) $atmocare_pid;
 $atmocare_t    = array();
 foreach ( atmocare_contact_texts() as $atmocare_key => $atmocare_default ) {
 	$atmocare_t[ $atmocare_key ] = atmocare_text( "form_text_{$atmocare_key}", $atmocare_pid ) ?: $atmocare_default;

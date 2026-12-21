@@ -80,16 +80,10 @@ function atmocare_f_image( string $group, string $name, string $label, string $g
 }
 
 /**
- * Tab field. On options pages and products it is a normal tab; in atmocare_page_blocks() it starts a new section block.
- *
- * @param string $group Group slug.
- * @param string $name  Unique tab slug.
- * @param string $label Tab label (block title in the editor).
- * @param string $part  Page sections only: template part that prints the section.
- * @param array  $args  Page sections only: extra arguments for the template part.
+ * Tab field: starts a section of a page, options screen or product.
  */
-function atmocare_f_tab( string $group, string $name, string $label, string $part = '', array $args = array() ): array {
-	return atmocare_f( $group, 'tab', "tab_{$name}", $label, array( 'placement' => 'top', 'atmocare_part' => $part, 'atmocare_args' => $args ) );
+function atmocare_f_tab( string $group, string $name, string $label ): array {
+	return atmocare_f( $group, 'tab', "tab_{$name}", $label, array( 'placement' => 'top' ) );
 }
 
 /**
@@ -151,7 +145,7 @@ function atmocare_f_shared_help( string $group, string $section ): array {
 function atmocare_f_cta( string $group ): array {
 	return array_merge(
 		array(
-			atmocare_f_tab( $group, 'cta', __( 'Closing banner', 'atmocare' ), 'template-parts/sections/cta' ),
+			atmocare_f_tab( $group, 'cta', __( 'Closing banner', 'atmocare' ) ),
 			atmocare_f_visible( $group, 'cta', __( 'closing banner', 'atmocare' ) ),
 			atmocare_f_image( $group, 'cta_image', __( 'Background photo', 'atmocare' ), __( 'Recommended 2560 × 680 px (about 4:1), minimum 1600 px wide. JPEG or WebP under 300 KB. A dark overlay sits on the left; keep the subject on the right. Phones crop the sides.', 'atmocare' ) ),
 		),

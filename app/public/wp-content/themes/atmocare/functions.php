@@ -12,7 +12,7 @@ define( 'ATMOCARE_VERSION', '1.0.0' );
 require get_theme_file_path( 'inc/helpers.php' );
 require get_theme_file_path( 'inc/setup.php' );
 require get_theme_file_path( 'inc/enqueue.php' );
-require get_theme_file_path( 'inc/page-blocks.php' );
+require get_theme_file_path( 'inc/page-fields.php' );
 require get_theme_file_path( 'inc/scf.php' );
 require get_theme_file_path( 'inc/menus.php' );
 require get_theme_file_path( 'inc/contact-form.php' );

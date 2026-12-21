@@ -27,11 +27,11 @@ $texts  = array();
 foreach ( atmocare_contact_texts() as $key => $default ) {
 	$texts[] = atmocare_f( $g, 'text', "form_text_{$key}", $labels[ $key ], array( 'placeholder' => $default ) );
 }
-atmocare_page_blocks(
-	array( 'key' => 'group_atmo_contact', 'location' => array( array( array( 'param' => 'page_template', 'operator' => '==', 'value' => 'page-templates/contact.php' ) ) ) ),
+atmocare_page_fields(
+	array( 'key' => 'group_atmo_contact', 'title' => __( 'Contact page sections', 'atmocare' ), 'location' => array( array( array( 'param' => 'page_template', 'operator' => '==', 'value' => 'page-templates/contact.php' ) ) ) ),
 	array_merge(
 		array(
-			atmocare_f_tab( $g, 'info', __( 'Contact details', 'atmocare' ), 'template-parts/sections/contact-info' ),
+			atmocare_f_tab( $g, 'info', __( 'Contact details', 'atmocare' ) ),
 			atmocare_f_visible( $g, 'info', __( 'contact details', 'atmocare' ) ),
 		),
 		atmocare_f_heading( $g, 'info' ),
@@ -67,7 +67,7 @@ atmocare_page_blocks(
 					),
 				)
 			),
-			atmocare_f_tab( $g, 'form', __( 'Enquiry form', 'atmocare' ), 'template-parts/sections/contact-form' ),
+			atmocare_f_tab( $g, 'form', __( 'Enquiry form', 'atmocare' ) ),
 			atmocare_f_visible( $g, 'form', __( 'enquiry form', 'atmocare' ) ),
 			atmocare_f_image( $g, 'form_image', __( 'Photo beside the form', 'atmocare' ), __( 'Recommended 863 × 823 px (about 1:1). JPEG or WebP under 150 KB. Hidden on phones.', 'atmocare' ) ),
 		),

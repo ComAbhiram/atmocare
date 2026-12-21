@@ -16,8 +16,8 @@ if ( function_exists( 'wc_get_page_id' ) && wc_get_page_id( 'shop' ) > 0 ) {
 	$atmocare_banner_pages[] = array( array( 'param' => 'page', 'operator' => '==', 'value' => (string) wc_get_page_id( 'shop' ) ) );
 }
 
-atmocare_page_blocks(
-	array( 'key' => 'group_atmo_page_banner', 'order' => 0, 'section' => atmocare_f_tab( 'banner', 'banner', __( 'Page banner', 'atmocare' ), 'template-parts/sections/page-hero' ), 'location' => $atmocare_banner_pages ),
+atmocare_page_fields(
+	array( 'key' => 'group_atmo_page_banner', 'title' => __( 'Page banner', 'atmocare' ), 'order' => 0, 'location' => $atmocare_banner_pages ),
 	array(
 		atmocare_f_visible( 'banner', 'banner', __( 'page banner', 'atmocare' ) ),
 		atmocare_f_image( 'banner', 'banner_image', __( 'Banner photo', 'atmocare' ), __( 'Recommended 2560 × 646 px (about 4:1), minimum 1920 px wide. JPEG or WebP under 300 KB. The title sits on the left over a dark fade; phones crop the sides, so keep the subject in the centre-right.', 'atmocare' ) ),
@@ -27,10 +27,10 @@ atmocare_page_blocks(
 );
 
 $g = 'blogpage';
-atmocare_page_blocks(
-	array( 'key' => 'group_atmo_blog_page', 'location' => array( array( array( 'param' => 'page_type', 'operator' => '==', 'value' => 'posts_page' ) ) ) ),
+atmocare_page_fields(
+	array( 'key' => 'group_atmo_blog_page', 'title' => __( 'Blog page sections', 'atmocare' ), 'location' => array( array( array( 'param' => 'page_type', 'operator' => '==', 'value' => 'posts_page' ) ) ) ),
 	array_merge(
-		array( atmocare_f_tab( $g, 'list', __( 'Listing', 'atmocare' ), 'template-parts/sections/blog-listing' ), atmocare_f_visible( $g, 'articles', __( 'article list', 'atmocare' ) ) ),
+		array( atmocare_f_tab( $g, 'list', __( 'Listing', 'atmocare' ) ), atmocare_f_visible( $g, 'articles', __( 'article list', 'atmocare' ) ) ),
 		atmocare_f_heading( $g, 'articles' ),
 		array(
 			atmocare_f( $g, 'text', 'more_label', __( 'Load more button text', 'atmocare' ) ),

@@ -9,17 +9,17 @@
 defined( 'ABSPATH' ) || exit;
 
 $g = 'sc';
-atmocare_page_blocks(
-	array( 'key' => 'group_atmo_scent_contracting', 'location' => array( array( array( 'param' => 'page_template', 'operator' => '==', 'value' => 'page-templates/scent-contracting.php' ) ) ) ),
+atmocare_page_fields(
+	array( 'key' => 'group_atmo_scent_contracting', 'title' => __( 'Page sections', 'atmocare' ), 'location' => array( array( array( 'param' => 'page_template', 'operator' => '==', 'value' => 'page-templates/scent-contracting.php' ) ) ) ),
 	array_merge(
 		array(
-			atmocare_f_tab( $g, 'intro', __( 'Introduction', 'atmocare' ), 'template-parts/sections/sc-intro' ),
+			atmocare_f_tab( $g, 'intro', __( 'Introduction', 'atmocare' ) ),
 			atmocare_f_visible( $g, 'intro', __( 'introduction', 'atmocare' ) ),
 			atmocare_f_image( $g, 'intro_image', __( 'Photo', 'atmocare' ), __( 'Recommended 752 × 575 px (about 4:3). JPEG or WebP under 150 KB.', 'atmocare' ) ),
 		),
 		atmocare_f_heading( $g, 'intro', true ),
 		array(
-			atmocare_f_tab( $g, 'projects', __( 'Projects', 'atmocare' ), 'template-parts/sections/sc-projects' ),
+			atmocare_f_tab( $g, 'projects', __( 'Projects', 'atmocare' ) ),
 			atmocare_f_visible( $g, 'projects', __( 'projects', 'atmocare' ) ),
 		),
 		atmocare_f_heading( $g, 'projects', true ),
@@ -55,15 +55,15 @@ $icons = array(
 	'i-sf-quality'  => __( 'Quality', 'atmocare' ),
 	'i-sf-cost'     => __( 'Cost', 'atmocare' ),
 );
-atmocare_page_blocks(
-	array( 'key' => 'group_atmo_project', 'location' => array( array( array( 'param' => 'page_template', 'operator' => '==', 'value' => 'page-templates/scent-project.php' ) ) ) ),
+atmocare_page_fields(
+	array( 'key' => 'group_atmo_project', 'title' => __( 'Page sections', 'atmocare' ), 'location' => array( array( array( 'param' => 'page_template', 'operator' => '==', 'value' => 'page-templates/scent-project.php' ) ) ) ),
 	array(
-		atmocare_f_tab( $g, 'intro', __( 'Introduction', 'atmocare' ), 'template-parts/sections/project-intro' ),
+		atmocare_f_tab( $g, 'intro', __( 'Introduction', 'atmocare' ) ),
 		atmocare_f_visible( $g, 'proj_intro', __( 'introduction', 'atmocare' ) ),
 		atmocare_f_image( $g, 'proj_image', __( 'Photo', 'atmocare' ), __( 'Recommended 780 × 525 px (about 3:2). JPEG or WebP under 150 KB.', 'atmocare' ) ),
 		atmocare_f( $g, 'text', 'proj_title', __( 'Heading', 'atmocare' ) ),
 		atmocare_f( $g, 'textarea', 'proj_text', __( 'Text', 'atmocare' ), array( 'rows' => 4, 'new_lines' => '' ) ),
-		atmocare_f_tab( $g, 'features', __( 'Service features', 'atmocare' ), 'template-parts/sections/project-features' ),
+		atmocare_f_tab( $g, 'features', __( 'Service features', 'atmocare' ) ),
 		atmocare_f_visible( $g, 'proj_features', __( 'features', 'atmocare' ) ),
 		atmocare_f( $g, 'text', 'features_title', __( 'Heading', 'atmocare' ) ),
 		atmocare_f(
@@ -84,7 +84,7 @@ atmocare_page_blocks(
 				),
 			)
 		),
-		atmocare_f_tab( $g, 'cta', __( 'Buttons', 'atmocare' ), 'template-parts/sections/project-buttons' ),
+		atmocare_f_tab( $g, 'cta', __( 'Buttons', 'atmocare' ) ),
 		atmocare_f_visible( $g, 'proj_buttons', __( 'buttons', 'atmocare' ) ),
 		atmocare_f_link( $g, 'proj_enquiry', __( 'Enquiry button (WhatsApp icon)', 'atmocare' ) ),
 		atmocare_f_link( $g, 'proj_call', __( 'Call button (phone icon)', 'atmocare' ) ),

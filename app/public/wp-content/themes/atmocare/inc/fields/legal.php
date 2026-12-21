@@ -9,8 +9,8 @@
 defined( 'ABSPATH' ) || exit;
 
 $g = 'legal';
-atmocare_page_blocks(
-	array( 'key' => 'group_atmo_legal', 'section' => atmocare_f_tab( $g, 'intro', __( 'Policy heading', 'atmocare' ), 'template-parts/sections/legal-hero' ), 'location' => array( array( array( 'param' => 'page_template', 'operator' => '==', 'value' => 'page-templates/legal.php' ) ) ) ),
+atmocare_page_fields(
+	array( 'key' => 'group_atmo_legal', 'title' => __( 'Policy page', 'atmocare' ), 'location' => array( array( array( 'param' => 'page_template', 'operator' => '==', 'value' => 'page-templates/legal.php' ) ) ) ),
 	array(
 		atmocare_f_visible( $g, 'legal_intro', __( 'policy heading', 'atmocare' ) ),
 		atmocare_f(

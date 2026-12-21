@@ -1,6 +1,6 @@
 <?php
 /**
- * Blog page: article cards of the main query with pagination ("Load More" enhances it). The editor preview runs its own query for the first page.
+ * Blog page: article cards of the main query with pagination ("Load More" enhances it).
  *
  * Args: post_id (field source).
  *
@@ -13,7 +13,7 @@ $atmocare_pid = $args['post_id'] ?? get_queried_object_id();
 if ( ! atmocare_is_visible( 'articles_visible', $atmocare_pid ) ) {
 	return;
 }
-$atmocare_query = empty( $args['preview'] ) ? $GLOBALS['wp_query'] : new WP_Query( array( 'post_type' => 'post', 'post_status' => 'publish' ) );
+$atmocare_query = $GLOBALS['wp_query'];
 ?>
 <section class="section" id="articles" aria-labelledby="articles-title">
 	<div class="container">

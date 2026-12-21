@@ -5,6 +5,12 @@ $atmocare_state = atmocare_shop_state();
 $atmocare_groups = atmocare_shop_groups();
 $atmocare_rendered = array();
 $atmocare_categories = get_terms( array( 'taxonomy' => 'product_cat', 'hide_empty' => true, 'parent' => 0, 'orderby' => 'menu_order' ) );
+// A category page lists only its own category and filters; the breadcrumb and main menu lead back to the whole shop.
+$atmocare_current = is_product_category() ? get_queried_object() : null;
+if ( $atmocare_current instanceof WP_Term ) {
+	$atmocare_parents = get_ancestors( $atmocare_current->term_id, 'product_cat', 'taxonomy' );
+	$atmocare_categories = array( $atmocare_parents ? get_term( end( $atmocare_parents ), 'product_cat' ) : $atmocare_current );
+}
 $atmocare_ceiling = atmocare_shop_price_ceiling();
 $atmocare_min = null !== $atmocare_state['min_price'] ? (float) $atmocare_state['min_price'] : 0;
 $atmocare_max = null !== $atmocare_state['max_price'] ? (float) $atmocare_state['max_price'] : $atmocare_ceiling;
@@ -22,7 +28,7 @@ wp_parse_str( (string) wp_parse_url( atmocare_shop_base_url(), PHP_URL_QUERY ), 
 		<?php endforeach; ?>
 		<a class="shop-filters__reset" href="<?php echo esc_url( atmocare_shop_base_url() ); ?>" data-filter-clear><?php esc_html_e( 'Clear filters', 'atmocare' ); ?></a>
 		<details class="filter-section" open>
-			<summary class="filter-section__head"><?php esc_html_e( 'Categories', 'atmocare' ); ?><?php echo atmocare_icon( 'i-chevron', 'filter-acc__chev' ); ?></summary>
+			<summary class="filter-section__head"><?php $atmocare_current ? esc_html_e( 'Category', 'atmocare' ) : esc_html_e( 'Categories', 'atmocare' ); ?><?php echo atmocare_icon( 'i-chevron', 'filter-acc__chev' ); ?></summary>
 			<div class="filter-section__body">
 				<?php if ( ! is_wp_error( $atmocare_categories ) ) : ?>
 					<?php foreach ( $atmocare_categories as $atmocare_category ) : ?>
@@ -32,7 +38,7 @@ wp_parse_str( (string) wp_parse_url( atmocare_shop_base_url(), PHP_URL_QUERY ), 
 						if ( is_wp_error( $atmocare_link ) ) {
 							continue;
 						}
-						$atmocare_open = is_product_category( $atmocare_category->term_id );
+						$atmocare_open = (bool) $atmocare_current;
 						foreach ( array_keys( $atmocare_branch ) as $atmocare_name ) {
 							$atmocare_open = $atmocare_open || ! empty( $atmocare_state[ $atmocare_name ] );
 						}
@@ -41,7 +47,9 @@ wp_parse_str( (string) wp_parse_url( atmocare_shop_base_url(), PHP_URL_QUERY ), 
 							<details class="filter-acc" data-branch="<?php echo esc_attr( $atmocare_category->slug ); ?>" <?php echo $atmocare_open ? 'open' : ''; ?>>
 								<summary class="filter-acc__head"><?php echo esc_html( $atmocare_category->name ); ?><?php echo atmocare_icon( 'i-chevron', 'filter-acc__chev' ); ?></summary>
 								<div class="filter-acc__body">
-									<a class="shop-category-link" href="<?php echo esc_url( $atmocare_link ); ?>"><?php echo esc_html( sprintf( __( 'View all %s', 'atmocare' ), $atmocare_category->name ) ); ?></a>
+									<?php if ( ! is_product_category( $atmocare_category->term_id ) ) : ?>
+										<a class="shop-category-link" href="<?php echo esc_url( $atmocare_link ); ?>"><?php echo esc_html( sprintf( __( 'View all %s', 'atmocare' ), $atmocare_category->name ) ); ?></a>
+									<?php endif; ?>
 									<?php foreach ( $atmocare_branch as $atmocare_name => $atmocare_group ) : ?>
 										<?php get_template_part( 'template-parts/shop/filter-group', null, array( 'name' => $atmocare_name, 'group' => $atmocare_group ) ); ?>
 										<?php $atmocare_rendered[] = $atmocare_name; ?>
@@ -54,7 +62,7 @@ wp_parse_str( (string) wp_parse_url( atmocare_shop_base_url(), PHP_URL_QUERY ), 
 					<?php endforeach; ?>
 				<?php endif; ?>
 				<?php // Never lose an attribute group when its category is empty, renamed or removed. ?>
-				<?php foreach ( array_diff( array_keys( $atmocare_groups ), $atmocare_rendered ) as $atmocare_name ) : ?>
+				<?php foreach ( $atmocare_current ? array() : array_diff( array_keys( $atmocare_groups ), $atmocare_rendered ) as $atmocare_name ) : ?>
 					<?php get_template_part( 'template-parts/shop/filter-group', null, array( 'name' => $atmocare_name, 'group' => $atmocare_groups[ $atmocare_name ] ) ); ?>
 				<?php endforeach; ?>
 			</div>

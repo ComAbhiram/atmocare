@@ -33,11 +33,11 @@ A pending decision pauses only the module that depends on it. Everything else co
 | Home "Best Sellers" and "Featured" | Show the approved HTML picks (owner decision 2026-12-17) | Change in Home page fields when wanted |
 | 43 products had no spreadsheet price | Published at a placeholder price of AED 1, flagged `_atmocare_placeholder_price` (owner decision 2026-12-17). LAUNCH GATE: replace every placeholder price | Supply real prices |
 | Drafts kept: Armani and Reed Diffusers (spreadsheet rows matched to the HTML pages Armani Opulenza and Reed Diffuser by similar name only), Bloom and Splendor (priced, but no product images) | Draft | Confirm the two name matches; supply images |
-| Landline differs: contact page +971 4 591 7113, footer +971 4 256 52 44 (both from the approved HTML) | Each kept as in its page | Confirm the correct landline |
+| Two landlines: contact page +971 4 591 7113, header and footer +971 4 256 52 44 (both from the approved HTML) | Each kept as in its page | None: owner confirmed on 2026-12-21 that both numbers work |
 | Contact form recipient | Provisional: info@atmocare.com (Contact page > Enquiry form > Send enquiries to) | Client to confirm the enquiry inbox before launch |
 | SMTP for site email | Not configured; locally all mail is caught by Local's Mailpit (http://localhost:10205), nothing leaves the machine | Before launch: approved SMTP provider, From address on the client domain, SPF/DKIM/DMARC check (Forms standard, Sections 10-13, 21) |
 | Enquiry retention | Enquiries are saved privately in the admin (Enquiries) with their email delivery state | Client to set how long enquiries are kept (privacy policy) |
-| Scent Contracting card "Hotel Reception, Downtown Dubai" | Links to the Corporate Scent Contracting page, as in the approved HTML (both cards open project-detail.html) | Supply its own project content, or remove the card |
+| Scent Contracting sub service "Hotel Reception, Downtown Dubai" | Own page since 2026-12-21, with content copied from the Corporate page (owner approved) | Supply its own text and photos |
 | "Save N%" figure | Calculated from regular and sale prices, rounded down (e.g. 28.65% shows as 28%) | None; kept as default |
 
 ## Decided 2026-12-18

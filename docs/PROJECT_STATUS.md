@@ -42,14 +42,34 @@ Development by Claude in Economy mode. Development complete. Launch is blocked b
 - 2026-12-18 Hardening: visitors get the 404 page for the REST API (only the Store API cart and the theme search route stay public; staff who can edit posts keep the full API), `?author=N` and author archives, and (via `deploy/htaccess-security.conf` on Apache) readme.html, license.txt, wp-config-sample.php, xmlrpc.php, wp-links-opml.php, wp-admin/install.php. REST/oEmbed/RSD discovery links removed, XML-RPC off. Check: `BASE=<staging url> bash scripts/tests/hardening.sh` (the file checks fail on Local, which runs nginx). Application Passwords cannot reach the API (allow them in `inc/security.php` if an integration needs it).
 - 2026-12-18 Live search suggestions use the theme route `/wp-json/atmocare/v1/search?q=` (same WordPress search as the results page: name, description; ranked name > slug/category > description). The Store API only matched titles, so "oil" and "diffuser" gave no suggestions.
 
+- 2026-12-21 Products and orders only through WooCommerce; attributes use the Variation Swatches plugin (woo-variation-swatches 2.7.0). Hero slides each have their own title, subtitle, photo and buttons; footer is edited in Theme Settings > Footer; every section can be hidden (aacacbb).
+- 2026-12-21 Page editing: SCF fields in the main area, one group per page with sections listed on the left (`inc/page-fields.php`, `inc/fields/`). It replaced the section-preview blocks, which the owner rejected (cb2be50). Policies keep the block text editor. The page banner is the first section and the page title sits above the fields (afa1a38).
+- 2026-12-21 Email: shop, enquiry and stock notifications go to the SMTP account set in Theme Settings, else the admin email (`atmocare_notify_email()`); back-order, low-stock and no-stock mails are branded (93b1982, a74d556).
+- 2026-12-21 Shop: banner text and page title edits show (f4b5622); a category page lists only its own category and filters in the side menu (646b285).
+- 2026-12-21 Services (`inc/services.php`): dashboard menu for pages with the "Service" template and their child pages ("Sub service" template); still normal pages, no custom post type. Header shows a single service as a plain link and a "Services" dropdown from the second published main service; sub services never count. Check: `bash scripts/wp.sh eval-file scripts/tests/services-menu.php` (afa1a38, 08b5568).
+- 2026-12-21 "Hotel Reception, Downtown Dubai" published as a sub service with text and photos copied from the Corporate page (owner approved). The card's page picker now ships its list with the form, after "The results could not be loaded" on staging; the cause was not reproduced (925f18e).
+- 2026-12-21 Hygiene Solutions and Industrial Products removed as offers from pages, footer and Yoast texts; address changed to Office No. 3, Al Raeesi Complex, Street 3 B, Umm Ramool, Dubai; Contact map centred on the Atmocare Google listing (`scripts/content/scent-only-and-address.php`, f273efd). All 93 public staging pages checked. Four ordinary uses of the words stay (refund policy, three blog posts).
+- 2026-12-21 Staging: test products "Test atributes" and "New product" moved to Trash and category "New category" deleted. Database backups in `~/atmocare-backups` (`before-address`, `before-hotel`, `before-test-removal`).
+
+- 2026-12-21 Shop: side-menu category links on the Best Sellers, Sale and New lists keep that filter, and categories without matching products are left out. Bestseller comes from the product Badge field, Sale from the sale price.
+
 ## In progress
 - Re-run Lighthouse on staging after 970b399 + the hardening commit (WebP sizes regenerated on staging 320/321, cache cleared). Previous staging run: mobile perf 74-94, desktop 71-97, accessibility 95-100.
 
 ## Pending
+- Hotel Reception page: replace the copied Corporate text and photos when the client supplies them (Services > Hotel Reception, Downtown Dubai).
+- The four policy pages are still provisional. The design preview site (`uidesigns.intersmarthosting.in`) was not changed and probably still has the old wording and address.
+- Offered, not requested: make the "Shop All" heading above the products editable. `scripts/tests/commerce-security.sh` has 7 outdated checks to update. The host should enable PHP-FPM/OPcache for a faster dashboard.
+- Local and staging content now differ (the owner edits on staging).
 - Performance 100 on mobile depends on the host: WordPress needs 2-4 s to start there; only the page cache avoids it. Production hosting choice matters (say so to the owner).
 - reCAPTCHA keys (at launch). Rotate the Gmail app password after the owner confirms email (it was shared in chat).
 - Product copy: client approval; 6 products have no information (Car Mist, Fabric Spray, Mistral Pro, Perfumes, Spark, Spark Pro).
 - Open owner decisions and launch gates: `docs/PENDING_DECISIONS.md`. Final QA record: `docs/QA_REPORT.md`.
+
+## Working notes
+- Never run `deploy/push-content.sh`: it replaces the staging database and uploads, and the owner edits content there. Content changes go through small repeatable scripts in `scripts/content/`, after a database backup.
+- Never run WP-CLI with `--context=admin` on staging: WooCommerce crashes and WordPress emails the owner a "fatal error" notice (happened 2026-12-21, harmless). Use `--exec='define("WP_ADMIN",true);'` instead.
+- Clear the page cache after each deploy: `wp cache-enabler clear`.
 
 ## Next session — exact starting point
 1. Re-run Lighthouse on staging (mobile + desktop: /, /shop, a product, a category, /contact, /about-us) and fix what remains. 2. Then wait for owner inputs (prices, VAT, shipping, policy approval, reCAPTCHA keys).

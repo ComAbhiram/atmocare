@@ -17,6 +17,16 @@
     body.trigger('update_checkout');
   }));
 
+  // "Create an account" in the login notice
+  document.querySelector('[data-create-account]')?.addEventListener('click', event => {
+    const box = document.getElementById('createaccount');
+    if (!box) return;
+    event.preventDefault();
+    if (!box.checked) $(box).prop('checked', true).trigger('change');
+    box.closest('.woocommerce-account-fields').scrollIntoView({ block: 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    box.focus({ preventScroll: true });
+  });
+
   // coupon
   const input = document.querySelector('[data-coupon-input]');
   const btn = document.querySelector('[data-coupon-apply]');

@@ -9,7 +9,9 @@
 defined( 'ABSPATH' ) || exit;
 ?>
 <fieldset class="co-group woocommerce-billing-fields">
-	<legend class="co-group__title"><span aria-hidden="true">01</span><?php esc_html_e( 'Billing Address', 'atmocare' ); ?></legend>
+	<?php // Safari draws the fieldset border through a visible legend (QA #90), so the seen title is a separate element. ?>
+	<legend class="visually-hidden"><?php esc_html_e( 'Billing Address', 'atmocare' ); ?></legend>
+	<p class="co-group__title" aria-hidden="true"><span>01</span><?php esc_html_e( 'Billing Address', 'atmocare' ); ?></p>
 	<?php do_action( 'woocommerce_before_checkout_billing_form', $checkout ); ?>
 	<div class="contact-form__grid woocommerce-billing-fields__field-wrapper">
 		<?php

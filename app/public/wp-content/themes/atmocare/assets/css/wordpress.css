@@ -51,6 +51,36 @@
 .co-ship-rate { display: flex; gap: .5rem; justify-content: flex-end; }
 .woocommerce-NoticeGroup-checkout, .co > .container > .woocommerce-notices-wrapper:not(:empty) { margin-bottom: 1.5rem; }
 .woocommerce-form-login-toggle .showlogin { text-decoration: underline; text-underline-offset: 2px; }
+.woocommerce-form-login-toggle .woocommerce-info { display: block; line-height: 1.8; }
+/* Login on checkout (QA #16, #91): the site's form card and fields */
+.co .woocommerce-form-login { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 1.25rem; margin-bottom: 1.5rem; padding: clamp(1.5rem, 1rem + 2.5vw, 3rem); border-radius: calc(var(--radius) - 5px); background: #F2F1EF; }
+.co .woocommerce-form-login > * { grid-column: 1 / -1; margin: 0; }
+.co .woocommerce-form-login > :is(.form-row-first, .form-row-last) { grid-column: auto; }
+.co .woocommerce-form-login .clear { display: none; }
+.co .woocommerce-form-login > p:not(.form-row) { color: var(--muted); font-size: var(--fs-sm); }
+.co .woocommerce-form-login label { display: block; margin-bottom: .55rem; font-size: var(--fs-sm); font-weight: 500; }
+.co .woocommerce-form-login .screen-reader-text { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.co .woocommerce-form-login .input-text { display: block; width: 100%; min-height: 3.25rem; padding: .8rem 1rem; border: 1px solid transparent; border-radius: calc(var(--radius) - 5px); background: #fff; color: var(--ink); font: inherit; font-size: 1rem; }
+.co .woocommerce-form-login .input-text:focus { border-color: var(--brand-purple); outline: none; box-shadow: 0 0 0 1px var(--brand-purple); }
+.co .woocommerce-form-login .password-input { position: relative; display: block; }
+.co .woocommerce-form-login .show-password-input { position: absolute; top: 50%; right: .75rem; translate: 0 -50%; width: 2rem; height: 2rem; border: 0; background: none; color: var(--muted); cursor: pointer; }
+.co .woocommerce-form-login .show-password-input::before { content: ""; display: block; width: 1.1rem; height: 1.1rem; margin: auto; background: currentColor; -webkit-mask: var(--eye) center / contain no-repeat; mask: var(--eye) center / contain no-repeat; --eye: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E"); }
+.co .form-row:has(> .woocommerce-form-login__submit) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.co .woocommerce-form-login .woocommerce-form-login__rememberme { display: inline-flex; align-items: center; gap: .5rem; margin: 0; font-weight: 400; }
+.co .woocommerce-form-login__rememberme input { width: 1.1rem; height: 1.1rem; accent-color: #5E2187; }
+.co .woocommerce-form-login__submit { min-height: 3.25rem; padding: .85rem 2rem; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: inherit; font-size: .9375rem; font-weight: 500; cursor: pointer; transition: background-color .3s var(--ease); }
+.co .woocommerce-form-login__submit:hover { background: #5E2187; }
+.co .woocommerce-form-login__submit:focus-visible { outline: 2px solid var(--brand-purple); outline-offset: 3px; }
+.co .lost_password a { text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 48rem) {
+  .co .woocommerce-form-login > :is(.form-row-first, .form-row-last) { grid-column: 1 / -1; }
+}
+/* Summary while it updates: the overlay fades to the card's own colour, so the card keeps its edges (QA #14) */
+.co-summary .blockUI.blockOverlay { background: #F2F1EF !important; }
+/* Select arrows point up while the list is open (QA #89) */
+.field__select .icon { transition: color .25s, rotate .25s var(--ease); }
+.field__select:has(.select2-container--open) .icon { rotate: -90deg; }
+.field__select:has(select:open) .icon { rotate: -90deg; }
 
 /* WooCommerce notices (every page): quiet bordered panels in the site palette. A notice printed outside a section
    container (classic checkout shortcode, product page) gets the container width. */
@@ -250,3 +280,13 @@ main > .woocommerce-notices-wrapper:not(:empty), main > .woocommerce > .woocomme
 
 /* Pay for order (checkout/form-pay.php) */
 .co--pay #payment { display: grid; gap: 1.5rem; }
+
+/* Phones: three header icons (search, account, cart) beside the logo */
+@media (max-width: 30rem) {
+  .site-header__actions { gap: 0; }
+  .site-header__actions .icon-btn { width: 2.5rem; }
+}
+@media (max-width: 22.5rem) {
+  .site-header__actions .icon-btn { width: 2.25rem; }
+  .site-header__logo img { max-width: 7.5rem; height: auto; }
+}

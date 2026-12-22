@@ -11,7 +11,7 @@
 .atmocare-product .pd-gallery__nav--prev .icon { rotate: 180deg; }
 .atmocare-product .pd-info__desc { width: 100%; }
 .atmocare-product .pd-note__placeholder { width: 1.5rem; height: 1.5rem; color: #b9b3ab; }
-.atmocare-product .pd-info { min-width: 0; }
+.atmocare-product .pd-info { min-width: 0; grid-template-columns: minmax(0, 1fr); }
 .atmocare-product .pd-info__top .pd-share { margin-left: auto; }
 .atmocare-product .pd-info__price { flex-wrap: wrap; }
 .atmocare-product .pd-info__price > ins { order: -2; text-decoration: none; background: none; }
@@ -58,6 +58,7 @@
 .atmocare-product .pd-info .stock.out-of-stock::before { background: #9b2424; }
 .atmocare-product .woocommerce-variation-availability .stock { margin: 0; }
 .atmocare-product .pd-product-rail { --card-min: 16rem; }
+.atmocare-product .pd-product-rail .card-rail__controls { justify-content: center; }
 .atmocare-product .woocommerce-Reviews-title { font-size: var(--fs-sm); font-weight: 400; }
 .atmocare-product .commentlist { margin: 0; padding: 0; list-style: none; }
 .atmocare-product .pd-review-rail { --card-min: 28rem; min-width: 0; }

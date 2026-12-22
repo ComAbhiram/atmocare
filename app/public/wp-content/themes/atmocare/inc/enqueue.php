@@ -49,6 +49,7 @@ add_action(
 				'i18n'           => array(
 					'yourCart'  => __( 'Your Cart', 'atmocare' ),
 					'close'     => __( 'Close cart', 'atmocare' ),
+					'loading'   => __( 'Loading your cart…', 'atmocare' ),
 					'empty'     => __( 'Your cart is empty.', 'atmocare' ),
 					'continue'  => __( 'Continue Shopping', 'atmocare' ),
 					'subtotal'  => __( 'Subtotal', 'atmocare' ),

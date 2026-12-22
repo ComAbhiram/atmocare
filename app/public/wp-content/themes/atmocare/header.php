@@ -57,6 +57,11 @@ $atmocare_search = atmocare_text( 'search_placeholder', 'option' );
 			<button class="icon-btn" type="button" aria-label="<?php esc_attr_e( 'Search products', 'atmocare' ); ?>" aria-controls="search-panel" aria-expanded="false" data-search-open>
 				<?php echo atmocare_icon( 'i-search' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</button>
+			<?php if ( function_exists( 'wc_get_page_permalink' ) ) : ?>
+				<a class="icon-btn" href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>" aria-label="<?php echo esc_attr( is_user_logged_in() ? __( 'My account', 'atmocare' ) : __( 'Log in or create an account', 'atmocare' ) ); ?>">
+					<?php echo atmocare_icon( 'i-user' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				</a>
+			<?php endif; ?>
 			<a class="icon-btn icon-btn--count" href="<?php echo esc_url( $atmocare_cart ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %d: items in cart */ _n( 'Cart, %d item', 'Cart, %d items', $atmocare_count, 'atmocare' ), $atmocare_count ) ); ?>" data-cart-link>
 				<?php echo atmocare_icon( 'i-bag' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<?php get_template_part( 'template-parts/header/cart-count', null, array( 'count' => $atmocare_count ) ); ?>

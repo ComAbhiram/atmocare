@@ -121,7 +121,7 @@
         <ul class="cart-drawer__list" data-cd-list></ul>
         <div class="cart-drawer__empty" data-cd-empty hidden>
           <span class="cart-drawer__empty-icon" aria-hidden="true">${svg(ICON.bag)}</span>
-          <p data-cd-empty-text>${esc(t.empty)}</p>
+          <p data-cd-empty-text aria-live="polite">${esc(t.empty)}</p>
           <a class="btn btn--primary" href="${esc(D.shopUrl)}">${esc(t.continue)}${svg(ICON.arrow)}</a>
         </div>
         <div class="cart-drawer__foot" data-cd-foot hidden>
@@ -135,7 +135,6 @@
       </aside>`;
     document.body.appendChild(drawer);
     const list = $('[data-cd-list]', drawer);
-    let busy = false;
 
     const api = async (path = '', body = null) => {
       const res = await fetch(D.cartApi + path, {
@@ -150,7 +149,11 @@
       return res.json();
     };
 
+    let last = null; // newest cart the server sent, shown at once when the drawer opens again
     const render = cart => {
+      last = cart;
+      $('.cart-drawer__empty .btn', drawer).hidden = false;
+      $('[data-cd-empty-text]', drawer).textContent = t.empty;
       const items = cart.items || [];
       $('[data-cd-count]', drawer).textContent = cart.items_count ? `(${cart.items_count})` : '';
       $('[data-cd-empty]', drawer).hidden = items.length > 0;
@@ -186,38 +189,95 @@
       $('[data-cd-empty]', drawer).hidden = false;
       $('[data-cd-empty-text]', drawer).textContent = t.loadError;
     };
-    const load = () => api().then(render).catch(showError);
-    const refreshBadges = () => window.jQuery && window.jQuery(document.body).trigger('wc_fragment_refresh');
+    let loading = null;
+    const load = () => loading || (loading = api().then(cart => { if (!queue.size) render(cart); }).catch(showError).finally(() => { loading = null; }));
+    const waiting = () => { // first opening, before any answer
+      list.hidden = true;
+      $('[data-cd-foot]', drawer).hidden = true;
+      $('[data-cd-empty]', drawer).hidden = false;
+      $('.cart-drawer__empty .btn', drawer).hidden = true;
+      $('[data-cd-empty-text]', drawer).textContent = t.loading;
+    };
+    let badgeTimer = 0;
+    const refreshBadges = count => {
+      $$('[data-cart-count]').forEach(badge => { badge.textContent = count; badge.hidden = !count; });
+      clearTimeout(badgeTimer); // WooCommerce's own fragments follow once, after the last change
+      badgeTimer = setTimeout(() => window.jQuery && window.jQuery(document.body).trigger('wc_fragment_refresh'), 1200);
+    };
 
-    list.addEventListener('click', async e => {
-      const b = e.target.closest('[data-cd-dec], [data-cd-inc], [data-cd-remove]');
-      if (!b || busy) return;
-      busy = true;
+    /* A change shows at once and is sent in the background: quick taps on + become one request with the final quantity.
+       The server's answer (prices, limits) replaces the preview; a failed request reloads the real cart. */
+    const queue = new Map(); // item key => wanted quantity (0 removes)
+    let sending = false;
+    let sendTimer = 0;
+    let next = ''; // link clicked while a change is still being sent
+    const flush = async () => {
+      if (sending || !queue.size) return;
+      sending = true;
       list.setAttribute('aria-busy', 'true');
-      const key = b.dataset.cdDec || b.dataset.cdInc || b.dataset.cdRemove;
-      const which = 'cdRemove' in b.dataset ? 'remove' : 'cdInc' in b.dataset ? 'inc' : 'dec';
+      const [key, quantity] = queue.entries().next().value;
       try {
-        const cart = which === 'remove'
-          ? await api('/remove-item', { key })
-          : await api('/update-item', { key, quantity: Number(b.dataset.qty) + (which === 'inc' ? 1 : -1) });
-        render(cart);
-        refreshBadges();
-        const again = list.querySelector(`[data-cd-${which}="${CSS.escape(key)}"]`);
-        (again && !again.disabled ? again : $('button[data-cart-close]', drawer)).focus();
+        const cart = await api(quantity ? '/update-item' : '/remove-item', quantity ? { key, quantity } : { key });
+        if (queue.get(key) === quantity) queue.delete(key);
+        if (!queue.size) { keepFocus(() => render(cart)); refreshBadges(cart.items_count); }
       } catch {
+        queue.clear();
         load();
       } finally {
-        busy = false;
-        list.removeAttribute('aria-busy');
+        sending = false;
+        if (queue.size) flush();
+        else { list.removeAttribute('aria-busy'); if (next) window.location.assign(next); }
       }
+    };
+    const keepFocus = change => {
+      const from = document.activeElement?.closest?.('[data-cd-dec], [data-cd-inc]');
+      const which = from && ('cdInc' in from.dataset ? 'inc' : 'dec');
+      const key = from && (from.dataset.cdInc || from.dataset.cdDec);
+      change();
+      if (!from) return;
+      const again = list.querySelector(`[data-cd-${which}="${CSS.escape(key)}"]`);
+      (again && !again.disabled ? again : $('button[data-cart-close]', drawer)).focus();
+    };
+
+    list.addEventListener('click', e => {
+      const b = e.target.closest('[data-cd-dec], [data-cd-inc], [data-cd-remove]');
+      if (!b) return;
+      const row = b.closest('.cart-drawer__item');
+      const key = b.dataset.cdDec || b.dataset.cdInc || b.dataset.cdRemove;
+      if ('cdRemove' in b.dataset) {
+        queue.set(key, 0);
+        row.remove();
+        $('button[data-cart-close]', drawer).focus();
+      } else {
+        const item = last && last.items.find(i => i.key === key);
+        const max = item?.quantity_limits?.maximum ?? 99;
+        const quantity = Math.min(max, Math.max(1, (queue.get(key) ?? Number(b.dataset.qty)) + ('cdInc' in b.dataset ? 1 : -1)));
+        queue.set(key, quantity);
+        $('.qty__value', row).textContent = quantity;
+        $('[data-cd-dec]', row).disabled = quantity <= 1;
+        $('[data-cd-inc]', row).disabled = quantity >= max;
+      }
+      clearTimeout(sendTimer);
+      sendTimer = setTimeout(flush, 'cdRemove' in b.dataset ? 0 : 300);
     });
 
-    const cartDrawer = overlay(drawer, [], '[data-cart-close]', () => { load(); $('button[data-cart-close]', drawer).focus(); });
+    drawer.addEventListener('click', e => {
+      const link = e.target.closest('a[href]');
+      if (!link || (!queue.size && !sending)) return;
+      e.preventDefault();
+      next = link.href;
+      clearTimeout(sendTimer);
+      flush();
+    });
+
+    const cartDrawer = overlay(drawer, [], '[data-cart-close]', () => { if (!queue.size) { if (last) render(last); else waiting(); } load(); $('button[data-cart-close]', drawer).focus(); });
     cartLinks.forEach(a => {
       a.setAttribute('aria-haspopup', 'dialog');
       a.addEventListener('click', e => { e.preventDefault(); cartDrawer.open(); });
+      // Fetch as soon as the visitor aims at the icon, so the cart is usually there when the drawer opens.
+      ['pointerenter', 'focus', 'touchstart'].forEach(type => a.addEventListener(type, () => { if (!last) load(); }, { once: true, passive: true }));
     });
-    if (window.jQuery) window.jQuery(document.body).on('added_to_cart removed_from_cart', () => { if (!drawer.hidden) load(); });
+    if (window.jQuery) window.jQuery(document.body).on('added_to_cart removed_from_cart', () => { last = null; loading = null; if (!drawer.hidden) load(); });
   }
 
 

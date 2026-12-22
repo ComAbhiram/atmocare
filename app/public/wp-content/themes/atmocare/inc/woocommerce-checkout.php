@@ -113,6 +113,17 @@ add_filter(
 
 add_filter( 'woocommerce_enable_order_notes_field', '__return_false' );
 
+// "Create an account" next to "Click here to login" (QA #19): ticks the account checkbox of the billing section.
+add_filter(
+	'woocommerce_checkout_login_message',
+	static function ( string $message ): string {
+		if ( WC()->checkout()->is_registration_enabled() ) {
+			$message = esc_html__( 'New here?', 'atmocare' ) . ' <a href="#createaccount" data-create-account>' . esc_html__( 'Create an account', 'atmocare' ) . '</a> ' . esc_html__( 'with your order.', 'atmocare' ) . '<br>' . $message;
+		}
+		return $message;
+	}
+);
+
 add_action(
 	'wp',
 	static function () {

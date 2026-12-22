@@ -29,5 +29,10 @@ Durable record of owner decisions. It lives in the repo so every session and age
 | 2026-12-17 | Mega menu: visual mock-up for approval before the final appearance; other work continues meanwhile. Behance is not used for redesign inspiration (approved HTML); Magnific only for genuinely new assets | owner |
 | 2026-12-17 | Cart and checkout use the classic shortcode pages (`[woocommerce_cart]`, `[woocommerce_checkout]`) so the approved HTML design can be reproduced with template overrides; gateway extensions support classic checkout | Claude (engineering) |
 | 2026-12-17 | Testing browsers: Chrome, Edge and Safari where real environments exist; untested ones reported as untested | owner |
+| 2026-12-22 | QA round 1 (GitLab atmocare-dev-test): fix all valid issues; tracker `qa/gitlab-round1/TRACKER.md`. Deploying tested fix batches to staging needs no per-deploy approval for this round (never `push-content.sh`, never production) | owner |
+| 2026-12-22 | Reviews: only verified buyers can review, one review per buyer per product (#9). Customers can review from their purchased products in My Account (#45) | owner |
+| 2026-12-22 | Accounts: sign-up at checkout and a header profile icon (#19); email OTP verification at sign-up; multiple saved addresses (#39), custom code, no account plugin | owner |
+| 2026-12-22 | Orders (#43): customers may cancel while the order is Pending payment, On hold or Processing (order cancelled, stock restored, admin emailed). Completed orders show "Request return" for 7 days; the request emails the admin, who decides manually | owner |
+| 2026-12-22 | Policies move from the block editor to fields (#1, supersedes the 2026-12-21 "policies keep the block text editor"). Category thumbnail shows in the mega menu panes, as the category banner fallback and in the shop side menu (#69) | owner |
 
 Open decisions: `docs/PENDING_DECISIONS.md`.

@@ -74,9 +74,23 @@ add_filter( 'woocommerce_available_variation', function ( $data, $parent, $varia
 	return $data;
 }, 10, 3 );
 
+/** True for a verified Buy Now submit of this product. */
+function atmocare_is_buy_now( int $product_id ): bool {
+	return isset( $_POST['buy-now'], $_POST['atmocare_buy_nonce'] ) && is_string( $_POST['buy-now'] ) && is_string( $_POST['atmocare_buy_nonce'] ) && '1' === wp_unslash( $_POST['buy-now'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['atmocare_buy_nonce'] ) ), 'atmocare_buy_' . $product_id ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- this is the nonce check.
+}
+
+// Buy Now buys the chosen quantity: a product already in the cart is not added on top (QA #18), and the
+// "added to your cart" notice is skipped because the customer lands on checkout (QA #21).
+add_action( 'woocommerce_add_to_cart', function ( $key, $product_id, $quantity ) {
+	if ( atmocare_is_buy_now( (int) $product_id ) ) {
+		WC()->cart->set_quantity( $key, (int) $quantity, false );
+		add_filter( 'wc_add_to_cart_message_html', '__return_empty_string' );
+	}
+}, 10, 3 );
+
 /** Successful native add-to-cart only; a failed validation never reaches this redirect. */
 add_filter( 'woocommerce_add_to_cart_redirect', function ( $url, $product ) {
-	if ( $product instanceof WC_Product && isset( $_POST['buy-now'], $_POST['atmocare_buy_nonce'] ) && is_string( $_POST['buy-now'] ) && is_string( $_POST['atmocare_buy_nonce'] ) && '1' === wp_unslash( $_POST['buy-now'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['atmocare_buy_nonce'] ) ), 'atmocare_buy_' . $product->get_id() ) ) {
+	if ( $product instanceof WC_Product && atmocare_is_buy_now( $product->get_id() ) ) {
 		return wc_get_checkout_url();
 	}
 	return $url;
@@ -109,6 +123,19 @@ function atmocare_product_rows( string $field, array $keys ): array {
 	} ) );
 }
 
+/** True when this customer already has a review (published or awaiting approval) on the product. */
+function atmocare_has_reviewed( int $product_id, int $user_id ): bool {
+	return $user_id && get_comments( array( 'post_id' => $product_id, 'user_id' => $user_id, 'type' => 'review', 'parent' => 0, 'status' => array( 'approve', 'hold' ), 'count' => true ) ) > 0;
+}
+
+// One review per customer and product (QA #9). "Verified owners only" is WooCommerce's own setting
+// (WooCommerce > Settings > Products > Reviews) and is checked by WooCommerce before this runs.
+add_action( 'pre_comment_on_post', function ( $product_id ) {
+	if ( 'product' === get_post_type( $product_id ) && ! current_user_can( 'moderate_comments' ) && atmocare_has_reviewed( (int) $product_id, get_current_user_id() ) ) {
+		wp_die( esc_html__( 'You have already reviewed this product.', 'atmocare' ), '', array( 'response' => 403, 'back_link' => true ) );
+	}
+}, 20 );
+
 /** The approved rating radios submit the same native rating field. */
 add_filter( 'woocommerce_product_review_comment_form_args', function ( $args ) {
 	$args['class_submit'] = 'submit btn btn--primary';
@@ -116,12 +143,20 @@ add_filter( 'woocommerce_product_review_comment_form_args', function ( $args ) {
 	if ( wc_review_ratings_enabled() ) {
 		// An unselected rating still posts an empty value, as the native select does.
 		// WooCommerce's required-rating check expects the field to be present.
-		$rating = '<fieldset class="pd-review-form__group"><legend>' . esc_html__( 'Your rating', 'woocommerce' ) . '</legend><input type="hidden" name="rating" value=""><div class="pd-rate">';
+		$rating = '<fieldset class="pd-review-form__group"><legend>' . esc_html__( 'Your rating', 'woocommerce' ) . ( wc_review_ratings_required() ? '&nbsp;<span class="required">*</span>' : '' ) . '</legend><input type="hidden" name="rating" value=""><div class="pd-rate">';
 		for ( $value = 5; $value >= 1; --$value ) {
 			$rating .= '<input class="visually-hidden" type="radio" name="rating" id="rate-' . $value . '" value="' . $value . '"' . ( wc_review_ratings_required() ? ' required' : '' ) . '><label class="pd-rate__star" for="rate-' . $value . '"><span class="visually-hidden">' . esc_html( sprintf( _n( '%d star', '%d stars', $value, 'atmocare' ), $value ) ) . '</span></label>';
 		}
-		$rating .= '</div></fieldset>';
+		$rating .= '</div><p class="field__error" id="rating-err" hidden>' . esc_html__( 'Please choose a star rating.', 'atmocare' ) . '</p></fieldset>';
 		$args['comment_field'] = preg_replace( '/<div class="comment-form-rating">.*?<\/div>/s', $rating, $args['comment_field'], 1 );
+	}
+	// One message per field, shown by product.js (QA #10, #11).
+	$error = static fn( string $id, string $text ): string => '<p class="field__error" id="' . $id . '-err" hidden>' . esc_html( $text ) . '</p>';
+	$args['comment_field'] .= $error( 'comment', __( 'Please write your review.', 'atmocare' ) );
+	foreach ( array( 'author' => __( 'Please enter your name.', 'atmocare' ), 'email' => __( 'Please enter a valid email address.', 'atmocare' ) ) as $id => $text ) {
+		if ( isset( $args['fields'][ $id ] ) ) {
+			$args['fields'][ $id ] .= $error( $id, $text );
+		}
 	}
 	return $args;
 } );

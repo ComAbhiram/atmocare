@@ -52,13 +52,16 @@
 .woocommerce-NoticeGroup-checkout, .co > .container > .woocommerce-notices-wrapper:not(:empty) { margin-bottom: 1.5rem; }
 .woocommerce-form-login-toggle .showlogin { text-decoration: underline; text-underline-offset: 2px; }
 
-/* WooCommerce notices (cart, checkout, account): quiet bordered panels in the site palette */
+/* WooCommerce notices (every page): quiet bordered panels in the site palette. A notice printed outside a section
+   container (classic checkout shortcode, product page) gets the container width. */
+main > .woocommerce-notices-wrapper:not(:empty), main > .woocommerce > .woocommerce-notices-wrapper:not(:empty), .site-notices { width: 100%; max-width: calc(var(--container) + var(--pad-inline) * 2); margin: 1.5rem auto 0; padding-inline: var(--pad-inline); }
+.woocommerce-notices-wrapper > :last-child { margin-bottom: 0; }
+
 .co__inner > .woocommerce-NoticeGroup { grid-column: 1 / -1; }
-:is(.cart, .co, .account) :is(.woocommerce-error, .woocommerce-message, .woocommerce-info) { display: grid; gap: .35rem; margin: 0 0 1.5rem; padding: 1rem 1.25rem; border: 1px solid var(--line); border-left: 3px solid var(--ink); border-radius: calc(var(--radius) - 5px); background: #fff; list-style: none; font-size: var(--fs-sm); }
-:is(.cart, .co, .account) .woocommerce-error { border-left-color: #b42318; }
-:is(.cart, .co, .account) .woocommerce-message { border-left-color: #5E2187; }
-:is(.cart, .co, .account) :is(.woocommerce-error, .woocommerce-message, .woocommerce-info) a:not(.btn) { text-decoration: underline; text-underline-offset: 2px; }
-:is(.cart, .co, .account) :is(.woocommerce-message, .woocommerce-info) .button { float: right; margin-left: 1rem; text-decoration: underline; }
+:is(.woocommerce-error, .woocommerce-message, .woocommerce-info) { display: grid; gap: .35rem; margin: 0 0 1.5rem; padding: 1rem 1.25rem; border: 1px solid var(--line); border-left: 3px solid var(--ink); border-radius: calc(var(--radius) - 5px); background: #fff; list-style: none; font-size: var(--fs-sm); }
+.woocommerce-error { border-left-color: #b42318; }
+.woocommerce-message { border-left-color: #5E2187; }
+:is(.woocommerce-error, .woocommerce-message, .woocommerce-info) a:not(.btn) { text-decoration: underline; text-underline-offset: 2px; }
 .oc-note { margin-top: 1.5rem; color: var(--muted); font-size: var(--fs-sm); }
 
 /* My Account: WooCommerce's native account screens (no approved HTML design; decision Q6) in the site's form style */
@@ -117,8 +120,8 @@
   .account table.shop_table_responsive td { display: flex; justify-content: space-between; gap: 1rem; padding: .35rem 0; border: 0; text-align: right; }
   .account table.shop_table_responsive td::before { content: attr(data-title); color: var(--muted); font-weight: 500; text-align: left; }
 }
-.account :is(.woocommerce-error, .woocommerce-message, .woocommerce-info) .button { order: 2; justify-self: start; min-height: 0; padding: 0; background: none; color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
-.account :is(.woocommerce-error, .woocommerce-message, .woocommerce-info) .button:hover { background: none; color: #5E2187; }
+:is(.woocommerce-error, .woocommerce-message, .woocommerce-info) .button { order: 2; justify-self: start; min-height: 0; padding: 0; background: none; color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+:is(.woocommerce-error, .woocommerce-message, .woocommerce-info) .button:hover { background: none; color: #5E2187; }
 .account td .button.button { min-height: 2.5rem; padding: .5rem 1.1rem; font-size: var(--fs-xs); }
 .account mark { background: none; color: inherit; font-weight: 500; }
 .account :is(#billing_country_field, #shipping_country_field) { display: none !important; } /* UAE is the only allowed country */
@@ -244,3 +247,6 @@
   #client-testimonials .testi-reel__btn--prev { grid-column: 2; }
   #client-testimonials .testi-reel__btn--next { grid-column: 3; }
 }
+
+/* Pay for order (checkout/form-pay.php) */
+.co--pay #payment { display: grid; gap: 1.5rem; }

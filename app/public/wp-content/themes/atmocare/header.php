@@ -73,6 +73,15 @@ $atmocare_search = atmocare_text( 'search_placeholder', 'option' );
 		</nav>
 	<?php endif; ?>
 </header>
+<?php
+// Pages without their own WooCommerce notice area (home, content pages) show pending notices here, so they never pile
+// up for the next product or checkout page (QA #20). Cart, checkout, account, shop and product pages print their own.
+if ( function_exists( 'wc_notice_count' ) && WC()->session && wc_notice_count() && ! ( is_cart() || is_checkout() || is_account_page() || is_product() || is_shop() || is_product_taxonomy() ) ) {
+	echo '<div class="site-notices">';
+	wc_print_notices();
+	echo '</div>';
+}
+?>
 
 <div class="mobile-nav" id="mobile-nav" hidden data-mobile-nav>
 	<div class="mobile-nav__backdrop" data-menu-close></div>

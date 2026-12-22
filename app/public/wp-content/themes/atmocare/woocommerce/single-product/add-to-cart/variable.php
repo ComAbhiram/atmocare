@@ -15,6 +15,7 @@ do_action( 'woocommerce_before_add_to_cart_form' );
 ?>
 <form class="variations_form cart pd-buy" action="<?php echo esc_url( apply_filters( 'woocommerce_add_to_cart_form_action', $product->get_permalink() ) ); ?>" method="post" enctype="multipart/form-data" data-product_id="<?php echo esc_attr( $product->get_id() ); ?>" data-product_variations="<?php echo esc_attr( wp_json_encode( $available_variations ) ); ?>">
 	<?php do_action( 'woocommerce_before_variations_form' ); ?>
+	<?php if ( $available_variations ) : // No purchasable variation: show only the stock message, not empty choices. ?>
 	<div class="variations">
 		<?php foreach ( $attributes as $attribute_name => $options ) : ?>
 			<div class="pd-option">
@@ -24,6 +25,7 @@ do_action( 'woocommerce_before_add_to_cart_form' );
 		<?php endforeach; ?>
 		<?php // No "Clear options" link: the approved design always keeps one colour selected. ?>
 	</div>
+	<?php endif; ?>
 	<div class="reset_variations_alert screen-reader-text" role="alert" aria-live="polite" aria-relevant="all"></div>
 	<?php if ( ! $available_variations ) : ?><p class="stock out-of-stock"><?php echo esc_html( apply_filters( 'woocommerce_out_of_stock_message', __( 'This product is currently out of stock and unavailable.', 'woocommerce' ) ) ); ?></p><?php endif; ?>
 	<?php do_action( 'woocommerce_after_variations_table' ); ?>

@@ -36,6 +36,28 @@ foreach ( array( 'acf/options_page/save', 'wp_update_nav_menu', 'created_term', 
 	add_action( $atmocare_hook, static fn() => do_action( 'cache_enabler_clear_complete_cache' ), 99, 0 );
 }
 
+// Ratings also show on product cards, so a review added, deleted or moderated empties the page cache (QA #12). Products
+// only: this hook runs for order notes too.
+add_action(
+	'wp_update_comment_count',
+	static function ( $post_id ) {
+		if ( 'product' === get_post_type( $post_id ) ) {
+			do_action( 'cache_enabler_clear_complete_cache' );
+		}
+	},
+	99
+);
+
+// A page showing one visitor's shop notice ("added to your cart") must never be stored for everyone.
+add_action(
+	'template_redirect',
+	static function () {
+		if ( function_exists( 'wc_notice_count' ) && WC()->session && wc_notice_count() && ! defined( 'DONOTCACHEPAGE' ) ) {
+			define( 'DONOTCACHEPAGE', true );
+		}
+	}
+);
+
 // Development and staging stay out of search engines (Document 02, Section 10). The live flag is blog_public.
 add_filter(
 	'wp_robots',

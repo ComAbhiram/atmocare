@@ -214,4 +214,35 @@
       if (typeof window.atmocareToast === 'function') window.atmocareToast(message);
     });
   });
+
+  /* Review form: one message under each field that needs attention. The listener is on window (capture) so it runs
+     before recaptcha.js, which listens on document. The server repeats every check. */
+  const review = page.querySelector('#commentform');
+  if (review) {
+    review.noValidate = true;
+    const rates = all('input[type="radio"][name="rating"]', review);
+    const inputs = all('#comment, #author, #email', review);
+    const mark = (targets, id, ok) => {
+      const error = document.getElementById(id + '-err');
+      if (error) error.hidden = ok;
+      targets.forEach(target => {
+        target.setAttribute('aria-invalid', String(!ok));
+        if (!ok && error) target.setAttribute('aria-describedby', error.id);
+        else target.removeAttribute('aria-describedby');
+      });
+      return ok;
+    };
+    const checkRating = () => !rates.length || mark(rates, 'rating', !rates[0].required || rates.some(rate => rate.checked));
+    const checkInput = input => mark([input], input.id, input.checkValidity() && (!input.required || input.value.trim() !== ''));
+    rates.forEach(rate => rate.addEventListener('change', checkRating));
+    inputs.forEach(input => input.addEventListener('input', () => { if (input.getAttribute('aria-invalid') === 'true') checkInput(input); }));
+    window.addEventListener('submit', event => {
+      if (event.target !== review) return;
+      const bad = [...(checkRating() ? [] : [rates[rates.length - 1]]), ...inputs.filter(input => !checkInput(input))];
+      if (!bad.length) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      bad[0].focus();
+    }, true);
+  }
 })();

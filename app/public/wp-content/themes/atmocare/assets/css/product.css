@@ -23,8 +23,13 @@
 .atmocare-product .woocommerce-variation-price { display: none; } /* The live price occupies the approved position above the description. */
 .atmocare-product .woocommerce-variation-description { margin-block: 0 1rem; }
 .atmocare-product .woocommerce-variation-availability:not(:empty) { margin-bottom: 1rem; }
-.atmocare-product .stock { font-size: var(--fs-sm); }
-.atmocare-product .out-of-stock { color: #9b2424; }
+/* Stock line (in stock, back order, out of stock): a small status pill with a coloured dot, clear of the sections around it. */
+.atmocare-product .pd-info .stock { display: inline-flex; align-items: center; gap: .55rem; margin: 1.25rem 0; padding: .5rem 1rem; border-radius: 2rem; background: #f2f1ef; color: var(--ink); font-size: var(--fs-sm); line-height: 1.3; }
+.atmocare-product .pd-info .stock::before { content: ''; flex: none; width: .55rem; height: .55rem; border-radius: 50%; background: #2e7d32; }
+.atmocare-product .pd-info .stock.available-on-backorder::before { background: #b26a00; }
+.atmocare-product .pd-info .stock.out-of-stock { background: #fbeeee; color: #9b2424; }
+.atmocare-product .pd-info .stock.out-of-stock::before { background: #9b2424; }
+.atmocare-product .woocommerce-variation-availability .stock { margin: 0; }
 .atmocare-product .pd-product-rail { --card-min: 16rem; }
 .atmocare-product .woocommerce-Reviews-title { font-size: var(--fs-sm); font-weight: 400; }
 .atmocare-product .commentlist { margin: 0; padding: 0; list-style: none; }
@@ -47,6 +52,19 @@
 .atmocare-product .pd-review-form label { display: block; margin-bottom: .5rem; font-size: var(--fs-sm); }
 .atmocare-product .pd-review-form .pd-rate__star { margin: .5rem 0 0; }
 .atmocare-product .pd-review-form :is(input[type="text"], input[type="email"], textarea, select) { width: 100%; padding: .85rem 1rem; border: 1px solid var(--line); border-radius: calc(var(--radius) - 4px); background: #fff; color: var(--ink); font: inherit; }
+/* Arrow centred on the review card: the rail also holds the dashes (1rem + 3px) under it (QA #52). */
+.atmocare-product .pd-reviews__next { top: calc(50% - .6rem); }
+@media (max-width: 64rem) {
+  .atmocare-product .pd-reviews__next { right: .75rem; bottom: auto; translate: 0 -50%; }
+  .atmocare-product .pd-review-rail[data-carousel="active"] .review-card { padding-right: 5rem; padding-bottom: clamp(1.5rem, 1rem + 1.5vw, 2.5rem); }
+}
+.atmocare-product .pd-reviews__dots.swiper-pagination-progressbar { position: relative; width: 100%; height: 3px; overflow: hidden; border-radius: 2px; background: #D3CFC9; }
+.atmocare-product .pd-reviews__fill { position: absolute; inset: 0; background: var(--ink); transform-origin: left top; }
+.atmocare-product .pd-review-note { font-size: var(--fs-sm); }
+.atmocare-product .pd-review-form .required { color: #b42318; }
+.atmocare-product .pd-review-form form .field__error { margin-top: -.6rem; }
+.atmocare-product .pd-review-form .pd-review-form__group .field__error { margin-top: .4rem; }
+.atmocare-product .pd-review-form form :is(input, textarea)[aria-invalid="true"] { border-color: #b42318; }
 .atmocare-product .pd-review-form textarea { min-height: 8rem; resize: vertical; }
 .atmocare-product .pd-review-form .comment-form-cookies-consent label { display: inline; }
 .atmocare-product .pd-review-form .form-submit input { cursor: pointer; }
@@ -54,12 +72,11 @@
 .atmocare-product .pd-review-form .stars a::before { content: '★'; font-size: 1.4rem; }
 .atmocare-product .pd-review-form .stars :is(a.active, a:hover),
 .atmocare-product .pd-review-form .stars a:has(~ a.active) { color: var(--brand-purple); }
-.atmocare-product .star-rating { position: relative; width: 5.5em; height: 1.3em; overflow: hidden; font-size: 1rem; letter-spacing: .1em; line-height: 1.3; }
+.atmocare-product .star-rating { position: relative; width: max-content; height: 1.3em; overflow: hidden; font-size: 1rem; letter-spacing: .1em; line-height: 1.3; }
 .atmocare-product .star-rating::before { content: '★★★★★'; color: var(--line); }
 .atmocare-product .star-rating > span { position: absolute; inset: 0 auto auto 0; height: 1.3em; overflow: hidden; padding-top: 1.3em; }
 .atmocare-product .star-rating > span::before { content: '★★★★★'; position: absolute; top: 0; left: 0; color: var(--brand-purple); }
 .atmocare-product .woocommerce-pagination ul { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; padding: 0; }
-.atmocare-product :is(.woocommerce-error, .woocommerce-message, .woocommerce-info) { max-width: var(--container, 80rem); margin: 1rem auto; padding: 1rem; }
 .atmocare-product :is(.pd-review-form input, .pd-review-form textarea, .pd-review-form select, .reset_variations):focus-visible { outline: 2px solid var(--brand-purple); outline-offset: 3px; }
 @media (max-width: 640px) {
   .atmocare-product .pd-share__list { max-width: calc(100vw - 5rem); flex-wrap: wrap; border-radius: 1rem; }

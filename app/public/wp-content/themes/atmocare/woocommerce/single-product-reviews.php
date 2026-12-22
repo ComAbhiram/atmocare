@@ -55,7 +55,16 @@ if ( ! comments_open() ) {
 		</h3>
 
 		<?php if ( have_comments() ) : ?>
-			<div class="card-rail pd-review-rail" data-carousel="static" data-rail-options='{"rewind":true,"pagination":{"el":"#pd-review-dots","clickable":true,"bulletClass":"pd-reviews__dot","bulletActiveClass":"is-active","bulletElement":"button"}}'>
+			<?php
+			// One dash per review up to eight; beyond that a single progress bar, so the dashes never crowd (QA #51).
+			$atmocare_rail = array(
+				'rewind'     => true,
+				'pagination' => array( 'el' => '#pd-review-dots' ) + ( get_comments_number() > 8
+					? array( 'type' => 'progressbar', 'progressbarFillClass' => 'pd-reviews__fill' )
+					: array( 'clickable' => true, 'bulletClass' => 'pd-reviews__dot', 'bulletActiveClass' => 'is-active', 'bulletElement' => 'button' ) ),
+			);
+			?>
+			<div class="card-rail pd-review-rail" data-carousel="static" data-rail-options="<?php echo esc_attr( wp_json_encode( $atmocare_rail ) ); ?>">
 			<div class="swiper" role="region" aria-label="<?php esc_attr_e( 'Customer reviews', 'atmocare' ); ?>">
 			<ol class="commentlist swiper-wrapper">
 				<?php wp_list_comments( apply_filters( 'woocommerce_product_review_list_args', array( 'callback' => 'woocommerce_comments' ) ) ); ?>
@@ -88,7 +97,9 @@ if ( ! comments_open() ) {
 		<?php endif; ?>
 	</div>
 
-	<?php if ( get_option( 'woocommerce_review_rating_verification_required' ) === 'no' || wc_customer_bought_product( '', get_current_user_id(), $product->get_id() ) ) : ?>
+	<?php if ( atmocare_has_reviewed( $product->get_id(), get_current_user_id() ) ) : ?>
+		<p class="pd-review-form pd-review-note"><?php esc_html_e( 'You have already reviewed this product. Thank you!', 'atmocare' ); ?></p>
+	<?php elseif ( get_option( 'woocommerce_review_rating_verification_required' ) === 'no' || wc_customer_bought_product( '', get_current_user_id(), $product->get_id() ) ) : ?>
 		<div id="review_form_wrapper" class="pd-review-form">
 			<div id="review_form">
 				<?php
@@ -163,7 +174,12 @@ if ( ! comments_open() ) {
 			</div>
 		</div>
 	<?php else : ?>
-		<p class="woocommerce-verification-required"><?php esc_html_e( 'Only logged in customers who have purchased this product may leave a review.', 'woocommerce' ); ?></p>
+		<div class="pd-review-form pd-review-note woocommerce-verification-required">
+			<p><?php esc_html_e( 'Only logged in customers who have purchased this product may leave a review.', 'woocommerce' ); ?></p>
+			<?php if ( ! is_user_logged_in() ) : ?>
+				<p><a class="btn btn--primary" href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>"><?php esc_html_e( 'Log in', 'atmocare' ); ?></a></p>
+			<?php endif; ?>
+		</div>
 	<?php endif; ?>
 
 	<div class="clear"></div>

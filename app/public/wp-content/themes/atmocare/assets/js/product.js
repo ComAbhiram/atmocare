@@ -23,13 +23,46 @@
     thumb.setAttribute('aria-pressed', String(thumb === active));
     if (thumb === active) thumb.setAttribute('aria-current', 'true');
     else thumb.removeAttribute('aria-current');
+    if (thumb === active) revealThumb(thumb);
   });
+  /* Thumbnails: one row that scrolls (touch, wheel, keyboard); the arrows appear only when it overflows. */
+  const rail = page.querySelector('[data-thumbs]');
+  const railButtons = ['prev', 'next'].map(name => page.querySelector(`[data-thumbs-${name}]`));
+  const smooth = () => (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+  const syncRail = () => {
+    if (!rail) return;
+    const end = rail.scrollWidth - rail.clientWidth;
+    railButtons[0].hidden = end < 2 || rail.scrollLeft < 2;
+    railButtons[1].hidden = end < 2 || rail.scrollLeft > end - 2;
+  };
+  const revealThumb = thumb => {
+    const box = thumb.getBoundingClientRect();
+    const view = rail.getBoundingClientRect();
+    if (box.left < view.left) rail.scrollBy({ left: box.left - view.left - 8, behavior: smooth() });
+    else if (box.right > view.right) rail.scrollBy({ left: box.right - view.right + 8, behavior: smooth() });
+  };
+  if (rail) {
+    railButtons.forEach((button, index) => button.addEventListener('click', () => rail.scrollBy({ left: (index ? 1 : -1) * rail.clientWidth * .8, behavior: smooth() })));
+    rail.addEventListener('scroll', syncRail, { passive: true });
+    new ResizeObserver(syncRail).observe(rail);
+  }
+  // A variation with its own gallery shows only those images; any other choice shows the product's images.
+  const filterThumbs = variation => {
+    const own = (variation?.gallery_image_ids || []).map(String);
+    if (own.length && variation.image_id) own.push(String(variation.image_id));
+    thumbs.forEach(thumb => {
+      const item = thumb.closest('li');
+      item.hidden = own.length ? !own.includes(thumb.dataset.imageId) : item.hasAttribute('data-variation-only');
+    });
+    syncRail();
+  };
   const showThumb = thumb => {
     paintImage({ src: thumb.dataset.thumb, srcset: thumb.dataset.srcset, sizes: thumb.dataset.sizes, alt: thumb.dataset.alt, width: thumb.dataset.width, height: thumb.dataset.height });
     markThumb(thumb);
   };
   // The approved gallery keeps every image visible; a colour change only moves the stage to that colour's image.
   const filterGallery = (colour = '', variation = null) => {
+    filterThumbs(variation);
     const match = variation && thumbs.find(thumb => thumb.dataset.imageId === String(variation.image_id));
     const first = colour && thumbs.find(thumb => tags.get(thumb).includes(colour));
     if (match) showThumb(match);
@@ -47,7 +80,7 @@
       if (option && !option.disabled && select.value !== option.value) window.jQuery?.(select).val(option.value).trigger('change');
     });
     thumb.addEventListener('keydown', event => {
-      const visible = thumbs;
+      const visible = thumbs.filter(item => !item.closest('li').hidden);
       const index = visible.indexOf(thumb);
       const next = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: visible.length - 1 }[event.key];
       if (next === undefined) return;

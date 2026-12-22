@@ -1,6 +1,16 @@
 /* WordPress-only adapters. Approved product layout rules remain in style.css. */
 .atmocare-product [hidden] { display: none !important; }
-.atmocare-product .pd__inner:not(:has(.pd-gallery)) { grid-template-columns: minmax(0, 1fr); }
+.atmocare-product .pd-gallery { min-width: 0; }
+/* Thumbnails: one scrolling row, five in view (QA #55). The 3px padding keeps the focus outline inside the scroller. */
+.atmocare-product .pd-gallery__rail { position: relative; min-width: 0; }
+.atmocare-product .pd-gallery__thumbs { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 4 * .75rem) / 5); margin: -4px; padding: 4px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: 4px; scrollbar-width: none; }
+.atmocare-product .pd-gallery__thumbs::-webkit-scrollbar { display: none; }
+.atmocare-product .pd-gallery__thumbs li { scroll-snap-align: start; }
+.atmocare-product .pd-gallery__nav { position: absolute; top: 50%; right: -.5rem; z-index: 2; width: 2.75rem; height: 2.75rem; translate: 0 -50%; }
+.atmocare-product .pd-gallery__nav--prev { right: auto; left: -.5rem; }
+.atmocare-product .pd-gallery__nav--prev .icon { rotate: 180deg; }
+.atmocare-product .pd-info__desc { width: 100%; }
+.atmocare-product .pd-note__placeholder { width: 1.5rem; height: 1.5rem; color: #b9b3ab; }
 .atmocare-product .pd-info { min-width: 0; }
 .atmocare-product .pd-info__top .pd-share { margin-left: auto; }
 .atmocare-product .pd-info__price { flex-wrap: wrap; }
@@ -15,7 +25,24 @@
 .atmocare-product :is(.pd-info__desc, .pd-specs__row dd, .review-card__text) { overflow-wrap: anywhere; }
 .atmocare-product .pd-buy .variations,
 .atmocare-product .woocommerce-variation-add-to-cart { display: grid; gap: 1.5rem; }
-.atmocare-product .pd-buy .variations select { max-width: 100%; padding: .6rem; border: 1px solid var(--line); background: #fff; font: inherit; }
+/* Variation dropdown (QA #68): site field style with a chevron that points up while open. Browsers with customizable
+   selects (Chrome, Edge) also get the styled option list; the others keep their native list. */
+.atmocare-product .pd-buy .variations select { width: 100%; min-height: 3.25rem; padding: .75rem 3rem .75rem 1.15rem; border: 1px solid var(--line); border-radius: calc(var(--radius) - 4px); background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316141a' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 1rem center / 1.15rem; color: var(--ink); font: inherit; appearance: none; -webkit-appearance: none; cursor: pointer; }
+.atmocare-product .pd-buy .variations select:hover { border-color: var(--ink); }
+.atmocare-product .pd-buy .variations select:focus-visible { outline: 2px solid var(--brand-purple); outline-offset: 2px; }
+@supports selector(select:open) {
+  .atmocare-product .pd-buy .variations select:open { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316141a' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 15l6-6 6 6'/%3E%3C/svg%3E"); }
+}
+@supports (appearance: base-select) {
+  .atmocare-product .pd-buy .variations select, .atmocare-product .pd-buy .variations select::picker(select) { appearance: base-select; }
+  .atmocare-product .pd-buy .variations select { align-items: center; }
+  .atmocare-product .pd-buy .variations select::picker-icon { display: none; }
+  .atmocare-product .pd-buy .variations select::picker(select) { margin-block: .35rem; padding: .4rem; border: 1px solid var(--line); border-radius: calc(var(--radius) - 4px); background: #fff; box-shadow: 0 12px 32px rgb(22 20 26 / .12); }
+  .atmocare-product .pd-buy .variations option { padding: .7rem .8rem; border-radius: calc(var(--radius) - 8px); color: var(--ink); }
+  .atmocare-product .pd-buy .variations option:is(:hover, :focus-visible) { background: var(--violet-soft); outline: none; }
+  .atmocare-product .pd-buy .variations option:checked { color: var(--brand-purple); font-weight: 500; }
+  .atmocare-product .pd-buy .variations option::checkmark { order: 1; margin-left: auto; }
+}
 .atmocare-product .reset_variations { justify-self: start; color: var(--muted); font-size: var(--fs-xs); text-decoration: underline; }
 .atmocare-product .pd-buy .btn:disabled { opacity: .45; cursor: not-allowed; }
 .atmocare-product .quantity.qty { width: fit-content; }

@@ -23,7 +23,7 @@ if ( ! $tiers ) {
 			<ul class="pd-notes__list">
 				<?php foreach ( $tier['rows'] as $row ) : $image = atmocare_image( $row['note_image'] ?? 0, 'thumbnail', array( 'alt' => '', 'loading' => 'lazy' ) ); ?>
 					<li class="pd-note<?php echo $image ? ' pd-note--photo' : ''; ?>">
-						<?php if ( $image ) : ?><span class="pd-note__img"><?php echo $image; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- theme image helper. ?></span><?php endif; ?>
+						<span class="pd-note__img"><?php echo $image ?: atmocare_icon( 'i-leaf', 'icon pd-note__placeholder' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- theme helpers. ?></span>
 						<?php if ( ! empty( $row['note_name'] ) ) : ?><span class="pd-note__name"><?php echo esc_html( $row['note_name'] ); ?></span><?php endif; ?>
 					</li>
 				<?php endforeach; ?>

@@ -149,9 +149,22 @@
       return res.json();
     };
 
-    let last = null; // newest cart the server sent, shown at once when the drawer opens again
+    /* The newest cart the server sent is kept for the browser session, so the drawer opens at once on the next page too.
+       WooCommerce's cart hash cookie tells whether it is still current. Only what the drawer shows is kept, no addresses. */
+    const STORE = 'atmocare-cart';
+    const cartHash = () => (document.cookie.match(/(?:^|; )woocommerce_cart_hash=([^;]*)/) || [])[1] || '';
+    const recall = () => {
+      const hash = cartHash();
+      if (!hash) return { items: [], items_count: 0, totals: { total_items: 0 } };
+      try {
+        const kept = JSON.parse(sessionStorage.getItem(STORE));
+        return kept && kept.hash === hash ? kept.cart : null;
+      } catch { return null; }
+    };
+    let last = recall();
     const render = cart => {
-      last = cart;
+      last = { items: cart.items || [], items_count: cart.items_count, totals: cart.totals };
+      try { sessionStorage.setItem(STORE, JSON.stringify({ hash: cartHash(), cart: last })); } catch { /* storage blocked or full: the drawer just loads as before */ }
       $('.cart-drawer__empty .btn', drawer).hidden = false;
       $('[data-cd-empty-text]', drawer).textContent = t.empty;
       const items = cart.items || [];
@@ -190,7 +203,14 @@
       $('[data-cd-empty-text]', drawer).textContent = t.loadError;
     };
     let loading = null;
-    const load = () => loading || (loading = api().then(cart => { if (!queue.size) render(cart); }).catch(showError).finally(() => { loading = null; }));
+    let version = 0; // goes up with every change, so an answer requested before the change is not shown after it
+    const load = () => {
+      if (loading) return loading;
+      const asked = version;
+      const request = api().then(cart => { if (asked === version) render(cart); }).catch(() => { if (asked === version) showError(); }).finally(() => { if (loading === request) loading = null; });
+      loading = request;
+      return request;
+    };
     const waiting = () => { // first opening, before any answer
       list.hidden = true;
       $('[data-cd-foot]', drawer).hidden = true;
@@ -242,6 +262,8 @@
     list.addEventListener('click', e => {
       const b = e.target.closest('[data-cd-dec], [data-cd-inc], [data-cd-remove]');
       if (!b) return;
+      version++;
+      loading = null;
       const row = b.closest('.cart-drawer__item');
       const key = b.dataset.cdDec || b.dataset.cdInc || b.dataset.cdRemove;
       if ('cdRemove' in b.dataset) {
@@ -274,10 +296,10 @@
     cartLinks.forEach(a => {
       a.setAttribute('aria-haspopup', 'dialog');
       a.addEventListener('click', e => { e.preventDefault(); cartDrawer.open(); });
-      // Fetch as soon as the visitor aims at the icon, so the cart is usually there when the drawer opens.
-      ['pointerenter', 'focus', 'touchstart'].forEach(type => a.addEventListener(type, () => { if (!last) load(); }, { once: true, passive: true }));
     });
-    if (window.jQuery) window.jQuery(document.body).on('added_to_cart removed_from_cart', () => { last = null; loading = null; if (!drawer.hidden) load(); });
+    if (window.jQuery) window.jQuery(document.body).on('added_to_cart removed_from_cart', () => { version++; last = null; loading = null; load(); });
+    // Nothing current kept: fetch it once the page has finished loading, ready for the first opening.
+    if (!last) window.addEventListener('load', () => setTimeout(() => { if (!last) load(); }, 300), { once: true });
   }
 
 

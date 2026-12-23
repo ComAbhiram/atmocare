@@ -13,7 +13,8 @@ $price = atmocare_product_price( $product );
 <div class="pd-info__price shop-card__price" data-product-price aria-live="polite"<?php echo '' === $price ? ' hidden' : ''; ?>><?php echo $price; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- helper sanitizes. ?></div>
 <?php
 $tagline     = trim( wp_strip_all_tags( $product->get_short_description() ) );
-list( $description ) = atmocare_product_description( $product ); // The rest is in the Details tab.
+$description = trim( $product->get_description() );
+$description = '' !== $description ? apply_filters( 'the_content', $description ) : '';
 if ( '' !== $tagline || '' !== $description ) : ?>
 	<div class="pd-info__desc">
 		<?php if ( '' !== $tagline ) : ?><p class="pd-info__tagline"><?php echo esc_html( $tagline ); ?></p><?php endif; ?>

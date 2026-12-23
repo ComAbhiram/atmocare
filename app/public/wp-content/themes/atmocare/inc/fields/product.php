@@ -84,6 +84,8 @@ acf_add_local_field_group(
 					'sub_fields'   => array( atmocare_f( "{$g}_feature", 'text', 'feature_text', __( 'Feature', 'atmocare' ), array( 'required' => 1, 'maxlength' => 80 ) ) ),
 				)
 			),
+			atmocare_f_tab( $g, 'details', __( 'Details', 'atmocare' ) ),
+			atmocare_f( $g, 'wysiwyg', 'product_details', __( 'Details', 'atmocare' ), array( 'media_upload' => 0, 'instructions' => __( 'Optional. Longer text for the Details tab on the product page. Empty = no Details tab.', 'atmocare' ) ) ),
 			atmocare_f_tab( $g, 'notes', __( 'Fragrance Notes', 'atmocare' ) ),
 			atmocare_f( $g, 'message', 'notes_help', '', array( 'message' => __( 'Optional. Leave all three lists empty and the Fragrance Notes section, including its heading, is not shown on the product page. An empty list (e.g. no Base Notes) hides only that list.', 'atmocare' ) ) ),
 			$atmocare_note_rows( 'top', __( 'Top notes', 'atmocare' ) ),

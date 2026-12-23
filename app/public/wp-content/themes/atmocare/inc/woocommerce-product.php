@@ -161,28 +161,14 @@ add_filter( 'woocommerce_product_review_comment_form_args', function ( $args ) {
 	return $args;
 } );
 
-/**
- * Product description in two parts: [ intro shown beside the photo, the text from the first heading on (Details tab) ].
- * The split keeps the price and buy button near the top of long products.
- *
- * @return array{0: string, 1: string}
- */
-function atmocare_product_description( WC_Product $product ): array {
-	$html = trim( $product->get_description() );
-	$html = '' !== $html ? (string) apply_filters( 'the_content', $html ) : '';
-	if ( preg_match( '/<h2\b/i', $html, $m, PREG_OFFSET_CAPTURE ) && $m[0][1] > 0 ) {
-		return array( substr( $html, 0, $m[0][1] ), substr( $html, $m[0][1] ) );
-	}
-	return array( $html, '' );
-}
-
 add_filter( 'woocommerce_product_tabs', function ( $tabs ) {
 	if ( ! is_product() ) {
 		return $tabs;
 	}
 	unset( $tabs['description'], $tabs['additional_information'] );
-	$details = $GLOBALS['product'] instanceof WC_Product ? atmocare_product_description( $GLOBALS['product'] )[1] : '';
-	if ( '' !== $details ) {
+	// Only when text was entered in Product details > Details.
+	$details = (string) atmocare_field( 'product_details', get_queried_object_id() );
+	if ( '' !== trim( str_replace( '&nbsp;', '', wp_strip_all_tags( $details ) ) ) ) {
 		$tabs['details'] = array(
 			'title' => __( 'Details', 'atmocare' ), 'priority' => 4,
 			'callback' => static function () use ( $details ) { echo '<div class="pd-info__desc pd-details">' . wp_kses_post( $details ) . '</div>'; },

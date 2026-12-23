@@ -416,6 +416,69 @@ $atmocare_picker = static function ( string $type ) {
 add_action( 'woocommerce_before_checkout_billing_form', static fn() => $atmocare_picker( 'billing' ) );
 add_action( 'woocommerce_before_checkout_shipping_form', static fn() => $atmocare_picker( 'shipping' ) );
 
+/**
+ * Posted address and the labels of the fields that are missing or wrong.
+ *
+ * @param string $prefix '' for the My Account form, 'billing_' or 'shipping_' for checkout.
+ * @return array{0: array, 1: string[]}
+ */
+function atmocare_posted_address( string $prefix = '' ): array {
+	$address = array();
+	$missing = array();
+	foreach ( atmocare_address_fields() as $key => $field ) {
+		$raw             = atmocare_posted( $prefix . $key );
+		$address[ $key ] = mb_substr( wc_clean( $raw ), 0, 200 );
+		$required        = $field[1] && ! ( 'shipping_' === $prefix && 'last_name' === $key ); // The shipping form has one Name field.
+		if ( ( $required && '' === $address[ $key ] ) || atmocare_invalid( atmocare_field_check( $key ), $raw ) ) {
+			$missing[] = $field[0];
+		}
+	}
+	if ( $address['state'] && ! isset( WC()->countries->get_states( 'AE' )[ $address['state'] ] ) ) {
+		$missing[] = __( 'Emirate', 'atmocare' );
+	}
+	if ( 'shipping_' === $prefix && '' === $address['last_name'] && preg_match( '/^(.+)\s+(\S+)$/u', $address['first_name'], $m ) ) {
+		list( , $address['first_name'], $address['last_name'] ) = $m;
+	}
+	return array( $address, array_unique( $missing ) );
+}
+
+// Checkout: "Save this address" under the billing and shipping fields of a signed-in customer (QA #13).
+$atmocare_save = static function ( string $type ) {
+	if ( is_user_logged_in() ) {
+		printf(
+			'<div class="co-save"><button class="btn btn--ghost" type="button" data-save-address="%s" data-nonce="%s">%s</button><p class="contact-form__status" role="status" hidden></p></div>',
+			esc_attr( $type ),
+			esc_attr( wp_create_nonce( 'atmocare_address' ) ),
+			esc_html__( 'Save this address', 'atmocare' )
+		);
+	}
+};
+add_action( 'woocommerce_after_checkout_billing_form', static fn() => $atmocare_save( 'billing' ) );
+add_action( 'woocommerce_after_checkout_shipping_form', static fn() => $atmocare_save( 'shipping' ) );
+
+add_action(
+	'wp_ajax_atmocare_save_address',
+	static function () {
+		$user = get_current_user_id();
+		if ( ! check_ajax_referer( 'atmocare_address', 'nonce', false ) ) {
+			wp_send_json_error( __( 'Your session expired. Please reload the page and try again.', 'atmocare' ), 403 );
+		}
+		list( $address, $missing ) = atmocare_posted_address( 'shipping' === ( $_POST['type'] ?? '' ) ? 'shipping_' : 'billing_' );
+		if ( $missing ) {
+			wp_send_json_error( sprintf( /* translators: %s: field names */ __( 'Please check these fields: %s.', 'atmocare' ), implode( ', ', $missing ) ), 400 );
+		}
+		$saved = atmocare_addresses( $user );
+		if ( in_array( atmocare_address_key( $address ), array_map( 'atmocare_address_key', $saved ), true ) ) {
+			wp_send_json_success( __( 'This address is already saved.', 'atmocare' ) );
+		}
+		if ( count( $saved ) >= ATMOCARE_ADDRESS_MAX ) {
+			wp_send_json_error( sprintf( /* translators: %d: number */ __( 'You can save up to %d addresses. Please delete one first.', 'atmocare' ), ATMOCARE_ADDRESS_MAX ), 400 );
+		}
+		atmocare_remember_address( $user, $address );
+		wp_send_json_success( __( 'Address saved. You can choose it on your next order.', 'atmocare' ) );
+	}
+);
+
 // My Account > Addresses: the list and its form, under the two default addresses.
 add_action(
 	'woocommerce_account_edit-address_endpoint',
@@ -445,19 +508,9 @@ add_action(
 		}
 
 		if ( 'save' === $do ) {
-			$address = array();
-			$missing = array();
-			foreach ( atmocare_address_fields() as $key => $field ) {
-				$address[ $key ] = mb_substr( wc_clean( wp_unslash( is_string( $_POST[ $key ] ?? null ) ? $_POST[ $key ] : '' ) ), 0, 200 );
-				if ( ( $field[1] && '' === $address[ $key ] ) || atmocare_invalid( atmocare_field_check( $key ), atmocare_posted( $key ) ) ) {
-					$missing[] = $field[0];
-				}
-			}
-			if ( $address['state'] && ! isset( WC()->countries->get_states( 'AE' )[ $address['state'] ] ) ) {
-				$missing[] = __( 'Emirate', 'atmocare' );
-			}
+			list( $address, $missing ) = atmocare_posted_address();
 			if ( $missing ) {
-				wc_add_notice( sprintf( /* translators: %s: field names */ __( 'Please check these fields: %s.', 'atmocare' ), esc_html( implode( ', ', array_unique( $missing ) ) ) ), 'error' );
+				wc_add_notice( sprintf( /* translators: %s: field names */ __( 'Please check these fields: %s.', 'atmocare' ), esc_html( implode( ', ', $missing ) ) ), 'error' );
 				WC()->session->set( 'atmocare_address_draft', $address );
 				wp_safe_redirect( add_query_arg( 'address', $id ? $id : 'new', $back ) . '#address-form' );
 				exit;

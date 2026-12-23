@@ -148,6 +148,7 @@ add_action(
 		$list = 'edit.php?post_type=page&amp;atmocare_service=service';
 		add_menu_page( __( 'Services', 'atmocare' ), __( 'Services', 'atmocare' ), 'edit_pages', $list, '', 'dashicons-screenoptions', 21 );
 		add_submenu_page( $list, __( 'Services', 'atmocare' ), __( 'All Services', 'atmocare' ), 'edit_pages', $list );
+		add_submenu_page( $list, __( 'Sub Services', 'atmocare' ), __( 'All Sub Services', 'atmocare' ), 'edit_pages', 'edit.php?post_type=page&amp;atmocare_service=project' );
 		add_submenu_page( $list, __( 'Add Service', 'atmocare' ), __( 'Add Service', 'atmocare' ), 'edit_pages', 'post-new.php?post_type=page&amp;atmocare_service=service' );
 		add_submenu_page( $list, __( 'Add Sub Service', 'atmocare' ), __( 'Add Sub Service', 'atmocare' ), 'edit_pages', 'post-new.php?post_type=page&amp;atmocare_service=project' );
 	}
@@ -176,15 +177,15 @@ add_filter(
 		if ( ! $kind ) {
 			return $file;
 		}
-		return 'post-new.php' === $GLOBALS['pagenow'] ? "post-new.php?post_type=page&amp;atmocare_service=$kind" : 'edit.php?post_type=page&amp;atmocare_service=service';
+		return ( 'post-new.php' === $GLOBALS['pagenow'] ? 'post-new.php' : 'edit.php' ) . "?post_type=page&amp;atmocare_service=$kind";
 	}
 );
 
 /**
- * "All" and "Trash" links above the Services list.
+ * "All" and "Trash" links above the Services and Sub Services lists.
  */
 function atmocare_service_views(): array {
-	$url   = admin_url( 'edit.php?post_type=page&atmocare_service=service' );
+	$url   = admin_url( 'edit.php?post_type=page&atmocare_service=' . atmocare_service_screen() );
 	$trash = 'trash' === get_query_var( 'post_status' );
 	$link  = static fn( $href, $label, $current ) => sprintf( '<a href="%s"%s>%s</a>', esc_url( $href ), $current ? ' class="current" aria-current="page"' : '', esc_html( $label ) );
 	return array(
@@ -193,18 +194,19 @@ function atmocare_service_views(): array {
 	);
 }
 
-// The Services list shows only services and sub services; the Pages list shows everything else.
+// Services and sub services have their own lists (QA #83); the Pages list shows everything else.
 add_action(
 	'pre_get_posts',
 	static function ( WP_Query $query ) {
 		if ( 'edit.php' !== $GLOBALS['pagenow'] || ! $query->is_main_query() || 'page' !== $query->get( 'post_type' ) ) {
 			return;
 		}
-		$rule = array( 'key' => '_wp_page_template', 'value' => array_values( ATMOCARE_SERVICE_TEMPLATES ) );
+		$kind = atmocare_service_screen();
+		$rule = array( 'key' => '_wp_page_template', 'value' => $kind ? ATMOCARE_SERVICE_TEMPLATES[ $kind ] : array_values( ATMOCARE_SERVICE_TEMPLATES ) );
 		$query->set(
 			'meta_query', // phpcs:ignore WordPress.DB.SlowDBQuery
-			atmocare_service_screen()
-				? array( $rule + array( 'compare' => 'IN' ) )
+			$kind
+				? array( $rule )
 				: array( 'relation' => 'OR', $rule + array( 'compare' => 'NOT IN' ), array( 'key' => '_wp_page_template', 'compare' => 'NOT EXISTS' ) )
 		);
 	}
@@ -216,18 +218,20 @@ add_action(
 		if ( 'page' !== ( $GLOBALS['typenow'] ?? '' ) ) {
 			return;
 		}
-		$services = (bool) atmocare_service_screen();
+		$kind     = atmocare_service_screen();
+		$services = (bool) $kind;
 		// WordPress counts all pages together, so the totals beside All / Published would be wrong in both lists.
 		add_filter( 'views_edit-page', static fn( $views ) => $services ? atmocare_service_views() : preg_replace( '~\s*<span class="count">.*?</span>~', '', $views ) );
 		if ( ! $services ) {
 			return;
 		}
 		$labels = get_post_type_object( 'page' )->labels;
-		$labels->name         = __( 'Services', 'atmocare' );
-		$labels->add_new_item = __( 'Add Service', 'atmocare' );
-		$labels->search_items = __( 'Search Services', 'atmocare' );
-		add_filter( 'admin_url', static fn( $url, $path ) => 'post-new.php?post_type=page' === $path ? add_query_arg( 'atmocare_service', 'service', $url ) : $url, 10, 2 );
-		add_action( 'restrict_manage_posts', static fn() => print '<input type="hidden" name="atmocare_service" value="service">' ); // Searching stays in this list.
+		$sub    = 'project' === $kind;
+		$labels->name         = $sub ? __( 'Sub Services', 'atmocare' ) : __( 'Services', 'atmocare' );
+		$labels->add_new_item = $sub ? __( 'Add Sub Service', 'atmocare' ) : __( 'Add Service', 'atmocare' );
+		$labels->search_items = $sub ? __( 'Search Sub Services', 'atmocare' ) : __( 'Search Services', 'atmocare' );
+		add_filter( 'admin_url', static fn( $url, $path ) => 'post-new.php?post_type=page' === $path ? add_query_arg( 'atmocare_service', $kind, $url ) : $url, 10, 2 );
+		add_action( 'restrict_manage_posts', static fn() => print '<input type="hidden" name="atmocare_service" value="' . esc_attr( $kind ) . '">' ); // Searching stays in this list.
 	}
 );
 

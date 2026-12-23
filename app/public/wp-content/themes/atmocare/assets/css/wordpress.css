@@ -359,3 +359,7 @@ button.shop-card__cart { border: 0; font-family: inherit; cursor: pointer; }
   .account table.shop_table_responsive .woocommerce-orders-table__cell-order-total { justify-content: flex-end; gap: .3rem; }
   .account table.shop_table_responsive .woocommerce-orders-table__cell-order-total::before { margin-right: auto; }
 }
+
+/* Checkout: "Save this address" */
+.co-save { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin-top: 1.25rem; }
+.co-save .contact-form__status { margin: 0; padding: .55rem .9rem; }

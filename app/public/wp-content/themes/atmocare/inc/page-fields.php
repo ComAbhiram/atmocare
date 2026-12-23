@@ -114,3 +114,22 @@ add_filter(
 
 // The Yoast SEO box of a page always starts open: once collapsed, WordPress kept it that way and it looked missing (QA #75).
 add_filter( 'get_user_option_closedpostboxes_page', static fn( $closed ) => is_array( $closed ) ? array_values( array_diff( $closed, array( 'wpseo_meta' ) ) ) : $closed );
+
+// About page: a value's icon or text cannot be used twice (QA #85).
+foreach ( array( 'icon' => __( 'This icon is already used by another value. Choose a different one.', 'atmocare' ), 'title' => __( 'This value is already in the list.', 'atmocare' ) ) as $atmocare_key => $atmocare_error ) {
+	add_filter(
+		"acf/validate_value/key=field_atmo_about_val_{$atmocare_key}",
+		static function ( $valid, $value ) use ( $atmocare_key, $atmocare_error ) {
+			if ( true !== $valid || ! is_string( $value ) || '' === trim( $value ) ) {
+				return $valid;
+			}
+			$rows = (array) ( $_POST['acf']['field_atmo_about_values_items'] ?? array() ); // phpcs:ignore WordPress.Security.NonceVerification, WordPress.Security.ValidatedSanitizedInput -- checked by SCF; only compared.
+			$same = static fn( $v ) => is_string( $v ) ? mb_strtolower( trim( $v ) ) : '';
+			$used = array_map( static fn( $r ) => is_array( $r ) ? $same( $r[ "field_atmo_about_val_{$atmocare_key}" ] ?? '' ) : '', $rows );
+			return count( array_keys( $used, $same( $value ), true ) ) > 1 ? $atmocare_error : $valid;
+		},
+		10,
+		2
+	);
+}
+unset( $atmocare_key, $atmocare_error );

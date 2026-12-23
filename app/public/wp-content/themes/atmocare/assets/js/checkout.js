@@ -32,6 +32,28 @@
     body.trigger('update_checkout');
   }));
 
+  // "Save this address": keeps the typed address in the account without placing the order
+  document.querySelectorAll('[data-save-address]').forEach(button => button.addEventListener('click', async () => {
+    const note = button.nextElementSibling;
+    const type = button.dataset.saveAddress;
+    const data = new FormData();
+    data.append('action', 'atmocare_save_address');
+    data.append('nonce', button.dataset.nonce);
+    data.append('type', type);
+    button.closest('fieldset, [data-ship-fields]').querySelectorAll(`[name^="${type}_"]`).forEach(field => data.append(field.name, field.value));
+    button.disabled = true;
+    let ok = false, text = '';
+    try {
+      const json = await (await fetch(params.ajax_url, { method: 'POST', body: data, credentials: 'same-origin' })).json();
+      ok = !!json.success;
+      text = typeof json.data === 'string' ? json.data : '';
+    } catch { /* the message below covers it */ }
+    note.textContent = text || 'The address could not be saved. Please try again.';
+    note.dataset.tone = ok ? 'success' : 'error';
+    note.hidden = false;
+    button.disabled = false;
+  }));
+
   // "Create an account" in the login notice
   document.querySelector('[data-create-account]')?.addEventListener('click', event => {
     const box = document.getElementById('createaccount');

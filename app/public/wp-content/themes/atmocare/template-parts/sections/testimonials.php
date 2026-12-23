@@ -84,10 +84,13 @@ $atmocare_photo_n = 0;
 						<?php echo $atmocare_by( $atmocare_t, true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the closure. ?>
 					</figure>
 				<?php elseif ( 'video' === $atmocare_type ) : ?>
-					<?php $atmocare_video = wp_get_attachment_url( (int) ( $atmocare_t['video'] ?? 0 ) ); ?>
+					<?php
+					$atmocare_video  = wp_get_attachment_url( (int) ( $atmocare_t['video'] ?? 0 ) );
+					$atmocare_poster = (string) wp_get_attachment_image_url( atmocare_image_id( $atmocare_t['image'] ?? 0 ), 'large' );
+					?>
 					<div class="testi-tile testi-tile--tall testi-tile--video">
 						<?php if ( $atmocare_video ) : ?>
-							<video src="<?php echo esc_url( $atmocare_video ); ?>" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+							<video src="<?php echo esc_url( $atmocare_video ); ?>" muted loop playsinline <?php echo $atmocare_poster ? 'preload="none" poster="' . esc_url( $atmocare_poster ) . '"' : 'preload="metadata"'; ?> aria-hidden="true"></video>
 							<button class="testi-tile__play" type="button" aria-label="<?php esc_attr_e( 'Play video', 'atmocare' ); ?>" data-testi-video="<?php echo esc_url( $atmocare_video ); ?>"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
 						<?php else : ?>
 							<?php echo $atmocare_img; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>

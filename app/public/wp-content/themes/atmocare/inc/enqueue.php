@@ -117,3 +117,21 @@ add_action(
 		}
 	}
 );
+
+// Staging and live load the minified copy of each theme stylesheet and script (made by scripts/build-assets.sh).
+// Local development loads the source files.
+if ( 'local' !== wp_get_environment_type() && ! ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ) {
+	foreach ( array( 'style_loader_src', 'script_loader_src' ) as $atmocare_hook ) {
+		add_filter(
+			$atmocare_hook,
+			static function ( $src ) {
+				$base = get_theme_file_uri( 'assets/' );
+				if ( is_string( $src ) && str_starts_with( $src, $base ) && preg_match( '#^((?:css|js)/[a-z-]+)\.(css|js)(?=\?|$)#', substr( $src, strlen( $base ) ), $m ) && is_readable( get_theme_file_path( "assets/{$m[1]}.min.{$m[2]}" ) ) ) {
+					return str_replace( "{$m[1]}.{$m[2]}", "{$m[1]}.min.{$m[2]}", $src );
+				}
+				return $src;
+			}
+		);
+	}
+	unset( $atmocare_hook );
+}

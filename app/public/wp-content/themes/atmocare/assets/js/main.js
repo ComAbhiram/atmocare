@@ -583,13 +583,15 @@
     $('[data-testi-prev]', reel).addEventListener('click', () => by(-1));
     $('[data-testi-next]', reel).addEventListener('click', () => by(1));
 
-    // muted clips play only while the reel is on screen
-    const vids = () => $$('video', track);
+    // each muted clip loads and plays only while it is itself on screen
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([e]) => {
         inView = e.isIntersecting;
-        vids().forEach(v => { if (inView && !reduceMotion) v.play().catch(() => {}); else v.pause(); });
       }, { threshold: .15 }).observe(reel);
+      const clips = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
+        if (isIntersecting && !reduceMotion) target.play().catch(() => {}); else target.pause();
+      }), { threshold: .15 });
+      $$('video', track).forEach(v => clips.observe(v));
     } else inView = true;
     requestAnimationFrame(tick);
 

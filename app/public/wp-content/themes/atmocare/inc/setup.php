@@ -80,3 +80,29 @@ add_filter(
 		'image/png'  => 'image/webp',
 	)
 );
+
+// Images the templates print without alternative text use the text of the Media Library, when the editor entered one.
+// Small avatars and the second (hover) photo of a tile repeat what is beside them and stay decorative.
+add_filter(
+	'wp_get_attachment_image_attributes',
+	static function ( array $attr, WP_Post $image, $size ): array {
+		if ( '' === trim( (string) ( $attr['alt'] ?? '' ) ) && 'thumbnail' !== $size && ! str_contains( (string) ( $attr['class'] ?? '' ), '--hover' ) ) {
+			$attr['alt'] = trim( wp_strip_all_tags( (string) get_post_meta( $image->ID, '_wp_attachment_image_alt', true ) ) );
+		}
+		return $attr;
+	},
+	10,
+	3
+);
+
+// Meta keywords: Yoast does not print them; the page's Yoast focus keyphrase is used.
+add_action(
+	'wp_head',
+	static function () {
+		$words = is_singular() ? trim( (string) get_post_meta( get_queried_object_id(), '_yoast_wpseo_focuskw', true ) ) : '';
+		if ( '' !== $words ) {
+			echo '<meta name="keywords" content="' . esc_attr( $words ) . '">' . "\n";
+		}
+	},
+	2
+);

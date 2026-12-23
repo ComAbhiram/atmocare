@@ -10,8 +10,65 @@
 
 defined( 'ABSPATH' ) || exit;
 
-/** Attribute-to-design mapping; labels and options are read from WooCommerce. */
+/**
+ * Attribute terms used by the published products of each category (its subcategories included):
+ * category id => [ taxonomy => term ids ]. Cached; cleared with the category menu (inc/mega-menu.php).
+ */
+function atmocare_shop_category_attributes(): array {
+	$map = get_transient( 'atmocare_shop_attributes' );
+	if ( is_array( $map ) ) {
+		return $map;
+	}
+	global $wpdb;
+	$map        = array();
+	$taxonomies = wc_get_attribute_taxonomy_names();
+	if ( $taxonomies ) {
+		$in   = implode( ',', array_fill( 0, count( $taxonomies ), '%s' ) );
+		$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$wpdb->prepare(
+				"SELECT DISTINCT cat.term_id AS category, attr.taxonomy, attr.term_id FROM {$wpdb->posts} p
+				INNER JOIN {$wpdb->term_relationships} cr ON cr.object_id = p.ID INNER JOIN {$wpdb->term_taxonomy} cat ON cat.term_taxonomy_id = cr.term_taxonomy_id AND cat.taxonomy = 'product_cat'
+				INNER JOIN {$wpdb->term_relationships} ar ON ar.object_id = p.ID INNER JOIN {$wpdb->term_taxonomy} attr ON attr.term_taxonomy_id = ar.term_taxonomy_id AND attr.taxonomy IN ($in)
+				WHERE p.post_type = 'product' AND p.post_status = 'publish'", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- placeholders only.
+				$taxonomies
+			)
+		);
+		foreach ( $rows as $row ) {
+			foreach ( array_merge( array( (int) $row->category ), get_ancestors( (int) $row->category, 'product_cat', 'taxonomy' ) ) as $id ) {
+				$map[ $id ][ $row->taxonomy ][ (int) $row->term_id ] = (int) $row->term_id;
+			}
+		}
+	}
+	set_transient( 'atmocare_shop_attributes', $map, DAY_IN_SECONDS );
+	return $map;
+}
+
+/** Filter groups of one category: the designed ones first, then every other attribute its products use with at least two options. */
+function atmocare_shop_category_groups( WP_Term $category ): array {
+	$used = atmocare_shop_category_attributes()[ $category->term_id ] ?? array();
+	return array_filter( atmocare_shop_groups(), static fn( $group ) => $group['branch'] === $category->slug || count( $used[ $group['taxonomy'] ] ?? array() ) > 1 );
+}
+
+/** The designed groups, then the shop's other attributes (as check lists); labels and options are read from WooCommerce. */
 function atmocare_shop_groups(): array {
+	static $groups;
+	if ( isset( $groups ) ) {
+		return $groups;
+	}
+	$groups = atmocare_shop_designed_groups();
+	$taken  = array_column( $groups, 'taxonomy' );
+	foreach ( wc_get_attribute_taxonomies() as $attribute ) {
+		$taxonomy = wc_attribute_taxonomy_name( $attribute->attribute_name );
+		if ( taxonomy_exists( $taxonomy ) && ! in_array( $taxonomy, $taken, true ) ) {
+			// Prefixed, so an attribute called "name" or "order" cannot collide with a WordPress query variable.
+			$groups[ 'attr_' . sanitize_key( $attribute->attribute_name ) ] = array( 'taxonomy' => $taxonomy, 'branch' => '', 'layout' => 'check' );
+		}
+	}
+	return $groups;
+}
+
+/** Attribute-to-design mapping of the approved layout. */
+function atmocare_shop_designed_groups(): array {
 	return array(
 		'coverage'   => array( 'taxonomy' => 'pa_coverage', 'branch' => 'scent-solutions', 'layout' => 'check' ),
 		'usage'      => array( 'taxonomy' => 'pa_usage', 'branch' => 'scent-solutions', 'layout' => 'icon' ),
@@ -152,9 +209,10 @@ add_action( 'woocommerce_product_query', function ( WP_Query $query ) {
 
 /** Bounded existence query: options narrow against other groups, never their own group. */
 function atmocare_shop_option_available( string $group, string $value ): bool {
+	static $known = array(); // An attribute can be listed under more than one category.
 	$state = atmocare_shop_state();
 	$state[ $group ] = array( $value );
-	return atmocare_shop_has_products( $state );
+	return $known[ $group . '|' . $value ] ??= atmocare_shop_has_products( $state );
 }
 
 /** Whether the current list would show anything with this filter state, optionally inside one category. */

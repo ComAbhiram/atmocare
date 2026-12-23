@@ -151,7 +151,7 @@ add_filter( 'woocommerce_product_review_comment_form_args', function ( $args ) {
 		$args['comment_field'] = preg_replace( '/<div class="comment-form-rating">.*?<\/div>/s', $rating, $args['comment_field'], 1 );
 	}
 	// One message per field, shown by product.js (QA #10, #11).
-	$error = static fn( string $id, string $text ): string => '<p class="field__error" id="' . $id . '-err" hidden>' . esc_html( $text ) . '</p>';
+	$error = static fn( string $id, string $text ): string => '<p class="field__error" id="' . $id . '-err" data-invalid="' . esc_attr( 'comment' === $id ? atmocare_invalid( 'message', '<b>' ) : atmocare_invalid( 'author' === $id ? 'name' : 'email', '1' ) ) . '" hidden>' . esc_html( $text ) . '</p>';
 	$args['comment_field'] .= $error( 'comment', __( 'Please write your review.', 'atmocare' ) );
 	foreach ( array( 'author' => __( 'Please enter your name.', 'atmocare' ), 'email' => __( 'Please enter a valid email address.', 'atmocare' ) ) as $id => $text ) {
 		if ( isset( $args['fields'][ $id ] ) ) {

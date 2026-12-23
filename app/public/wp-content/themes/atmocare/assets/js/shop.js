@@ -143,6 +143,8 @@
   });
   // Desktop mirrors the approved auto-apply behavior; mobile batches changes until Apply.
   form.addEventListener('change', event => {
+    // An attribute can be listed under several categories: keep its copies in step.
+    if (event.target.type === 'checkbox') form.querySelectorAll('input[type="checkbox"]').forEach(box => { if (box.name === event.target.name && box.value === event.target.value) box.checked = event.target.checked; });
     if (desktop.matches && ['checkbox', 'range'].includes(event.target.type)) form.requestSubmit();
   });
   find('[data-shop-orderby]')?.addEventListener('change', () => form.requestSubmit());

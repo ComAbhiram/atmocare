@@ -33,3 +33,15 @@
   .shop .shop-bar__count { display: block; }
   .shop-bar__start { flex-wrap: wrap; gap: .75rem; }
 }
+/* Sidebar: current category, subcategories, thumbnails (QA #31, #69, #71) */
+.filter-acc__name { display: inline-flex; align-items: center; gap: .6rem; }
+.filter-acc__thumb { flex: none; width: 1.75rem; height: 1.75rem; border-radius: 50%; object-fit: cover; }
+.shop-filters .filter-acc__head:is([aria-current], .is-current), .filter-subcats a[aria-current] { color: var(--brand-purple); font-weight: 500; }
+.filter-subcats { display: grid; gap: .15rem; margin: 0 0 .5rem; padding: 0 0 0 .9rem; border-left: 2px solid var(--line); list-style: none; }
+.filter-subcats a { display: block; padding: .4rem 0; font-size: .9375rem; transition: color .25s; }
+.filter-subcats a:hover { color: var(--brand-purple); }
+.filter-subcats li:has([aria-current]) { box-shadow: -2px 0 0 -.05rem var(--brand-purple); margin-left: -.9rem; padding-left: .9rem; }
+/* Cards in one row keep their price and buttons on one line, however long the text above is (QA #33) */
+:is(.swiper-slide, li) > .shop-card { height: 100%; }
+.shop-card > .shop-card__body { flex: 1; }
+.shop-card__price { margin-top: auto; }

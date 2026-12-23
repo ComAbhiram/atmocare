@@ -5,7 +5,7 @@
   if (!form) return;
   const status = form.querySelector('[data-form-status]');
   const submit = form.querySelector('[type="submit"]');
-  const fields = [...form.querySelectorAll('.field__input[required]')];
+  const fields = [...form.querySelectorAll('.field__input')];
   const codeEl = form.querySelector('[data-captcha-code]');
   const codeInput = form.querySelector('#cf-code');
 
@@ -34,17 +34,36 @@
     codeInput.focus();
   });
 
+  let quietTimer = 0;
+  const quiet = () => { clearTimeout(quietTimer); status.hidden = true; status.textContent = ''; };
   const say = (msg, tone) => {
+    clearTimeout(quietTimer);
+    if (tone === 'success') quietTimer = setTimeout(quiet, 8000);
     status.textContent = msg;
     status.dataset.tone = tone;
     status.hidden = false;
   };
   newCode();
 
+  // Same rules as inc/validation.php, which repeats them on the server.
+  const digits = v => v.replace(/\D/g, '').length;
+  const RULES = {
+    name: v => /^[\p{L}\p{M}][\p{L}\p{M} .'’-]*$/u.test(v),
+    email: v => /^[^\s@<>]+@[^\s@<>]+\.[a-z][a-z0-9-]*[a-z0-9]$/i.test(v),
+    phone: v => /^\+?[0-9 ()-]+$/.test(v) && digits(v) >= 7 && digits(v) <= 15,
+    location: v => /^[\p{L}\p{M}\p{N} ,.'’()/&-]+$/u.test(v) && /\p{L}/u.test(v),
+    comments: v => !/<[/!a-z][^>]*>/i.test(v),
+    captcha: v => v.toUpperCase() === code,
+  };
   const check = input => {
-    let ok = input.checkValidity() && input.value.trim() !== '';
-    if (input === codeInput) ok = input.value.trim().toUpperCase() === code;
+    const value = input.value.trim();
+    const empty = value === '';
+    const ok = empty ? !input.required : RULES[input.name](value);
     const err = document.getElementById(input.id + '-err');
+    if (err && !ok) {
+      err.dataset.required ??= err.textContent;
+      err.textContent = empty ? err.dataset.required : err.dataset.invalid;
+    }
     input.setAttribute('aria-invalid', String(!ok));
     if (err) {
       err.hidden = ok;
@@ -56,10 +75,14 @@
 
   fields.forEach(input => {
     input.addEventListener('blur', () => { if (input.value) check(input); });
-    input.addEventListener('input', () => { if (input.getAttribute('aria-invalid') === 'true') check(input); });
+    input.addEventListener('input', () => {
+      if (input.getAttribute('aria-invalid') === 'true') check(input);
+      // The summary message goes once every field is right; a thank-you message goes when a new enquiry is started.
+      if (status.dataset.tone === 'success' || !form.querySelector('[aria-invalid="true"]')) quiet();
+    });
   });
   const phone = form.querySelector('#cf-phone');
-  phone.addEventListener('input', () => { phone.value = phone.value.replace(/[^0-9+ ]/g, ''); });
+  phone.addEventListener('input', () => { phone.value = phone.value.replace(/[^0-9+ ()-]/g, ''); });
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
@@ -76,7 +99,8 @@
       const res = await fetch(endpoint, { method: 'POST', body: data, credentials: 'same-origin', headers: { Accept: 'application/json' } });
       const json = await res.json().catch(() => ({}));
       if (!res.ok || !json.success) {
-        if (json.data?.field === 'captcha') { codeInput.value = ''; codeInput.setAttribute('aria-invalid', 'true'); }
+        if (json.data?.field === 'captcha') codeInput.value = '';
+        if (json.data?.field) form.elements.namedItem(json.data.field)?.setAttribute('aria-invalid', 'true');
         throw new Error(json.data?.message || '');
       }
       form.reset();

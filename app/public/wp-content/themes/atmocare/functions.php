@@ -16,6 +16,7 @@ require get_theme_file_path( 'inc/page-fields.php' );
 require get_theme_file_path( 'inc/scf.php' );
 require get_theme_file_path( 'inc/menus.php' );
 require get_theme_file_path( 'inc/services.php' );
+require get_theme_file_path( 'inc/validation.php' );
 require get_theme_file_path( 'inc/contact-form.php' );
 require get_theme_file_path( 'inc/legacy-redirects.php' );
 require get_theme_file_path( 'inc/security.php' );

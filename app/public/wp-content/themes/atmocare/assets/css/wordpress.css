@@ -324,3 +324,7 @@ main > .woocommerce-notices-wrapper:not(:empty), main > .woocommerce > .woocomme
   .site-header__actions .icon-btn { width: 2.25rem; }
   .site-header__logo img { max-width: 7.5rem; height: auto; }
 }
+
+/* Enquiry form messages (QA #27) */
+.cu-fields .contact-form__status { justify-self: start; margin: -.5rem 0 0; padding: .55rem .9rem; }
+.contact-form__status[hidden] { display: none; }

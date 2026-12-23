@@ -266,7 +266,21 @@
       return ok;
     };
     const checkRating = () => !rates.length || mark(rates, 'rating', !rates[0].required || rates.some(rate => rate.checked));
-    const checkInput = input => mark([input], input.id, input.checkValidity() && (!input.required || input.value.trim() !== ''));
+    // Same rules as inc/validation.php.
+    const RULES = {
+      comment: v => !/<[/!a-z][^>]*>/i.test(v),
+      author: v => /^[\p{L}\p{M}][\p{L}\p{M} .'’-]*$/u.test(v),
+      email: v => /^[^\s@<>]+@[^\s@<>]+\.[a-z][a-z0-9-]*[a-z0-9]$/i.test(v),
+    };
+    const checkInput = input => {
+      const value = input.value.trim();
+      const error = document.getElementById(input.id + '-err');
+      if (error?.dataset.invalid) {
+        error.dataset.required ??= error.textContent;
+        error.textContent = value ? error.dataset.invalid : error.dataset.required;
+      }
+      return mark([input], input.id, value ? RULES[input.id](value) : !input.required);
+    };
     rates.forEach(rate => rate.addEventListener('change', checkRating));
     inputs.forEach(input => input.addEventListener('input', () => { if (input.getAttribute('aria-invalid') === 'true') checkInput(input); }));
     window.addEventListener('submit', event => {

@@ -323,11 +323,11 @@
       try {
         const res = await fetch(url, { signal: searchAbort.signal, credentials: 'same-origin' });
         const list = res.ok ? await res.json() : [];
-        label.textContent = term ? `${list.length} result${list.length === 1 ? '' : 's'}` : popularLabel;
+        label.textContent = !term ? popularLabel : list.length ? `${list.length} result${list.length === 1 ? '' : 's'}` : 'No results';
         results.innerHTML = list.map(p => {
           const img = p.image ? `<img src="${esc(p.image)}" alt="" width="56" height="56" loading="lazy">` : '';
           return `<li><a href="${esc(p.permalink)}"><span class="search-panel__thumb">${img}</span><span>${esc(p.name)}</span></a></li>`;
-        }).join('') || '<li class="search-panel__empty">No products found. Try “diffuser” or “oil”.</li>';
+        }).join('') || `<li class="search-panel__empty">${esc(`No products found for “${term}”. Try “diffuser” or “oil”.`)}</li>`;
       } catch (err) { if (err.name !== 'AbortError') results.innerHTML = ''; }
     }, term ? 200 : 0);
   };

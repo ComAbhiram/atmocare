@@ -33,7 +33,12 @@ wp_parse_str( (string) wp_parse_url( atmocare_shop_base_url(), PHP_URL_QUERY ), 
 				<?php if ( ! is_wp_error( $atmocare_categories ) ) : ?>
 					<?php foreach ( $atmocare_categories as $atmocare_category ) : ?>
 						<?php
-						$atmocare_branch = array_filter( $atmocare_groups, static fn( $group ) => $group['branch'] === $atmocare_category->slug );
+						$atmocare_branch = atmocare_shop_category_groups( $atmocare_category );
+						$atmocare_used   = atmocare_shop_category_attributes()[ $atmocare_category->term_id ] ?? array();
+						$atmocare_subs   = get_terms( array( 'taxonomy' => 'product_cat', 'hide_empty' => true, 'parent' => $atmocare_category->term_id, 'orderby' => 'menu_order' ) );
+						$atmocare_subs   = is_wp_error( $atmocare_subs ) ? array() : $atmocare_subs;
+						$atmocare_thumb  = atmocare_image( atmocare_category_thumbnail( $atmocare_category->term_id ), 'thumbnail', array( 'class' => 'filter-acc__thumb', 'alt' => '', 'loading' => 'lazy' ) );
+						$atmocare_here   = is_product_category( $atmocare_category->term_id );
 						$atmocare_link = get_term_link( $atmocare_category );
 						if ( is_wp_error( $atmocare_link ) ) {
 							continue;
@@ -47,30 +52,42 @@ wp_parse_str( (string) wp_parse_url( atmocare_shop_base_url(), PHP_URL_QUERY ), 
 							$atmocare_link = add_query_arg( 'show', implode( ',', $atmocare_state['show'] ), $atmocare_link );
 						}
 						$atmocare_open = (bool) $atmocare_current;
-						foreach ( array_keys( $atmocare_branch ) as $atmocare_name ) {
-							$atmocare_open = $atmocare_open || ! empty( $atmocare_state[ $atmocare_name ] );
+						foreach ( $atmocare_branch as $atmocare_name => $atmocare_group ) {
+							// A shared attribute opens only the category it was designed for.
+							$atmocare_open = $atmocare_open || ( ! empty( $atmocare_state[ $atmocare_name ] ) && in_array( $atmocare_group['branch'], array( '', $atmocare_category->slug ), true ) );
 						}
 						?>
-						<?php if ( $atmocare_branch ) : ?>
+						<?php if ( $atmocare_branch || $atmocare_subs ) : ?>
 							<details class="filter-acc" data-branch="<?php echo esc_attr( $atmocare_category->slug ); ?>" <?php echo $atmocare_open ? 'open' : ''; ?>>
-								<summary class="filter-acc__head"><?php echo esc_html( $atmocare_category->name ); ?><?php echo atmocare_icon( 'i-chevron', 'filter-acc__chev' ); ?></summary>
+								<summary class="filter-acc__head<?php echo $atmocare_here ? ' is-current' : ''; ?>"><span class="filter-acc__name"><?php echo $atmocare_thumb; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core image helper. ?><?php echo esc_html( $atmocare_category->name ); ?></span><?php echo atmocare_icon( 'i-chevron', 'filter-acc__chev' ); ?></summary>
 								<div class="filter-acc__body">
-									<?php if ( ! is_product_category( $atmocare_category->term_id ) ) : ?>
+									<?php if ( ! $atmocare_here ) : ?>
 										<a class="shop-category-link" href="<?php echo esc_url( $atmocare_link ); ?>"><?php echo esc_html( sprintf( __( 'View all %s', 'atmocare' ), $atmocare_category->name ) ); ?></a>
 									<?php endif; ?>
+									<?php if ( $atmocare_subs ) : ?>
+										<ul class="filter-subcats" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: category */ __( '%s subcategories', 'atmocare' ), $atmocare_category->name ) ); ?>">
+											<?php foreach ( $atmocare_subs as $atmocare_sub ) : ?>
+												<?php $atmocare_sub_url = get_term_link( $atmocare_sub ); ?>
+												<?php if ( ! is_wp_error( $atmocare_sub_url ) ) : ?>
+													<li><a href="<?php echo esc_url( $atmocare_sub_url ); ?>"<?php echo is_product_category( $atmocare_sub->term_id ) ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $atmocare_sub->name ); ?></a></li>
+												<?php endif; ?>
+											<?php endforeach; ?>
+										</ul>
+									<?php endif; ?>
 									<?php foreach ( $atmocare_branch as $atmocare_name => $atmocare_group ) : ?>
-										<?php get_template_part( 'template-parts/shop/filter-group', null, array( 'name' => $atmocare_name, 'group' => $atmocare_group ) ); ?>
+										<?php $atmocare_designed = $atmocare_group['branch'] === $atmocare_category->slug; ?>
+										<?php get_template_part( 'template-parts/shop/filter-group', null, array( 'name' => $atmocare_name, 'group' => $atmocare_group, 'terms' => $atmocare_designed ? array() : array_values( $atmocare_used[ $atmocare_group['taxonomy'] ] ?? array() ), 'open' => array_key_first( $atmocare_branch ) === $atmocare_name ) ); ?>
 										<?php $atmocare_rendered[] = $atmocare_name; ?>
 									<?php endforeach; ?>
 								</div>
 							</details>
 						<?php else : ?>
-							<a class="filter-acc__head" href="<?php echo esc_url( $atmocare_link ); ?>" <?php echo is_product_category( $atmocare_category->term_id ) ? 'aria-current="page"' : ''; ?>><?php echo esc_html( $atmocare_category->name ); ?></a>
+							<a class="filter-acc__head" href="<?php echo esc_url( $atmocare_link ); ?>" <?php echo $atmocare_here ? 'aria-current="page"' : ''; ?>><span class="filter-acc__name"><?php echo $atmocare_thumb; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core image helper. ?><?php echo esc_html( $atmocare_category->name ); ?></span></a>
 						<?php endif; ?>
 					<?php endforeach; ?>
 				<?php endif; ?>
 				<?php // Never lose an attribute group when its category is empty, renamed or removed. ?>
-				<?php foreach ( $atmocare_current ? array() : array_diff( array_keys( $atmocare_groups ), $atmocare_rendered ) as $atmocare_name ) : ?>
+				<?php foreach ( $atmocare_current ? array() : array_diff( array_keys( atmocare_shop_designed_groups() ), $atmocare_rendered ) as $atmocare_name ) : ?>
 					<?php get_template_part( 'template-parts/shop/filter-group', null, array( 'name' => $atmocare_name, 'group' => $atmocare_groups[ $atmocare_name ] ) ); ?>
 				<?php endforeach; ?>
 			</div>

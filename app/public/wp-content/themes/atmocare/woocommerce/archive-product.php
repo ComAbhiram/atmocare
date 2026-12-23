@@ -43,6 +43,9 @@ remove_action( 'woocommerce_no_products_found', 'wc_no_products_found', 10 );
 			<div class="page-hero__frame">
 				<?php
 				$atmocare_banner = atmocare_image( atmocare_field( 'banner_image', $atmocare_context ), 'full', array( 'class' => 'page-hero__img', 'alt' => '', 'loading' => 'eager', 'fetchpriority' => 'high', 'data-shop-banner' => '' ) );
+				if ( ! $atmocare_banner && $atmocare_term ) { // Then the category thumbnail, then the shop banner.
+					$atmocare_banner = atmocare_image( atmocare_category_thumbnail( $atmocare_term->term_id ), 'full', array( 'class' => 'page-hero__img', 'alt' => '', 'loading' => 'eager', 'fetchpriority' => 'high', 'data-shop-banner' => '' ) );
+				}
 				if ( ! $atmocare_banner && $atmocare_term ) {
 					$atmocare_banner = atmocare_image( atmocare_field( 'banner_image', wc_get_page_id( 'shop' ) ), 'full', array( 'class' => 'page-hero__img', 'alt' => '', 'loading' => 'eager', 'fetchpriority' => 'high', 'data-shop-banner' => '' ) );
 				}

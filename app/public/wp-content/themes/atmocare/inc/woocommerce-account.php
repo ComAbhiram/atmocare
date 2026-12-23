@@ -449,15 +449,12 @@ add_action(
 			$missing = array();
 			foreach ( atmocare_address_fields() as $key => $field ) {
 				$address[ $key ] = mb_substr( wc_clean( wp_unslash( is_string( $_POST[ $key ] ?? null ) ? $_POST[ $key ] : '' ) ), 0, 200 );
-				if ( $field[1] && '' === $address[ $key ] ) {
+				if ( ( $field[1] && '' === $address[ $key ] ) || atmocare_invalid( atmocare_field_check( $key ), atmocare_posted( $key ) ) ) {
 					$missing[] = $field[0];
 				}
 			}
 			if ( $address['state'] && ! isset( WC()->countries->get_states( 'AE' )[ $address['state'] ] ) ) {
 				$missing[] = __( 'Emirate', 'atmocare' );
-			}
-			if ( $address['phone'] && ! WC_Validation::is_phone( $address['phone'] ) ) {
-				$missing[] = __( 'Phone', 'atmocare' );
 			}
 			if ( $missing ) {
 				wc_add_notice( sprintf( /* translators: %s: field names */ __( 'Please check these fields: %s.', 'atmocare' ), esc_html( implode( ', ', array_unique( $missing ) ) ) ), 'error' );

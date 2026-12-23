@@ -113,11 +113,15 @@ add_action(
 					'q' => array(
 						'type'              => 'string',
 						'default'           => '',
-						'sanitize_callback' => 'sanitize_text_field',
+						'sanitize_callback' => 'wp_check_invalid_utf8', // Cleaned below: an entry that is only code or symbols finds nothing.
 					),
 				),
 				'callback'            => static function ( WP_REST_Request $request ) {
-					$term    = mb_substr( trim( (string) $request['q'] ), 0, 100 );
+					$typed   = trim( (string) $request['q'] );
+					$term    = mb_substr( sanitize_text_field( $typed ), 0, 100 );
+					if ( '' !== $typed && ! preg_match( '/[\p{L}\p{N}]/u', $term ) ) {
+						return rest_ensure_response( array() );
+					}
 					$visible = wc_get_product_visibility_term_ids();
 					$hidden  = array( $visible['exclude-from-search'] );
 					if ( 'yes' === get_option( 'woocommerce_hide_out_of_stock_items' ) ) {

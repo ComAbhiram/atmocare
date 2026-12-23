@@ -58,9 +58,24 @@ function atmocare_mega_categories(): array {
 }
 
 foreach ( array( 'save_post_product', 'deleted_post', 'created_product_cat', 'edited_product_cat', 'delete_product_cat', 'woocommerce_update_product' ) as $atmocare_hook ) {
-	add_action( $atmocare_hook, static fn() => delete_transient( 'atmocare_mega_menu' ) );
+	add_action(
+		$atmocare_hook,
+		static function () {
+			delete_transient( 'atmocare_mega_menu' );
+			delete_transient( 'atmocare_shop_attributes' );
+		}
+	);
 }
 unset( $atmocare_hook );
+
+/**
+ * Image set as "Thumbnail" on Products > Categories (QA #69); 0 when there is none.
+ *
+ * @param int $term_id Category.
+ */
+function atmocare_category_thumbnail( int $term_id ): int {
+	return atmocare_image_id( get_term_meta( $term_id, 'thumbnail_id', true ) );
+}
 
 /**
  * Whether a menu item (from atmocare_menu_items()) is the mega menu trigger.
@@ -100,7 +115,7 @@ function atmocare_mega_menu_desktop( array $item ): void {
 					<?php
 					$term  = $cat['term'];
 					$ctx   = 'term_' . $term->term_id;
-					$image = atmocare_image_id( atmocare_field( 'menu_image', $ctx ) ) ?: atmocare_image_id( atmocare_field( 'banner_image', $ctx ) );
+					$image = atmocare_image_id( atmocare_field( 'menu_image', $ctx ) ) ?: atmocare_category_thumbnail( $term->term_id ) ?: atmocare_image_id( atmocare_field( 'banner_image', $ctx ) );
 					$line  = atmocare_text( 'banner_text', $ctx );
 					$url   = get_term_link( $term );
 					?>

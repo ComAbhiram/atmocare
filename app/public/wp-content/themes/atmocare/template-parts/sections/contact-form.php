@@ -45,26 +45,27 @@ $atmocare_required = __( '%s (required)', 'atmocare' );
 						<div class="field">
 							<label class="visually-hidden" for="cf-name"><?php echo esc_html( sprintf( $atmocare_required, $atmocare_t['name'] ) ); ?></label>
 							<input class="field__input" id="cf-name" name="name" type="text" placeholder="<?php echo esc_attr( $atmocare_t['name'] . ' *' ); ?>" autocomplete="name" maxlength="200" required>
-							<p class="field__error" id="cf-name-err" hidden><?php echo esc_html( $atmocare_t['name_err'] ); ?></p>
+							<p class="field__error" id="cf-name-err" data-invalid="<?php echo esc_attr( atmocare_invalid( 'name', '1' ) ); ?>" hidden><?php echo esc_html( $atmocare_t['name_err'] ); ?></p>
 						</div>
 						<div class="field">
 							<label class="visually-hidden" for="cf-email"><?php echo esc_html( sprintf( $atmocare_required, $atmocare_t['email'] ) ); ?></label>
 							<input class="field__input" id="cf-email" name="email" type="email" placeholder="<?php echo esc_attr( $atmocare_t['email'] . ' *' ); ?>" autocomplete="email" maxlength="200" required>
-							<p class="field__error" id="cf-email-err" hidden><?php echo esc_html( $atmocare_t['email_err'] ); ?></p>
+							<p class="field__error" id="cf-email-err" data-invalid="<?php echo esc_attr( atmocare_invalid( 'email', '1' ) ); ?>" hidden><?php echo esc_html( $atmocare_t['email_err'] ); ?></p>
 						</div>
 						<div class="field">
 							<label class="visually-hidden" for="cf-phone"><?php echo esc_html( sprintf( $atmocare_required, $atmocare_t['phone'] ) ); ?></label>
-							<input class="field__input" id="cf-phone" name="phone" type="tel" placeholder="<?php echo esc_attr( $atmocare_t['phone'] . ' *' ); ?>" autocomplete="tel" inputmode="tel" maxlength="15" pattern="[0-9+ ]{4,15}" required>
-							<p class="field__error" id="cf-phone-err" hidden><?php echo esc_html( $atmocare_t['phone_err'] ); ?></p>
+							<input class="field__input" id="cf-phone" name="phone" type="tel" placeholder="<?php echo esc_attr( $atmocare_t['phone'] . ' *' ); ?>" autocomplete="tel" inputmode="tel" maxlength="20" required>
+							<p class="field__error" id="cf-phone-err" data-invalid="<?php echo esc_attr( atmocare_invalid( 'phone', '1' ) ); ?>" hidden><?php echo esc_html( $atmocare_t['phone_err'] ); ?></p>
 						</div>
 						<div class="field">
 							<label class="visually-hidden" for="cf-location"><?php echo esc_html( sprintf( $atmocare_required, $atmocare_t['location'] ) ); ?></label>
 							<input class="field__input" id="cf-location" name="location" type="text" placeholder="<?php echo esc_attr( $atmocare_t['location'] . ' *' ); ?>" autocomplete="address-level2" maxlength="200" required>
-							<p class="field__error" id="cf-location-err" hidden><?php echo esc_html( $atmocare_t['location_err'] ); ?></p>
+							<p class="field__error" id="cf-location-err" data-invalid="<?php echo esc_attr( atmocare_invalid( 'place', '<' ) ); ?>" hidden><?php echo esc_html( $atmocare_t['location_err'] ); ?></p>
 						</div>
 						<div class="field field--full">
 							<label class="visually-hidden" for="cf-comments"><?php echo esc_html( $atmocare_t['comments'] ); ?></label>
 							<textarea class="field__input field__input--area" id="cf-comments" name="comments" rows="4" maxlength="5000" placeholder="<?php echo esc_attr( $atmocare_t['comments'] ); ?>"></textarea>
+							<p class="field__error" id="cf-comments-err" data-invalid="<?php echo esc_attr( atmocare_invalid( 'message', '<b>' ) ); ?>" hidden></p>
 						</div>
 						<div class="field field--full" data-captcha>
 							<label class="visually-hidden" for="cf-code"><?php echo esc_html( sprintf( $atmocare_required, $atmocare_t['code'] ) ); ?></label>
@@ -73,7 +74,7 @@ $atmocare_required = __( '%s (required)', 'atmocare' );
 								<button class="cu-captcha__refresh" type="button" aria-label="<?php esc_attr_e( 'Show a new code', 'atmocare' ); ?>" data-captcha-refresh><?php echo atmocare_icon( 'i-refresh', 'icon icon--sm' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
 								<input class="field__input" id="cf-code" name="captcha" type="text" placeholder="<?php echo esc_attr( $atmocare_t['code'] . ' *' ); ?>" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="5" required>
 							</div>
-							<p class="field__error" id="cf-code-err" hidden><?php echo esc_html( $atmocare_t['code_err'] ); ?></p>
+							<p class="field__error" id="cf-code-err" data-required="<?php esc_attr_e( 'Please enter the code shown.', 'atmocare' ); ?>" data-invalid="<?php echo esc_attr( $atmocare_t['code_err'] ); ?>" hidden><?php echo esc_html( $atmocare_t['code_err'] ); ?></p>
 						</div>
 					</div>
 					<div class="cu-fields__foot">

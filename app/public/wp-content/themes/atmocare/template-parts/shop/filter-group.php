@@ -5,11 +5,14 @@ $atmocare_name = $args['name'];
 $atmocare_group = $args['group'];
 $atmocare_label = wc_attribute_label( $atmocare_group['taxonomy'] );
 $atmocare_terms = taxonomy_exists( $atmocare_group['taxonomy'] ) ? get_terms( array( 'taxonomy' => $atmocare_group['taxonomy'], 'hide_empty' => false, 'orderby' => 'menu_order' ) ) : array();
+if ( ! empty( $args['terms'] ) && ! is_wp_error( $atmocare_terms ) ) { // Only the options this category uses.
+	$atmocare_terms = array_filter( $atmocare_terms, static fn( $term ) => in_array( $term->term_id, $args['terms'], true ) );
+}
 $atmocare_selected = atmocare_shop_state()[ $atmocare_name ];
 $atmocare_tile = 'check' !== $atmocare_group['layout'];
 $atmocare_icons = array( 'home', 'office', 'hotel', 'retail', 'commercial', 'car' );
 ?>
-<details class="filter-subacc" <?php echo $atmocare_selected || in_array( $atmocare_name, array( 'coverage', 'collection' ), true ) ? 'open' : ''; ?>>
+<details class="filter-subacc" <?php echo $atmocare_selected || in_array( $atmocare_name, array( 'coverage', 'collection' ), true ) || ! empty( $args['open'] ) ? 'open' : ''; ?>>
 	<summary class="filter-sub filter-subacc__head"><?php echo esc_html( $atmocare_label ); ?><?php echo atmocare_icon( 'i-chevron', 'filter-acc__chev' ); ?></summary>
 	<fieldset>
 		<legend class="visually-hidden"><?php echo esc_html( $atmocare_label ); ?></legend>

@@ -121,7 +121,7 @@ function atmocare_contact_texts(): array {
 		'email'        => __( 'Email ID', 'atmocare' ),
 		'email_err'    => __( 'Please enter a valid email address.', 'atmocare' ),
 		'phone'        => __( 'Phone', 'atmocare' ),
-		'phone_err'    => __( 'Please enter a phone number (digits only).', 'atmocare' ),
+		'phone_err'    => __( 'Please enter your phone number.', 'atmocare' ),
 		'location'     => __( 'Location', 'atmocare' ),
 		'location_err' => __( 'Please enter your location.', 'atmocare' ),
 		'comments'     => __( 'Message / Requirement', 'atmocare' ),
@@ -198,8 +198,14 @@ function atmocare_contact_submit(): void {
 		'location' => sanitize_text_field( wp_unslash( $_POST['location'] ?? '' ) ),
 		'comments' => sanitize_textarea_field( wp_unslash( $_POST['comments'] ?? '' ) ),
 	);
-	if ( '' === $data['name'] || ! is_email( $data['email'] ) || strlen( preg_replace( '/\D/', '', $data['phone'] ) ) < 4 || strlen( $data['phone'] ) > 15 || '' === $data['location'] ) {
+	if ( '' === $data['name'] || '' === $data['email'] || '' === $data['phone'] || '' === $data['location'] ) {
 		$fail( __( 'Please check the highlighted fields.', 'atmocare' ) );
+	}
+	foreach ( array( 'name' => 'name', 'email' => 'email', 'phone' => 'phone', 'location' => 'place', 'comments' => 'message' ) as $field => $check ) {
+		$message = atmocare_invalid( $check, atmocare_posted( $field ) );
+		if ( $message ) {
+			$fail( $message, 400, $field );
+		}
 	}
 	foreach ( $data as $key => $value ) {
 		$data[ $key ] = mb_substr( $value, 0, 'comments' === $key ? 5000 : 200 );

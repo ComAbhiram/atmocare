@@ -89,6 +89,48 @@ if ( ! is_admin() ) {
 }
 
 /**
+ * Sub-service pages used by the cards of a service.
+ *
+ * @return int[]
+ */
+function atmocare_service_card_pages( int $service ): array {
+	return array_filter( array_map( static fn( $c ) => absint( $c['page'] ?? 0 ), array_filter( (array) atmocare_field( 'projects_cards', $service ), 'is_array' ) ) );
+}
+
+// A new sub service starts under the first service. Once another service has a card for it, and its own parent has none,
+// it moves there, so its breadcrumb and address name the right service (QA #82).
+add_action(
+	'acf/save_post',
+	static function ( $post_id ) {
+		if ( ! is_numeric( $post_id ) || 'publish' !== get_post_status( (int) $post_id ) || ATMOCARE_SERVICE_TEMPLATES['service'] !== get_page_template_slug( (int) $post_id ) ) {
+			return;
+		}
+		foreach ( atmocare_service_card_pages( (int) $post_id ) as $page ) {
+			$parent = wp_get_post_parent_id( $page );
+			if ( (int) $post_id !== $parent && ATMOCARE_SERVICE_TEMPLATES['project'] === get_page_template_slug( $page ) && ( ! $parent || ! in_array( $page, atmocare_service_card_pages( $parent ), true ) ) ) {
+				wp_update_post( array( 'ID' => $page, 'post_parent' => (int) $post_id ) );
+			}
+		}
+	},
+	20
+);
+
+// The same sub service cannot be chosen in two cards (QA #84).
+add_filter(
+	'acf/validate_value/key=field_atmo_sc_card_page',
+	static function ( $valid, $value ) {
+		if ( true !== $valid || ! $value ) {
+			return $valid;
+		}
+		$rows  = (array) ( $_POST['acf']['field_atmo_sc_projects_cards'] ?? array() ); // phpcs:ignore WordPress.Security.NonceVerification, WordPress.Security.ValidatedSanitizedInput -- checked by SCF; only compared.
+		$pages = array_map( static fn( $r ) => is_array( $r ) ? absint( $r['field_atmo_sc_card_page'] ?? 0 ) : 0, $rows );
+		return count( array_keys( $pages, absint( $value ), true ) ) > 1 ? __( 'This sub service is already used by another card. Choose a different one.', 'atmocare' ) : $valid;
+	},
+	10,
+	2
+);
+
+/**
  * Dashboard screen being viewed: 'service', 'project' or ''. Covers the Services list, the add links and the editor.
  */
 function atmocare_service_screen(): string {

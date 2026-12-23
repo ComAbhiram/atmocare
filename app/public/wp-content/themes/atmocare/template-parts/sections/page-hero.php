@@ -20,7 +20,7 @@ if ( ! atmocare_is_visible( 'banner_visible', $atmocare_pid ) ) {
 ?>
 <section class="page-hero" aria-labelledby="page-title">
 	<div class="page-hero__frame">
-		<?php echo atmocare_image( atmocare_field( 'banner_image', $atmocare_pid ), 'full', array( 'class' => 'page-hero__img', 'alt' => '', 'fetchpriority' => 'high', 'loading' => 'eager', 'sizes' => '100vw' ) ); ?>
+		<?php echo atmocare_image_or_default( atmocare_field( 'banner_image', $atmocare_pid ), 'full', array( 'class' => 'page-hero__img', 'alt' => '', 'fetchpriority' => 'high', 'loading' => 'eager', 'sizes' => '100vw' ), true ); ?>
 		<div class="container page-hero__inner">
 			<div class="page-hero__content">
 				<nav class="breadcrumb" aria-label="<?php esc_attr_e( 'Breadcrumb', 'atmocare' ); ?>">

@@ -7,7 +7,7 @@
  */
 
 defined( 'ABSPATH' ) || exit;
-$atmocare_email_logo = wp_get_attachment_image_url( (int) atmocare_field( 'header_logo', 'option' ), 'full' );
+$atmocare_email_logo = atmocare_email_logo();
 ?>
 <!DOCTYPE html>
 <html lang="<?php echo esc_attr( get_bloginfo( 'language' ) ); ?>">
@@ -42,7 +42,7 @@ a { color: #16141A; }
 <tr><td align="center" style="padding:32px 12px;">
 <table role="presentation" class="wrap" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px; max-width:600px; font-family:'Neue Montreal', Helvetica, Arial, sans-serif; color:#16141A;">
 <tr><td align="center" style="padding:8px 0 28px;">
-<a href="<?php echo esc_url( home_url( '/' ) ); ?>" target="_blank" style="text-decoration:none;"><?php if ( $atmocare_email_logo ) : ?><img src="<?php echo esc_url( $atmocare_email_logo ); ?>" width="190" alt="<?php echo esc_attr( strtoupper( get_bloginfo( 'name' ) ) ); ?>" style="width:190px; height:auto; font-size:20px; letter-spacing:4px; color:#16141A;"><?php else : ?><?php echo esc_html( strtoupper( get_bloginfo( 'name' ) ) ); ?><?php endif; ?></a>
+<a href="<?php echo esc_url( home_url( '/' ) ); ?>" target="_blank" style="text-decoration:none;"><?php if ( $atmocare_email_logo ) : ?><img src="<?php echo esc_url( $atmocare_email_logo ); ?>" width="209" alt="<?php echo esc_attr( strtoupper( get_bloginfo( 'name' ) ) ); ?>" style="width:209px; height:auto; font-size:20px; letter-spacing:4px; color:#16141A;"><?php else : ?><?php echo esc_html( strtoupper( get_bloginfo( 'name' ) ) ); ?><?php endif; ?></a>
 </td></tr>
 <tr><td style="background:#FFFFFF; border-radius:10px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">

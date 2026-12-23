@@ -73,6 +73,25 @@ function atmocare_image( $value, string $size = 'large', array $attr = array() )
 }
 
 /**
+ * Photo of a banner or introduction, or a stand-in while none is set, so the layout never shows an empty box (QA #79).
+ * Banners borrow the Shop page banner; other photos use the store's placeholder picture.
+ *
+ * @param mixed  $value  Image field value.
+ * @param string $size   Image size.
+ * @param array  $attr   Image attributes.
+ * @param bool   $banner Whether this is a page banner.
+ */
+function atmocare_image_or_default( $value, string $size, array $attr, bool $banner = false ): string {
+	$image = atmocare_image( $value, $size, $attr );
+	if ( $image || ! function_exists( 'wc_get_page_id' ) ) {
+		return $image;
+	}
+	return $banner
+		? atmocare_image( atmocare_field( 'banner_image', wc_get_page_id( 'shop' ) ), $size, $attr )
+		: atmocare_image( (int) get_option( 'woocommerce_placeholder_image', 0 ), $size, array( 'alt' => '' ) + $attr );
+}
+
+/**
  * Normalise an SCF Link field. Returns null when there is no URL; the label may be ''.
  *
  * @param mixed $link Link field value.

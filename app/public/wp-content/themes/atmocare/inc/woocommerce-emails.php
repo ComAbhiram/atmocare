@@ -39,6 +39,10 @@ function atmocare_email_texts(): array {
  */
 function atmocare_order_email( WC_Order $order, WC_Email $email, string $additional_content = '', string $note = '', array $override = array() ): string {
 	$t      = array_replace( atmocare_email_texts()[ $email->id ] ?? array( '', $email->get_heading(), '', 'info', 'brand' ), $override );
+	$unpaid = 'customer_invoice' === $email->id && $order->has_status( 'pending' );
+	if ( $unpaid ) {
+		$t = array( __( 'Payment Pending', 'atmocare' ), __( 'Your order is waiting for payment.', 'atmocare' ), __( 'Order #%1$s is saved. We’ll start preparing it once the payment is complete.', 'atmocare' ), 'info', 'brand' );
+	}
 	$admin  = $email->is_customer_email() ? false : true;
 	$intro  = sprintf( $t[2], $order->get_order_number(), $order->get_formatted_billing_full_name() );
 	$blocks = array( array( 'hero', array( 'eyebrow' => $t[0], 'title' => $t[1], 'text' => esc_html( $intro ), 'icon' => $t[3], 'tone' => $t[4] ) ) );
@@ -46,11 +50,40 @@ function atmocare_order_email( WC_Order $order, WC_Email $email, string $additio
 		$blocks[] = array( 'text', '<strong>' . esc_html__( 'Note from Atmocare:', 'atmocare' ) . '</strong><br>' . esc_html( $note ) );
 	}
 	$blocks[] = array( 'order', array( 'order' => $order ) );
-	$blocks[] = array( 'text', $additional_content );
+	$blocks[] = array( 'text', $additional_content, true );
 	$blocks[] = $admin
 		? array( 'button', array( 'label' => __( 'View order', 'atmocare' ), 'url' => $order->get_edit_order_url() ) )
-		: array( 'button', array( 'label' => __( 'View your order', 'atmocare' ), 'url' => $order->get_customer_id() ? $order->get_view_order_url() : '' ) );
+		: array( 'button', $unpaid && $order->needs_payment() ? array( 'label' => __( 'Pay for your order', 'atmocare' ), 'url' => $order->get_checkout_payment_url() ) : array( 'label' => __( 'View your order', 'atmocare' ), 'url' => $order->get_customer_id() ? $order->get_view_order_url() : '' ) );
 	return atmocare_email( $email->get_subject(), $intro, $blocks );
+}
+
+/**
+ * When staff change an order to Pending payment, On hold or Cancelled, the customer is always told (QA #50). WooCommerce
+ * has no pending email (the order details email with its payment link is used) and sends the other two only for some
+ * previous statuses, listed here so nobody gets the same email twice. On hold and Cancelled can be switched off in
+ * WooCommerce > Settings > Emails.
+ */
+foreach ( array(
+	'pending'   => array( 'WC_Email_Customer_Invoice', array() ),
+	'on-hold'   => array( 'WC_Email_Customer_On_Hold_Order', array( 'pending', 'failed', 'cancelled' ) ),
+	'cancelled' => array( 'WC_Email_Customer_Cancelled_Order', array( 'processing', 'on-hold' ) ),
+) as $atmocare_status => $atmocare_mail ) {
+	add_action(
+		"woocommerce_order_status_{$atmocare_status}",
+		static function ( $order_id, $order, $change = array() ) use ( $atmocare_mail ) {
+			list( $class, $sent_by_woocommerce ) = $atmocare_mail;
+			$from = (string) ( $change['from'] ?? '' );
+			if ( empty( $change['manual'] ) || in_array( $from, array_merge( array( '', 'auto-draft', 'checkout-draft' ), $sent_by_woocommerce ), true ) ) {
+				return;
+			}
+			$email = WC()->mailer()->get_emails()[ $class ] ?? null;
+			if ( $email ) {
+				$email->trigger( $order_id, $order );
+			}
+		},
+		20,
+		3
+	);
 }
 
 // These emails carry their own inline styles: skip WooCommerce's email CSS for them.

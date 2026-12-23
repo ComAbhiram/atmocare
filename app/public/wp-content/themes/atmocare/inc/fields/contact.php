@@ -73,7 +73,7 @@ atmocare_page_fields(
 		),
 		atmocare_f_heading( $g, 'form', true ),
 		array(
-			atmocare_f( $g, 'email', 'form_recipient', __( 'Send enquiries to', 'atmocare' ), array( 'instructions' => __( 'Enquiries are also saved under Enquiries in the admin menu. Empty = the account in Theme Settings > Email sending (SMTP), or the site administration email while SMTP is not set.', 'atmocare' ) ) ),
+			atmocare_f( $g, 'email', 'form_recipient', __( 'Send enquiries to', 'atmocare' ), array( 'instructions' => __( 'Enquiries are also saved under Enquiries in the admin menu. Empty = the Notification emails in Theme Settings > Email sending (SMTP), else the account used there, else the site administration email.', 'atmocare' ) ) ),
 			atmocare_f( $g, 'text', 'form_success', __( 'Message after sending', 'atmocare' ), array( 'default_value' => __( 'Thank you. Your enquiry has been received and our team will be in touch shortly.', 'atmocare' ) ) ),
 			atmocare_f( $g, 'message', 'form_texts_help', __( 'Field texts', 'atmocare' ), array( 'message' => __( 'Empty = the grey text. Which fields exist, their order and which are required are fixed, because the server checks the same fields.', 'atmocare' ) ) ),
 			...$texts,

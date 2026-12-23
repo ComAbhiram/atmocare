@@ -138,7 +138,7 @@ atmocare_page_fields(
 			atmocare_f( $g, 'text', 'about_stat_number', __( 'Badge number', 'atmocare' ), array( 'instructions' => __( 'e.g. 10. Empty hides the round badge.', 'atmocare' ), 'wrapper' => array( 'width' => 25 ) ) ),
 			atmocare_f( $g, 'text', 'about_stat_suffix', __( 'Badge suffix', 'atmocare' ), array( 'wrapper' => array( 'width' => 25 ) ) ),
 			atmocare_f( $g, 'text', 'about_stat_unit', __( 'Badge unit', 'atmocare' ), array( 'wrapper' => array( 'width' => 50 ) ) ),
-			atmocare_f( $g, 'text', 'about_stat_ring', __( 'Text around the badge', 'atmocare' ), array( 'instructions' => __( 'About 60–70 characters, ending with " ·" so the circle joins up.', 'atmocare' ) ) ),
+			atmocare_f( $g, 'text', 'about_stat_ring', __( 'Text around the badge', 'atmocare' ), array( 'maxlength' => 110, 'instructions' => __( 'Best at 50–70 characters, up to 110 (longer texts get smaller letters). End with " ·" so the circle joins up.', 'atmocare' ) ) ),
 			atmocare_f( $g, 'text', 'about_stat_label', __( 'Badge description (for screen readers)', 'atmocare' ) ),
 		),
 		// Why choose.

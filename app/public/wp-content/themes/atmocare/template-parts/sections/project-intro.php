@@ -13,7 +13,7 @@ $atmocare_pid = $args['post_id'] ?? get_queried_object_id();
 if ( ! atmocare_is_visible( 'proj_intro_visible', $atmocare_pid ) ) {
 	return;
 }
-$atmocare_img   = atmocare_image_id( atmocare_field( 'proj_image', $atmocare_pid ) );
+$atmocare_img   = atmocare_image_or_default( atmocare_field( 'proj_image', $atmocare_pid ), 'large', array( 'loading' => 'lazy' ) );
 $atmocare_title = atmocare_text( 'proj_title', $atmocare_pid );
 $atmocare_text  = atmocare_text( 'proj_text', $atmocare_pid );
 ?>
@@ -21,7 +21,7 @@ $atmocare_text  = atmocare_text( 'proj_text', $atmocare_pid );
 	<section class="section sd-intro" aria-labelledby="intro-title">
 		<div class="container sd-intro__inner">
 			<?php if ( $atmocare_img ) : ?>
-				<div class="sd-intro__shot reveal"><?php echo wp_get_attachment_image( $atmocare_img, 'large', false, array( 'loading' => 'lazy' ) ); ?></div>
+				<div class="sd-intro__shot reveal"><?php echo $atmocare_img; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 			<?php endif; ?>
 			<div class="sd-intro__text reveal">
 				<?php if ( $atmocare_title ) : ?>

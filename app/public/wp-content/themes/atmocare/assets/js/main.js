@@ -87,10 +87,14 @@
     };
     cats.forEach(c => { c.addEventListener('mouseenter', () => show(c.dataset.megaCat)); c.addEventListener('focus', () => show(c.dataset.megaCat)); });
   });
-  $$('[data-mobile-group]').forEach(b => b.addEventListener('click', () => {
-    const open = b.getAttribute('aria-expanded') !== 'true';
+  const mobileGroups = $$('[data-mobile-group]');
+  const setGroup = (b, open) => {
     b.setAttribute('aria-expanded', String(open));
     document.getElementById(b.getAttribute('aria-controls')).hidden = !open;
+  };
+  mobileGroups.forEach(b => b.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    mobileGroups.forEach(other => setGroup(other, other === b && open)); // One open at a time.
   }));
 
   /* ---------- cart drawer (approved design): the header / floating cart icon opens a preview of the WooCommerce cart from
@@ -391,8 +395,12 @@
     title.textContent = '';
     title.appendChild(btn);
     btn.addEventListener('click', () => {
-      const open = col.classList.toggle('is-open');
-      btn.setAttribute('aria-expanded', String(open));
+      const open = !col.classList.contains('is-open');
+      $$('.site-footer .footer-col--acc').forEach(other => { // One open at a time.
+        const on = other === col && open;
+        other.classList.toggle('is-open', on);
+        $('.footer-col__toggle', other).setAttribute('aria-expanded', String(on));
+      });
     });
   });
 
@@ -535,21 +543,26 @@
   if (reel) {
     const track = $('[data-testi-track]', reel);
     const originals = [...track.children];
-    // one cloned set so the drift can wrap seamlessly
-    originals.forEach(n => {
+    // cloned sets so the drift can wrap seamlessly: enough of them to fill a wide screen past the wrap point
+    const setW = track.scrollWidth || 1;
+    for (let sets = Math.max(1, Math.ceil(Math.max(window.screen.width, track.clientWidth) / setW)); sets > 0; sets--) originals.forEach(n => {
       const c = n.cloneNode(true);
       c.setAttribute('aria-hidden', 'true');
       c.querySelectorAll('button').forEach(b => b.tabIndex = -1);
       track.appendChild(c);
     });
     const loopW = () => track.children[originals.length].offsetLeft - track.children[0].offsetLeft;
-    const step = () => originals[1].offsetLeft - originals[0].offsetLeft;
+    const step = () => track.children[1].offsetLeft - track.children[0].offsetLeft;
     const SPEED = 1; // px per frame at 60fps
-    let pos = 0, hover = false, inView = false, held = 0, last = 0;
+    let pos = 0, glide = 0, hover = false, inView = false, held = 0, last = 0;
     const wrap = () => { const w = loopW(); if (pos >= w) pos -= w; else if (pos < 0) pos += w; };
     const tick = t => {
       const dt = last ? Math.min(t - last, 50) : 16; last = t;
-      if (!reduceMotion && inView && !hover && t > held) {
+      if (glide) { // An arrow was pressed: ease towards the next tile, in either direction, across the wrap point.
+        const d = Math.abs(glide) < 1 ? glide : glide * (1 - Math.exp(-dt / 110));
+        glide -= d; pos += d; wrap();
+        track.scrollLeft = pos;
+      } else if (!reduceMotion && inView && !hover && t > held) {
         pos += SPEED * dt / 16.67; wrap();
         track.scrollLeft = pos;
       }
@@ -559,13 +572,13 @@
     track.addEventListener('scroll', () => { if (Math.abs(track.scrollLeft - pos) > 2) { pos = track.scrollLeft; wrap(); if (pos !== track.scrollLeft) track.scrollLeft = pos; } }, { passive: true });
     track.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
     track.addEventListener('pointerleave', () => { hover = false; });
-    track.addEventListener('pointerdown', () => { held = performance.now() + 2500; });
+    track.addEventListener('wheel', () => { glide = 0; }, { passive: true });
+    track.addEventListener('pointerdown', () => { glide = 0; held = performance.now() + 2500; });
     reel.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) hover = true; });
     reel.addEventListener('focusout', () => { hover = false; });
     const by = dir => {
       held = performance.now() + 900;
-      if (dir < 0 && pos < step()) { pos += loopW(); track.scrollLeft = pos; }
-      track.scrollBy({ left: dir * step(), behavior: reduceMotion ? 'auto' : 'smooth' });
+      if (reduceMotion) { pos += dir * step(); wrap(); track.scrollLeft = pos; } else glide += dir * step();
     };
     $('[data-testi-prev]', reel).addEventListener('click', () => by(-1));
     $('[data-testi-next]', reel).addEventListener('click', () => by(1));

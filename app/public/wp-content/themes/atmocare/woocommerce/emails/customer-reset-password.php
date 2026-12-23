@@ -20,6 +20,6 @@ echo atmocare_email( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEs
 	array(
 		array( 'hero', array( 'eyebrow' => __( 'Password Reset', 'atmocare' ), 'title' => __( 'Reset your password.', 'atmocare' ), 'text' => esc_html( sprintf( /* translators: %s: username */ __( 'Someone asked to reset the password for the account %s. If that was you, use the button below. If not, you can ignore this email and nothing will change.', 'atmocare' ), $user_login ) ), 'icon' => 'info' ) ),
 		array( 'button', array( 'label' => __( 'Reset password', 'atmocare' ), 'url' => $atmocare_url ) ),
-		array( 'text', (string) ( $additional_content ?? '' ) ),
+		array( 'text', (string) ( $additional_content ?? '' ), true ),
 	)
 );

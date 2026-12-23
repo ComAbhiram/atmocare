@@ -34,11 +34,11 @@ $atmocare_by = function ( array $t, bool $quote ): string {
 		return '';
 	}
 	$avatar = atmocare_image_id( $t['avatar'] ?? 0 );
-	$img    = $avatar ? wp_get_attachment_image( $avatar, 'thumbnail', false, array( 'alt' => '', 'loading' => 'lazy', 'class' => $quote ? 'testi-quote__avatar' : '' ) ) : '';
+	$img    = $avatar ? wp_get_attachment_image( $avatar, 'thumbnail', false, array( 'alt' => '', 'loading' => 'lazy', 'class' => $quote ? 'testi-quote__avatar' : '' ) ) : ( $quote ? '<span class="testi-quote__avatar testi-quote__avatar--none" aria-hidden="true">' . atmocare_icon( 'i-user' ) . '</span>' : atmocare_icon( 'i-user' ) );
 	$who    = '<span><strong>' . esc_html( $t['name'] ) . '</strong>' . ( ! empty( $t['role'] ) ? '<span>' . esc_html( $t['role'] ) . '</span>' : '' ) . '</span>';
 	return $quote
 		? '<figcaption class="testi-quote__by">' . $img . $who . '</figcaption>'
-		: '<div class="testi-tile__by">' . ( $img ? '<span class="testi-tile__avatar">' . $img . '</span>' : '' ) . $who . '</div>';
+		: '<div class="testi-tile__by">' . '<span class="testi-tile__avatar">' . $img . '</span>' . $who . '</div>';
 };
 $atmocare_photo_n = 0;
 ?>

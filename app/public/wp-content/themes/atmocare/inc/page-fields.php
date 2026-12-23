@@ -2,8 +2,7 @@
 /**
  * Page fields: every page is edited in the block editor screen through SCF fields, one tab per section of the page.
  *
- * Pages made only of sections show the fields in the main area, in place of the empty text canvas. Policy pages keep the
- * canvas for their text, with the fields under it.
+ * The fields show in the main area, in place of the empty text canvas.
  *
  * @package Atmocare
  */
@@ -33,7 +32,7 @@ function atmocare_page_fields( array $page, array $fields ): void {
 }
 
 /**
- * How a page is edited: 'fields' (sections only), 'text' (policy: text and fields) or '' (no page fields).
+ * How a page is edited: 'fields' (sections only) or '' (no page fields).
  *
  * @param int $post_id Page being edited.
  */
@@ -42,10 +41,7 @@ function atmocare_editor_mode( int $post_id ): string {
 		return '';
 	}
 	$groups = array_filter( acf_get_field_groups( array( 'post_id' => $post_id, 'post_type' => 'page' ) ), static fn( $g ) => str_starts_with( $g['key'], 'group_atmo_' ) );
-	if ( ! $groups ) {
-		return '';
-	}
-	return 'page-templates/legal.php' === get_page_template_slug( $post_id ) ? 'text' : 'fields';
+	return $groups ? 'fields' : '';
 }
 
 add_filter(
@@ -115,3 +111,6 @@ add_filter(
 		return $settings;
 	}
 );
+
+// The Yoast SEO box of a page always starts open: once collapsed, WordPress kept it that way and it looked missing (QA #75).
+add_filter( 'get_user_option_closedpostboxes_page', static fn( $closed ) => is_array( $closed ) ? array_values( array_diff( $closed, array( 'wpseo_meta' ) ) ) : $closed );

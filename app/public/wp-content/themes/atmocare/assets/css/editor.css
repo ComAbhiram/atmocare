@@ -9,8 +9,5 @@
 .atmocare-title { display: block; margin-bottom: 1rem; padding: 1rem; border: 1px solid #c3c4c7; background: #fff; font-weight: 600; }
 .atmocare-title input { display: block; width: 100%; margin-top: .5rem; padding: .5rem .75rem; border: 1px solid #949494; border-radius: 2px; font-size: 1.25rem; font-weight: 400; }
 
-/* Policy pages: the text above, the fields below. */
-.atmocare-edit-text .edit-post-meta-boxes-main { flex-shrink: 0; max-height: 50%; }
-
 /* Repeater rows: the add and remove icons are always visible, not only on hover. */
 .edit-post-layout__metaboxes .acf-repeater .acf-row-handle .acf-icon:not(.show-on-shift) { display: block; }

@@ -328,3 +328,7 @@ main > .woocommerce-notices-wrapper:not(:empty), main > .woocommerce > .woocomme
 /* Enquiry form messages (QA #27) */
 .cu-fields .contact-form__status { justify-self: start; margin: -.5rem 0 0; padding: .55rem .9rem; }
 .contact-form__status[hidden] { display: none; }
+
+/* testimonials without a portrait: a person icon in the same circle */
+.testi-quote__avatar--none { display: grid; place-items: center; background: #EDE9FA; color: var(--brand-purple); }
+.testi-quote__avatar--none .icon { width: 1.5rem; height: 1.5rem; }

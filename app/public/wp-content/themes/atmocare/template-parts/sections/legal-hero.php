@@ -17,7 +17,7 @@ if ( ! atmocare_is_visible( 'legal_intro_visible', $atmocare_pid ) ) {
 }
 $atmocare_page    = $args['page_id'] ?? $atmocare_pid;
 $atmocare_lead    = atmocare_text( 'legal_lead', $atmocare_pid );
-$atmocare_updated = (string) atmocare_field( 'legal_updated', $atmocare_pid );
+$atmocare_updated = (string) get_post_modified_time( 'Y-m-d', false, $atmocare_page ); // The day the policy was last saved (QA #3).
 ?>
 <section class="ct-hero lg-hero" aria-labelledby="page-title">
 	<div class="container">

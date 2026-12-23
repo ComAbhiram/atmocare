@@ -41,7 +41,8 @@ $atmocare_text   = atmocare_text( 'about_body', $atmocare_pid );
 						<div class="about__stat">
 							<svg class="about__stat-ring" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
 								<defs><path id="about-stat-path" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs>
-								<text><textPath href="#about-stat-path" textLength="474" lengthAdjust="spacing"><?php echo esc_html( atmocare_text( 'about_stat_ring', $atmocare_pid ) ); ?></textPath></text>
+								<?php $atmocare_ring = atmocare_text( 'about_stat_ring', $atmocare_pid ); // Long texts get smaller letters, so the whole text fits round the circle once. ?>
+								<text style="font-size: <?php echo esc_attr( (string) round( max( 5.5, min( 11.5, 474 / ( max( 1, mb_strlen( $atmocare_ring ) ) * 0.68 ) ) ), 2 ) ); ?>px; letter-spacing: 0"><textPath href="#about-stat-path" textLength="474" lengthAdjust="spacing"><?php echo esc_html( $atmocare_ring ); ?></textPath></text>
 							</svg>
 							<span class="about__stat-core" aria-hidden="true">
 								<span class="about__stat-num"><?php echo esc_html( $atmocare_num ); ?><span class="about__stat-plus"><?php echo esc_html( atmocare_text( 'about_stat_suffix', $atmocare_pid ) ); ?></span></span>

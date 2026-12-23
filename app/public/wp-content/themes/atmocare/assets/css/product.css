@@ -113,13 +113,6 @@
 .pd-buy.cart { padding-block: 0; }
 
 /* "More details": the long part of a product description, folded under the summary (same look as the notes accordion) */
-.atmocare-product .pd-more { margin-top: 1.5rem; border: 1px solid var(--line); border-radius: calc(var(--radius) - 4px); background: #fff; }
-.atmocare-product .pd-more__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.15rem; font-size: 1rem; color: var(--ink); cursor: pointer; list-style: none; }
-.atmocare-product .pd-more__head::-webkit-details-marker { display: none; }
-.atmocare-product .pd-more__head:focus-visible { outline: 2px solid var(--brand-purple); outline-offset: 2px; border-radius: 4px; }
-.atmocare-product .pd-more[open] .pd-notes__toggle::after { rotate: 0deg; }
-.atmocare-product .pd-more__body { margin: 0; padding: 0 1.15rem 1.25rem; border-top: 0; }
-.atmocare-product .pd-more__body > :first-child { margin-top: 0; }
 
 /* Variation Swatches for WooCommerce in the approved design: round colour dots with a ring around the chosen one.
    Other attributes use the plugin's button swatches in the site's pill style. */
@@ -137,3 +130,5 @@
 .atmocare-product .image-variable-items-wrapper .variable-item { border: 1px solid var(--line); border-radius: .75rem; overflow: hidden; }
 .atmocare-product .image-variable-items-wrapper .variable-item.selected { border-color: var(--ink); }
 .atmocare-product .image-variable-items-wrapper img { display: block; width: 3.5rem; height: 3.5rem; object-fit: cover; }
+.atmocare-product .pd-details { max-width: 60rem; margin: 0; padding: 0; border: 0; }
+.atmocare-product .pd-details > :first-child { margin-top: 0; }

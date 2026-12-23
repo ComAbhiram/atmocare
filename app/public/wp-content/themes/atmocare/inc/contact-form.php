@@ -17,8 +17,10 @@ const ATMOCARE_CAPTCHA_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 add_action(
 	'wp_enqueue_scripts',
 	function () {
+		// The product enquiry popup uses it too (inc/product-enquiry.php).
+		wp_register_script( 'atmocare-contact', get_theme_file_uri( 'assets/js/contact.js' ), array(), atmocare_asset_version( 'assets/js/contact.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
 		if ( is_page_template( 'page-templates/contact.php' ) ) {
-			wp_enqueue_script( 'atmocare-contact', get_theme_file_uri( 'assets/js/contact.js' ), array(), atmocare_asset_version( 'assets/js/contact.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
+			wp_enqueue_script( 'atmocare-contact' );
 		}
 	}
 );
@@ -71,11 +73,16 @@ add_action(
 );
 add_filter(
 	'manage_atmocare_enquiry_posts_columns',
-	static fn( $cols ) => array_slice( $cols, 0, 2, true ) + array( 'atmo_mail' => __( 'Email delivery', 'atmocare' ) ) + $cols
+	static fn( $cols ) => array_slice( $cols, 0, 2, true ) + array( 'atmo_product' => __( 'Product', 'atmocare' ), 'atmo_mail' => __( 'Email delivery', 'atmocare' ) ) + $cols
 );
 add_action(
 	'manage_atmocare_enquiry_posts_custom_column',
 	static function ( $col, $id ) {
+		if ( 'atmo_product' === $col ) {
+			$product = absint( get_post_meta( $id, '_atmo_product', true ) );
+			$link    = $product ? get_edit_post_link( $product ) : '';
+			echo $link ? '<a href="' . esc_url( $link ) . '">' . esc_html( get_the_title( $product ) ) . '</a>' : '&mdash;';
+		}
 		if ( 'atmo_mail' === $col ) {
 			echo 'sent' === get_post_meta( $id, '_atmo_mail', true ) ? esc_html__( 'Handed to mail server', 'atmocare' ) : '<strong>' . esc_html__( 'Failed: read and reply from here', 'atmocare' ) . '</strong>';
 		}
@@ -153,7 +160,8 @@ function atmocare_captcha_issue(): void {
 	}
 	$id = wp_generate_password( 24, false );
 	set_transient( 'atmo_capc_' . $id, wp_hash( $code ), 15 * MINUTE_IN_SECONDS );
-	wp_send_json_success( array( 'id' => $id, 'code' => $code ) );
+	// Fresh nonce and start time: the page itself may come from the page cache, with old ones.
+	wp_send_json_success( array( 'id' => $id, 'code' => $code, 'nonce' => wp_create_nonce( 'atmocare_contact' ), 'started' => atmocare_contact_token() ) );
 }
 add_action( 'wp_ajax_atmocare_captcha', 'atmocare_captcha_issue' );
 add_action( 'wp_ajax_nopriv_atmocare_captcha', 'atmocare_captcha_issue' );
@@ -198,6 +206,16 @@ function atmocare_contact_submit(): void {
 		'location' => sanitize_text_field( wp_unslash( $_POST['location'] ?? '' ) ),
 		'comments' => sanitize_textarea_field( wp_unslash( $_POST['comments'] ?? '' ) ),
 	);
+	// Product popup: only a published enquiry product is accepted; its name comes from the shop, not from the request.
+	$product = null;
+	$options = '';
+	if ( isset( $_POST['product'] ) && function_exists( 'wc_get_product' ) ) {
+		$product = wc_get_product( absint( $_POST['product'] ) );
+		if ( ! $product || 'publish' !== $product->get_status() || ! atmocare_is_enquiry( $product ) ) {
+			$fail( __( 'Please choose a product.', 'atmocare' ), 400, 'product' );
+		}
+		$options = mb_substr( sanitize_text_field( wp_unslash( $_POST['options'] ?? '' ) ), 0, 200 );
+	}
 	if ( '' === $data['name'] || '' === $data['email'] || '' === $data['phone'] || '' === $data['location'] ) {
 		$fail( __( 'Please check the highlighted fields.', 'atmocare' ) );
 	}
@@ -228,8 +246,16 @@ function atmocare_contact_submit(): void {
 		'' !== $data['comments'] ? $data['comments'] : '-',
 		home_url( '/' )
 	);
-	/* translators: %s: sender name. */
-	$subject = sprintf( __( 'Website enquiry from %s', 'atmocare' ), $data['name'] );
+	$rows = array();
+	if ( $product ) {
+		$rows = array_filter( array( __( 'Product', 'atmocare' ) => $product->get_name(), __( 'Options', 'atmocare' ) => $options, __( 'SKU', 'atmocare' ) => $product->get_sku() ), 'strlen' );
+		$body = implode( "\n", array_map( static fn( $k, $v ) => "$k: $v", array_keys( $rows ), $rows ) ) . "\n" . $product->get_permalink() . "\n\n" . $body;
+	}
+	$subject = $product
+		/* translators: 1: product name, 2: sender name. */
+		? sprintf( __( 'Enquiry about %1$s from %2$s', 'atmocare' ), $product->get_name(), $data['name'] )
+		/* translators: %s: sender name. */
+		: sprintf( __( 'Website enquiry from %s', 'atmocare' ), $data['name'] );
 
 	$saved = wp_insert_post(
 		array(
@@ -244,10 +270,14 @@ function atmocare_contact_submit(): void {
 		$fail( atmocare_contact_message( 'failure', $page_id ), 500 );
 	}
 
+	if ( $product ) {
+		update_post_meta( $saved, '_atmo_product', $product->get_id() );
+	}
+
 	// Recipient comes only from the page settings (trusted), never from the request.
 	$to   = is_email( (string) atmocare_field( 'form_recipient', $page_id ) ) ?: atmocare_notify_email();
 	$table = atmocare_email_rows(
-		array(
+		$rows + array(
 			__( 'Name', 'atmocare' )                  => $data['name'],
 			__( 'Email', 'atmocare' )                 => $data['email'],
 			__( 'Phone', 'atmocare' )                 => $data['phone'],
@@ -263,7 +293,7 @@ function atmocare_contact_submit(): void {
 			$subject,
 			$subject,
 			array(
-				array( 'hero', array( 'eyebrow' => __( 'New Enquiry', 'atmocare' ), 'title' => __( 'New website enquiry.', 'atmocare' ), 'text' => esc_html( sprintf( /* translators: %s: page title */ __( 'Sent from the %s page. Reply to this email to answer the customer.', 'atmocare' ), get_the_title( $page_id ) ?: home_url( '/' ) ) ), 'icon' => 'mail' ) ),
+				array( 'hero', array( 'eyebrow' => __( 'New Enquiry', 'atmocare' ), 'title' => $product ? __( 'New product enquiry.', 'atmocare' ) : __( 'New website enquiry.', 'atmocare' ), 'text' => esc_html( sprintf( /* translators: %s: page or product name */ __( 'Sent from the %s page. Reply to this email to answer the customer.', 'atmocare' ), $product ? $product->get_name() : ( get_the_title( $page_id ) ?: home_url( '/' ) ) ) ), 'icon' => 'mail' ) ),
 				array( 'text', $table ),
 				array( 'button', array( 'label' => __( 'View all enquiries', 'atmocare' ), 'url' => admin_url( 'edit.php?post_type=atmocare_enquiry' ) ) ),
 			)
@@ -282,7 +312,7 @@ function atmocare_contact_submit(): void {
 			array(
 				array( 'hero', array( 'eyebrow' => __( 'Enquiry Received', 'atmocare' ), 'title' => sprintf( /* translators: %s: first name */ __( 'Thank you, %s.', 'atmocare' ), strtok( $data['name'], ' ' ) ), 'text' => esc_html__( 'We’ve received your enquiry and our team will get back to you shortly. Here is a copy of what you sent.', 'atmocare' ), 'icon' => 'check' ) ),
 				array( 'text', $table ),
-				array( 'button', array( 'label' => __( 'Visit Atmocare', 'atmocare' ), 'url' => home_url( '/' ) ) ),
+				array( 'button', $product ? array( 'label' => __( 'View the product', 'atmocare' ), 'url' => $product->get_permalink() ) : array( 'label' => __( 'Visit Atmocare', 'atmocare' ), 'url' => home_url( '/' ) ) ),
 			)
 		),
 		$html

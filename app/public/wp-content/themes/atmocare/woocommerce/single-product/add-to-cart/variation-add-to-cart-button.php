@@ -2,6 +2,10 @@
 /** Native variation IDs and hook positions with approved purchase controls. @package Atmocare @version 10.5.2 */
 defined( 'ABSPATH' ) || exit;
 global $product;
+if ( atmocare_is_enquiry( $product ) ) {
+	echo atmocare_enquire_button( $product, 'btn btn--primary' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper.
+	return;
+}
 ?>
 <div class="woocommerce-variation-add-to-cart variations_button woocommerce-variation-add-to-cart-disabled">
 	<?php

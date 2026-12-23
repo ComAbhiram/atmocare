@@ -11,6 +11,11 @@ defined( 'ABSPATH' ) || exit;
 
 global $product;
 
+if ( atmocare_is_enquiry( $product ) ) {
+	echo atmocare_enquire_button( $product, trim( 'shop-card__cart ' . ( str_contains( $args['class'] ?? '', 'shop-card__cart' ) ? '' : 'button' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper.
+	return;
+}
+
 $GLOBALS['atmocare_loop_n'] = ( $GLOBALS['atmocare_loop_n'] ?? 0 ) + 1; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
 $atmocare_desc_id = 'woocommerce_loop_add_to_cart_link_describedby_' . $product->get_id() . '_' . $GLOBALS['atmocare_loop_n'];
 $aria_describedby   = isset( $args['aria-describedby_text'] ) ? 'aria-describedby="' . esc_attr( $atmocare_desc_id ) . '"' : '';

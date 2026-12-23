@@ -27,7 +27,7 @@ do_action( 'woocommerce_before_add_to_cart_form' );
 	</div>
 	<?php endif; ?>
 	<div class="reset_variations_alert screen-reader-text" role="alert" aria-live="polite" aria-relevant="all"></div>
-	<?php if ( ! $available_variations ) : ?><p class="stock out-of-stock"><?php echo esc_html( apply_filters( 'woocommerce_out_of_stock_message', __( 'This product is currently out of stock and unavailable.', 'woocommerce' ) ) ); ?></p><?php endif; ?>
+	<?php if ( ! $available_variations && ! atmocare_is_enquiry( $product ) ) : ?><p class="stock out-of-stock"><?php echo esc_html( apply_filters( 'woocommerce_out_of_stock_message', __( 'This product is currently out of stock and unavailable.', 'woocommerce' ) ) ); ?></p><?php endif; ?>
 	<?php do_action( 'woocommerce_after_variations_table' ); ?>
 	<div class="single_variation_wrap">
 		<?php

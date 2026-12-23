@@ -43,6 +43,17 @@ acf_add_local_field_group(
 		'location' => array( array( array( 'param' => 'post_type', 'operator' => '==', 'value' => 'product' ) ) ),
 		'position' => 'normal',
 		'fields'   => array(
+			atmocare_f(
+				$g,
+				'button_group',
+				'sales_model',
+				__( 'How is it sold?', 'atmocare' ),
+				array(
+					'choices'       => array( 'payment' => __( 'Online payment', 'atmocare' ), 'enquiry' => __( 'Enquiry only', 'atmocare' ) ),
+					'default_value' => 'payment',
+					'instructions'  => __( 'Enquiry only: an "Enquire Now" button replaces Add to Cart and Buy Now everywhere, and the product cannot be bought online. A price, if you enter one, is still shown; leave it empty to show none.', 'atmocare' ),
+				)
+			),
 			atmocare_f_image( $g, 'card_image', __( 'Product card photo', 'atmocare' ), __( 'Optional. Cut-out product on a transparent background, trimmed tight, about 600 px tall (PNG or WebP under 120 KB). Used on product cards; empty = the main product image.', 'atmocare' ), array( 'mime_types' => 'png,webp' ) ),
 			atmocare_f( $g, 'text', 'product_subtitle', __( 'Product line', 'atmocare' ), array( 'instructions' => __( 'Short line above the product name and on product cards, e.g. "Scent Diffuser · Medium Area". Leave empty to hide it.', 'atmocare' ) ) ),
 			atmocare_f(

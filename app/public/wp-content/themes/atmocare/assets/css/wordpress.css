@@ -332,3 +332,17 @@ main > .woocommerce-notices-wrapper:not(:empty), main > .woocommerce > .woocomme
 /* testimonials without a portrait: a person icon in the same circle */
 .testi-quote__avatar--none { display: grid; place-items: center; background: #EDE9FA; color: var(--brand-purple); }
 .testi-quote__avatar--none .icon { width: 1.5rem; height: 1.5rem; }
+
+/* Product enquiry popup (inc/product-enquiry.php): the Contact form on the same lilac, in a dialog that scrolls inside */
+.enq-pop { width: min(44rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); margin: auto; padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); overflow-y: auto; overscroll-behavior: contain; border: 0; border-radius: var(--radius-lg); background: #ede9fa; color: var(--ink); }
+.enq-pop::backdrop { background: rgb(22 20 26 / .45); backdrop-filter: blur(4px); }
+.enq-pop__title { padding-right: 3rem; font-size: clamp(1.5rem, 1.3rem + 1vw, 2rem); font-weight: 400; letter-spacing: -.02em; line-height: 1.15; outline: 0; }
+.enq-pop__text { margin: .6rem 0 1.5rem; color: var(--muted); }
+.enq-pop__options { margin-top: .5rem; color: var(--muted); font-size: var(--fs-sm); }
+body:has(.enq-pop[open]) { overflow: hidden; }
+button.shop-card__cart { border: 0; font-family: inherit; cursor: pointer; }
+/* the close button stays in reach while the form scrolls */
+.enq-pop .pay-pop__close { position: sticky; z-index: 1; top: 0; right: auto; float: right; margin: -.6rem -.6rem 0 0; }
+.enq-pop select.field__input { appearance: none; padding-right: 2.75rem; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316141a' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 1rem center / 1.1rem no-repeat; text-overflow: ellipsis; }
+/* phones: the code sits on its own row, so it needs the height the input gave it */
+.cu-captcha__code, .cu-captcha__refresh { min-height: 3.25rem; }

@@ -1,4 +1,4 @@
-/* Contact page: validates the enquiry form and posts it to admin-ajax. The "Enter the Code" challenge is issued
+/* Contact page and product enquiry popup: validates the enquiry form and posts it to admin-ajax. The "Enter the Code" challenge is issued
    by the server (single use) and checked there; the browser check only gives instant feedback. */
 (() => {
   const form = document.querySelector('[data-contact-form]');
@@ -12,6 +12,7 @@
   const codeId = form.querySelector('[name="captcha_id"]');
   const endpoint = form.getAttribute('action');
   let code = '';
+  let fresh = false;
   const newCode = async () => {
     code = '';
     codeEl.textContent = '';
@@ -22,6 +23,11 @@
       if (!json.success) throw new Error();
       code = json.data.code;
       codeId.value = json.data.id;
+      if (!fresh) { // The page may come from the page cache with an expired nonce.
+        fresh = true;
+        form.elements.nonce.value = json.data.nonce;
+        form.elements.started.value = json.data.started;
+      }
       codeEl.textContent = code;
       codeEl.setAttribute('aria-label', 'Security code: ' + code.split('').join(' '));
     } catch {
@@ -43,7 +49,8 @@
     status.dataset.tone = tone;
     status.hidden = false;
   };
-  newCode();
+  const dialog = form.closest('dialog');
+  if (!dialog) newCode();
 
   // Same rules as inc/validation.php, which repeats them on the server.
   const digits = v => v.replace(/\D/g, '').length;
@@ -54,6 +61,7 @@
     location: v => /^[\p{L}\p{M}\p{N} ,.'’()/&-]+$/u.test(v) && /\p{L}/u.test(v),
     comments: v => !/<[/!a-z][^>]*>/i.test(v),
     captcha: v => v.toUpperCase() === code,
+    product: v => v !== '',
   };
   const check = input => {
     const value = input.value.trim();
@@ -83,6 +91,32 @@
   });
   const phone = form.querySelector('#cf-phone');
   phone.addEventListener('input', () => { phone.value = phone.value.replace(/[^0-9+ ()-]/g, ''); });
+
+  // Popup: any Enquire button opens it with its product (and the options picked on the product page) chosen.
+  if (dialog) {
+    const product = form.elements.product;
+    const optionsInput = form.elements.options;
+    const optionsText = form.querySelector('[data-enquiry-options]');
+    const setOptions = text => { optionsInput.value = text; optionsText.textContent = text; optionsText.hidden = !text; };
+    product.addEventListener('change', () => setOptions(''));
+    document.addEventListener('click', e => {
+      const button = e.target.closest('[data-enquire]');
+      if (!button) return;
+      product.value = button.dataset.enquire;
+      const picked = [...(button.closest('form')?.querySelectorAll('.variations select') || [])].filter(s => s.value);
+      setOptions(picked.map(s => {
+        const label = s.closest('.pd-option')?.querySelector('label')?.firstChild?.textContent.replace(/:\s*$/, '').trim();
+        return (label ? label + ': ' : '') + s.selectedOptions[0].textContent.trim();
+      }).join(', '));
+      quiet();
+      fields.forEach(input => { if (input.getAttribute('aria-invalid') === 'true') check(input); });
+      dialog.showModal();
+      dialog.querySelector('#enq-title').focus();
+      if (!code) newCode();
+    });
+    dialog.querySelector('[data-enquiry-close]').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+  }
 
   form.addEventListener('submit', async e => {
     e.preventDefault();

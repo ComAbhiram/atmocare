@@ -27,7 +27,7 @@ if ( class_exists( 'WooCommerce' ) ) {
 }
 
 // Work-package files (WP-A shop, WP-B product, WP-C cart/checkout) register themselves here when present.
-foreach ( array( 'inc/shop-filters.php', 'inc/woocommerce-product.php', 'inc/woocommerce-cart.php', 'inc/woocommerce-checkout.php', 'inc/woocommerce-emails.php', 'inc/mega-menu.php' ) as $atmocare_file ) {
+foreach ( array( 'inc/shop-filters.php', 'inc/woocommerce-product.php', 'inc/woocommerce-cart.php', 'inc/woocommerce-checkout.php', 'inc/woocommerce-emails.php', 'inc/woocommerce-account.php', 'inc/mega-menu.php' ) as $atmocare_file ) {
 	if ( class_exists( 'WooCommerce' ) && is_readable( get_theme_file_path( $atmocare_file ) ) ) {
 		require get_theme_file_path( $atmocare_file );
 	}

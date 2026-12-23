@@ -17,6 +17,21 @@
     body.trigger('update_checkout');
   }));
 
+  // "Use a saved address": fills the fields of that section
+  document.querySelectorAll('[data-saved-address]').forEach(list => list.addEventListener('change', () => {
+    if (!list.value) return;
+    const type = list.dataset.savedAddress;
+    const address = list.value === 'new' ? {} : JSON.parse(list.value);
+    // The shipping form has one Name field.
+    if (type === 'shipping' && address.first_name) address.first_name = `${address.first_name} ${address.last_name}`.trim();
+    ['first_name', 'last_name', 'phone', 'address_1', 'state', 'city', 'postcode'].forEach(key => {
+      const field = document.getElementById(`${type}_${key}`);
+      if (field) $(field).val(address[key] || '').trigger('change');
+    });
+    if (list.value === 'new') document.getElementById(`${type}_first_name`)?.focus();
+    body.trigger('update_checkout');
+  }));
+
   // "Create an account" in the login notice
   document.querySelector('[data-create-account]')?.addEventListener('click', event => {
     const box = document.getElementById('createaccount');

@@ -719,3 +719,10 @@
     reveals.forEach(el => io.observe(el));
   }
 })();
+
+/* ---------- My Account: ask before cancelling an order or deleting an address ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('.order-actions-button.cancel, .account__link[value="delete"]');
+  const t = (window.atmocareData || {}).i18n || {};
+  if (b && !window.confirm(b.matches('.cancel') ? t.cancelOrder : t.deleteAddress)) e.preventDefault();
+});

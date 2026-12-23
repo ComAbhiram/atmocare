@@ -154,6 +154,40 @@ main > .woocommerce-notices-wrapper:not(:empty), main > .woocommerce > .woocomme
 :is(.woocommerce-error, .woocommerce-message, .woocommerce-info) .button:hover { background: none; color: #5E2187; }
 .account td .button.button { min-height: 2.5rem; padding: .5rem 1.1rem; font-size: var(--fs-xs); }
 .account mark { background: none; color: inherit; font-weight: 500; }
+/* QA round 1: forms, orders and addresses */
+.account :is(.woocommerce-address-fields, .woocommerce-order-details, .woocommerce-customer-details) { display: grid; gap: 1.5rem; }
+.account :is(.woocommerce-address-fields, .woocommerce-order-details) p { margin: 0; }
+.account form :is(.button, button[type="submit"]):not(.show-password-input) { justify-self: start; min-width: 10rem; }
+.account :is(.woocommerce-error, .woocommerce-message, .woocommerce-info) .button.button { min-width: 0; min-height: 0; padding: 0; border: 0; background: none; color: var(--ink); text-decoration: underline; }
+.account :is(.woocommerce-error, .woocommerce-message, .woocommerce-info) .button.button:hover { background: none; color: #5E2187; }
+.account :is(th, td):first-child { padding-left: 0; }
+.account .woocommerce-orders-table__cell-order-actions, .account .order-actions--heading + td { display: flex; flex-wrap: wrap; gap: .5rem; }
+.account .woocommerce-columns--addresses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.account .woocommerce-customer-details address { padding: 1.5rem; border-radius: calc(var(--radius) - 5px); background: #fff; overflow-wrap: anywhere; }
+.account .woocommerce-customer-details address p { margin: 0; }
+.account__verify { grid-column: 1 / -1; display: grid; gap: 1.25rem; max-width: 40rem; padding: clamp(1.5rem, 1rem + 2.5vw, 3rem); border-radius: calc(var(--radius) - 5px); background: #F2F1EF; }
+.account__verify :is(h2, p) { margin: 0; }
+.account .account__code { font-size: 1.35rem; letter-spacing: .4em; }
+.account__links { display: flex !important; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem !important; font-size: var(--fs-sm); }
+.account .account__links .account__link.account__link.account__link { min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font-size: inherit; font-weight: 400; text-decoration: underline; text-underline-offset: 2px; }
+.account .account__links .account__link.account__link.account__link:hover { background: none; color: #5E2187; }
+.account :is(.account__link, .button, a):focus-visible { outline: 2px solid var(--brand-purple); outline-offset: 3px; }
+.account__return, .account__addresses { display: grid; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid #DDDAD5; scroll-margin-top: 9rem; }
+.account__return :is(h2, p), .account__addresses :is(h2, h3, p) { margin: 0; }
+.account__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.account__cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.account__cards li { display: grid; align-content: space-between; gap: 1rem; padding: 1.5rem; border-radius: calc(var(--radius) - 5px); background: #fff; overflow-wrap: anywhere; }
+.account .account__address-form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 1.25rem; padding-top: 1.5rem; border-top: 1px solid #DDDAD5; scroll-margin-top: 9rem; }
+.account__address-form > :is(h3, .form-row-wide, .account__links) { grid-column: 1 / -1; }
+#order-items { scroll-margin-top: 9rem; }
+.co-saved { margin: 0 0 1.25rem; }
+.co-saved .field__select { display: block; }
+.account :is(.woocommerce-order-details, .woocommerce-customer-details) h2 { margin: 0; }
+.account .woocommerce-customer-details { margin-top: 1rem; }
+@media (max-width: 48rem) {
+  .account .woocommerce-columns--addresses, .account .account__address-form { grid-template-columns: minmax(0, 1fr); }
+  .account .woocommerce-orders-table__cell-order-actions { justify-content: flex-start !important; }
+}
 .account :is(#billing_country_field, #shipping_country_field) { display: none !important; } /* UAE is the only allowed country */
 
 /* Product tracks on Swiper (template-parts/sections/product-track.php). Same look as the HTML scroll-snap track:

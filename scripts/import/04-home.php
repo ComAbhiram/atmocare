@@ -82,11 +82,7 @@ $heading( 'featured', $s );
 atmo_field( 'featured_button', atmo_link( atmo_node( $x, './/a[' . $c( 'btn' ) . ']', $s ) ), $home );
 $rows = array();
 foreach ( $x->query( './/article[' . $c( 'shop-card' ) . ']', $s ) as $card ) {
-	$img    = atmo_node( $x, './/img', $card );
-	$rows[] = array(
-		'product' => atmo_product_id( atmo_node( $x, './/h3/a', $card )->getAttribute( 'href' ) ),
-		'image'   => atmo_media( $img->getAttribute( 'src' ), $img->getAttribute( 'alt' ) ),
-	);
+	$rows[] = array( 'product' => atmo_product_id( atmo_node( $x, './/h3/a', $card )->getAttribute( 'href' ) ) );
 }
 atmo_field( 'featured_items', array_values( array_filter( $rows, fn( $r ) => $r['product'] ) ), $home );
 

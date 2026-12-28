@@ -270,11 +270,10 @@ function atmocare_section_heading( string $prefix, string $id, string $class = '
 /**
  * Render product cards (the shared WooCommerce card) for a list of product IDs, skipping anything not published.
  *
- * @param int[] $ids    Product IDs in display order.
- * @param array $images Optional map product ID => attachment ID used instead of the product photo (lifestyle cards).
+ * @param int[] $ids Product IDs in display order.
  * @return string[] Card HTML, one per visible product.
  */
-function atmocare_product_cards( array $ids, array $images = array() ): array {
+function atmocare_product_cards( array $ids ): array {
 	if ( ! function_exists( 'wc_get_product' ) ) {
 		return array();
 	}
@@ -288,13 +287,7 @@ function atmocare_product_cards( array $ids, array $images = array() ): array {
 		$GLOBALS['product'] = $product; // phpcs:ignore WordPress.WP.GlobalVariablesOverride
 		setup_postdata( $GLOBALS['post'] );
 		ob_start();
-		wc_get_template(
-			'content-product.php',
-			array(
-				'card_image_id' => (int) ( $images[ $id ] ?? 0 ),
-				'card_class'    => isset( $images[ $id ] ) ? 'shop-card--lifestyle' : '',
-			)
-		);
+		wc_get_template( 'content-product.php' );
 		$cards[] = ob_get_clean();
 	}
 	wp_reset_postdata();

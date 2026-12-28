@@ -1,6 +1,6 @@
 <?php
 /**
- * Featured products: product cards with a lifestyle photo.
+ * Featured products: the shared product cards, always with the product's own photo.
  *
  * @package Atmocare
  */
@@ -11,18 +11,11 @@ $atmocare_pid = $args['post_id'] ?? false;
 if ( ! atmocare_is_visible( 'featured_visible', $atmocare_pid ) ) {
 	return;
 }
-$atmocare_ids    = array();
-$atmocare_images = array();
+$atmocare_ids = array();
 foreach ( (array) atmocare_field( 'featured_items', $atmocare_pid ) as $atmocare_row ) {
-	$atmocare_id = (int) ( $atmocare_row['product'] ?? 0 );
-	if ( $atmocare_id ) {
-		$atmocare_ids[] = $atmocare_id;
-		if ( atmocare_image_id( $atmocare_row['image'] ?? 0 ) ) {
-			$atmocare_images[ $atmocare_id ] = atmocare_image_id( $atmocare_row['image'] );
-		}
-	}
+	$atmocare_ids[] = (int) ( $atmocare_row['product'] ?? 0 );
 }
-$atmocare_cards = atmocare_product_cards( $atmocare_ids, $atmocare_images );
+$atmocare_cards = atmocare_product_cards( array_filter( $atmocare_ids ) );
 if ( ! $atmocare_cards ) {
 	return;
 }

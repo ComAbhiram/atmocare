@@ -98,7 +98,7 @@ atmocare_page_fields(
 			atmocare_f_link( $g, 'promo_button_primary', __( 'Main button', 'atmocare' ) ),
 			atmocare_f_link( $g, 'promo_button_secondary', __( 'Second button', 'atmocare' ) ),
 		),
-		// Featured products (lifestyle cards).
+		// Featured products.
 		array(
 			atmocare_f_tab( $g, 'featured', __( 'Featured', 'atmocare' ) ),
 			atmocare_f_visible( $g, 'featured', __( 'Featured', 'atmocare' ) ),
@@ -118,7 +118,6 @@ atmocare_page_fields(
 					'instructions' => __( 'Name, price and photo come from the product in WooCommerce. Unpublished products are skipped; the section hides when none is left.', 'atmocare' ),
 					'sub_fields'   => array(
 						atmocare_f( 'home_feat', 'post_object', 'product', __( 'Product', 'atmocare' ), array( 'post_type' => array( 'product' ), 'return_format' => 'id', 'required' => 1 ) ),
-						atmocare_f_image( 'home_feat', 'image', __( 'Replacement photo (optional)', 'atmocare' ), __( 'Recommended 1080 × 1160 px (about 14:15 portrait). JPEG or WebP under 200 KB. Leave empty to use the product photo from WooCommerce; a photo here replaces it on this page and must show the same product.', 'atmocare' ) ),
 					),
 				)
 			),

@@ -7,9 +7,6 @@
  */
 defined( 'ABSPATH' ) || exit;
 global $product, $wp_query;
-// Optional args (wc_get_template): $card_image_id replaces the photo (home "Featured" lifestyle cards), $card_class adds a modifier.
-$card_image_id = isset( $card_image_id ) ? (int) $card_image_id : 0;
-$card_class    = isset( $card_class ) ? (string) $card_class : '';
 if ( ! $product instanceof WC_Product || ! $product->is_visible() ) {
 	return;
 }
@@ -18,7 +15,7 @@ $atmocare_subtitle = atmocare_text( 'product_subtitle', $atmocare_id );
 $atmocare_badge    = atmocare_text( 'product_badge', $atmocare_id );
 $atmocare_labels   = array( 'new' => __( 'New', 'atmocare' ), 'bestseller' => __( 'Best Seller', 'atmocare' ) );
 $atmocare_save     = atmocare_product_saving( $product );
-$atmocare_image_id = $card_image_id ?: atmocare_image_id( atmocare_field( 'card_image', $atmocare_id ) );
+$atmocare_image_id = atmocare_image_id( atmocare_field( 'card_image', $atmocare_id ) );
 $atmocare_eager    = wc_get_loop_prop( 'atmocare_archive', false ) && $wp_query->current_post < 4;
 $atmocare_price    = $product->get_price_html();
 $atmocare_has_price = '' !== $atmocare_price;
@@ -37,7 +34,7 @@ if ( str_contains( $atmocare_price, '<ins' ) ) {
 	$atmocare_price = '<span class="shop-card__now">' . $atmocare_price . '</span>';
 }
 ?>
-<article <?php wc_product_class( trim( 'shop-card ' . $card_class ), $product ); ?>>
+<article <?php wc_product_class( 'shop-card', $product ); ?>>
 	<div class="shop-card__media">
 		<?php if ( isset( $atmocare_labels[ $atmocare_badge ] ) || $atmocare_save ) : ?>
 			<div class="shop-card__tags">

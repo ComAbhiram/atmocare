@@ -22,6 +22,15 @@ if ( '' !== $atmocare_search ) {
 	/* translators: %s: search words */
 	$atmocare_heading = sprintf( __( 'Search results for “%s”', 'atmocare' ), $atmocare_search );
 }
+// Each listing has its own banner heading: the one typed in the admin, else the name of the listing.
+if ( '' !== $atmocare_search ) {
+	$atmocare_title = __( 'Search', 'atmocare' );
+} elseif ( ! $atmocare_term && 1 === count( $atmocare_state['show'] ) ) {
+	$atmocare_title = atmocare_text( 'banner_title_' . $atmocare_state['show'][0], $atmocare_context ) ?: $atmocare_heading;
+} else {
+	$atmocare_title = atmocare_text( 'banner_title', $atmocare_context ) ?: ( $atmocare_term ? $atmocare_heading : get_the_title( $atmocare_context ) );
+}
+$atmocare_has_banner = atmocare_is_visible( 'banner_visible', $atmocare_context );
 $atmocare_active = count( $atmocare_state['show'] );
 foreach ( array_keys( atmocare_shop_groups() ) as $atmocare_group ) {
 	$atmocare_active += count( $atmocare_state[ $atmocare_group ] );
@@ -38,7 +47,7 @@ remove_action( 'woocommerce_no_products_found', 'wc_no_products_found', 10 );
 ?>
 <main id="main">
 	<?php do_action( 'woocommerce_before_main_content' ); ?>
-	<?php if ( atmocare_is_visible( 'banner_visible', $atmocare_context ) ) : ?>
+	<?php if ( $atmocare_has_banner ) : ?>
 		<section class="page-hero" aria-labelledby="page-title">
 			<div class="page-hero__frame">
 				<?php
@@ -57,7 +66,7 @@ remove_action( 'woocommerce_no_products_found', 'wc_no_products_found', 10 );
 						<?php if ( $atmocare_term ) : ?><li><a href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>"><?php echo esc_html( get_the_title( wc_get_page_id( 'shop' ) ) ); ?></a></li><?php endif; ?>
 						<li aria-current="page"><?php echo esc_html( $atmocare_term ? $atmocare_term->name : ( '' !== $atmocare_search ? __( 'Search', 'atmocare' ) : get_the_title( wc_get_page_id( 'shop' ) ) ) ); ?></li>
 					</ol></nav>
-					<h1 class="page-hero__title" id="page-title"><?php echo esc_html( atmocare_text( 'banner_title', $atmocare_context ) ?: atmocare_text( 'banner_title', wc_get_page_id( 'shop' ) ) ?: get_the_title( wc_get_page_id( 'shop' ) ) ); ?></h1>
+					<h1 class="page-hero__title" id="page-title"><?php echo esc_html( $atmocare_title ); ?></h1>
 					<?php $atmocare_sub = atmocare_text( 'banner_text', $atmocare_context ); ?>
 					<?php if ( $atmocare_sub ) : ?>
 						<p class="page-hero__sub"><?php echo esc_html( $atmocare_sub ); ?></p>
@@ -94,7 +103,9 @@ remove_action( 'woocommerce_no_products_found', 'wc_no_products_found', 10 );
 				<div class="shop-layout" data-shop-layout>
 					<?php get_template_part( 'template-parts/shop/filters' ); ?>
 					<div class="shop-results">
-						<h2 class="shop-results__title" data-shop-heading><?php echo esc_html( $atmocare_heading ); ?></h2>
+						<?php if ( ! $atmocare_has_banner || $atmocare_title !== $atmocare_heading ) : // Not twice when the banner already says it. ?>
+							<h2 class="shop-results__title" data-shop-heading><?php echo esc_html( $atmocare_heading ); ?></h2>
+						<?php endif; ?>
 						<?php get_template_part( 'template-parts/shop/chips' ); ?>
 						<?php if ( have_posts() ) : ?>
 							<?php wc_set_loop_prop( 'atmocare_archive', true ); ?>

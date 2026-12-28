@@ -77,7 +77,7 @@ acf_add_local_field_group(
 				'product_features',
 				__( 'Key features', 'atmocare' ),
 				array(
-					'instructions' => __( 'Optional short points shown as a ticked two-column list under the description. Keep each under about 40 characters. The tagline above the description is the product\'s Short description.', 'atmocare' ),
+					'instructions' => __( 'Optional short points shown as a ticked two-column list under the description. Keep each under about 40 characters. The line above the description is the Tagline box under the product name.', 'atmocare' ),
 					'layout'       => 'table',
 					'button_label' => __( 'Add feature', 'atmocare' ),
 					'max'          => 10,
@@ -119,6 +119,7 @@ acf_add_local_field_group(
 		'location' => array( array( array( 'param' => 'taxonomy', 'operator' => '==', 'value' => 'product_cat' ) ) ),
 		'fields'   => array(
 			atmocare_f_image( 'pcat', 'banner_image', __( 'Banner image', 'atmocare' ), __( 'Recommended 2560 × 800 px (16:5), minimum 1600 px wide. JPEG or WebP under 350 KB. Shown full width at the top of this category; the sides crop on phones, so keep the subject in the centre.', 'atmocare' ) ),
+			atmocare_f( 'pcat', 'text', 'banner_title', __( 'Banner heading', 'atmocare' ), array( 'instructions' => __( 'Large heading on the banner of this category page. Empty = the category name.', 'atmocare' ) ) ),
 			atmocare_f( 'pcat', 'text', 'banner_text', __( 'Banner text', 'atmocare' ), array( 'instructions' => __( 'One short line under the shop heading on this category. Leave empty to hide it.', 'atmocare' ) ) ),
 			atmocare_f( 'pcat', 'textarea', 'intro', __( 'Category introduction', 'atmocare' ), array( 'rows' => 6, 'new_lines' => 'wpautop', 'instructions' => __( 'Shown below the product grid. Separate paragraphs with an empty line.', 'atmocare' ) ) ),
 			atmocare_f_image( 'pcat', 'menu_image', __( 'Menu image', 'atmocare' ), __( 'Recommended 800 × 940 px (portrait, about 6:7), JPG or WebP under 200 KB. Shown in the Shop by Category menu (wide screens). Empty = the banner image.', 'atmocare' ) ),

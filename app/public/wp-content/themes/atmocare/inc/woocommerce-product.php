@@ -241,3 +241,25 @@ function atmocare_product_rail( array $products, string $heading, string $id ): 
 	}
 	get_template_part( 'template-parts/product/rail', null, array( 'slides' => $slides, 'heading' => $heading, 'id' => $id ) );
 }
+
+/**
+ * Product editor: the short description is shown as the tagline above the description, so its box moves from the
+ * bottom of the screen to right under the product name. The field is WordPress's own "excerpt": core checks and saves it.
+ */
+add_action( 'add_meta_boxes_product', function () {
+	remove_meta_box( 'postexcerpt', 'product', 'normal' );
+}, 100 );
+add_action( 'edit_form_after_title', function ( WP_Post $post ) {
+	if ( 'product' !== $post->post_type ) {
+		return;
+	}
+	?>
+	<div class="postbox" style="margin: 20px 0 0;">
+		<div class="inside" style="margin: 0; padding: 12px;">
+			<label for="excerpt" style="font-weight: 600;"><?php esc_html_e( 'Tagline', 'atmocare' ); ?></label>
+			<textarea class="widefat" rows="2" name="excerpt" id="excerpt" aria-describedby="atmocare-tagline-help" style="margin: 6px 0;"><?php echo esc_textarea( $post->post_excerpt ); ?></textarea>
+			<p class="description" id="atmocare-tagline-help"><?php esc_html_e( 'Bold line above the description on the product page, e.g. “Elevate Your Surroundings with Mistral’s Fragrant Embrace”. Leave empty to hide it.', 'atmocare' ); ?></p>
+		</div>
+	</div>
+	<?php
+} );

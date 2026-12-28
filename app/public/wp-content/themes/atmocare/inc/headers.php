@@ -8,6 +8,10 @@
 
 defined( 'ABSPATH' ) || exit;
 
+if ( ! function_exists( 'add_filter' ) ) {
+	require __DIR__ . '/page-cache.php'; // Before WordPress: lets the page cache store the home page of a subfolder site.
+}
+
 header( 'X-Frame-Options: SAMEORIGIN' );
 header( 'X-Content-Type-Options: nosniff' );
 header( 'X-XSS-Protection: 1; mode=block' ); // Ignored by current browsers; kept for scanners and old browsers.

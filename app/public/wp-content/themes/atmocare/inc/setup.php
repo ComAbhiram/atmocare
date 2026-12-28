@@ -30,34 +30,6 @@ add_action(
 	}
 );
 
-// Page cache (Cache Enabler, when installed): it empties itself when a page, article or product is saved, but not for
-// Theme Settings, Footer, Shared Sections, menus and categories. Without this those edits show up hours later.
-foreach ( array( 'acf/options_page/save', 'wp_update_nav_menu', 'created_term', 'edited_term', 'delete_term', 'customize_save_after' ) as $atmocare_hook ) {
-	add_action( $atmocare_hook, static fn() => do_action( 'cache_enabler_clear_complete_cache' ), 99, 0 );
-}
-
-// Ratings also show on product cards, so a review added, deleted or moderated empties the page cache (QA #12). Products
-// only: this hook runs for order notes too.
-add_action(
-	'wp_update_comment_count',
-	static function ( $post_id ) {
-		if ( 'product' === get_post_type( $post_id ) ) {
-			do_action( 'cache_enabler_clear_complete_cache' );
-		}
-	},
-	99
-);
-
-// A page showing one visitor's shop notice ("added to your cart") must never be stored for everyone.
-add_action(
-	'template_redirect',
-	static function () {
-		if ( function_exists( 'wc_notice_count' ) && WC()->session && wc_notice_count() && ! defined( 'DONOTCACHEPAGE' ) ) {
-			define( 'DONOTCACHEPAGE', true );
-		}
-	}
-);
-
 // Development and staging stay out of search engines (Document 02, Section 10). The live flag is blog_public.
 add_filter(
 	'wp_robots',
@@ -80,6 +52,9 @@ add_filter(
 		'image/png'  => 'image/webp',
 	)
 );
+
+// The editor would otherwise resize uploads in the browser, which skips the WebP rule above (1 MB PNG copies).
+add_filter( 'wp_client_side_media_processing_enabled', '__return_false' );
 
 // Images the templates print without alternative text use the text of the Media Library, when the editor entered one.
 // Small avatars and the second (hover) photo of a tile repeat what is beside them and stay decorative.

@@ -32,7 +32,7 @@ $atmocare_text   = atmocare_text( 'about_body', $atmocare_pid );
 				<div class="about__media reveal">
 					<div class="about__photo">
 						<?php if ( $atmocare_video ) : ?>
-							<video src="<?php echo esc_url( $atmocare_video ); ?>"<?php echo $atmocare_poster ? ' poster="' . esc_url( (string) wp_get_attachment_image_url( $atmocare_poster, 'large' ) ) . '"' : ''; ?> autoplay muted loop playsinline preload="metadata"<?php echo $atmocare_label ? ' aria-label="' . esc_attr( $atmocare_label ) . '"' : ' aria-hidden="true"'; ?>></video>
+							<video src="<?php echo esc_url( $atmocare_video ); ?>"<?php echo $atmocare_poster ? ' poster="' . esc_url( (string) wp_get_attachment_image_url( $atmocare_poster, 'large' ) ) . '"' : ''; ?> muted loop playsinline preload="<?php echo $atmocare_poster ? 'none' : 'metadata'; ?>" data-play-visible<?php echo $atmocare_label ? ' aria-label="' . esc_attr( $atmocare_label ) . '"' : ' aria-hidden="true"'; ?>></video>
 						<?php else : ?>
 							<?php echo wp_get_attachment_image( $atmocare_poster, 'large', false, array( 'alt' => $atmocare_label, 'loading' => 'lazy' ) ); ?>
 						<?php endif; ?>

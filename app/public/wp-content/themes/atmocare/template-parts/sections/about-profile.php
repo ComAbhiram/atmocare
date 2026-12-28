@@ -62,7 +62,7 @@ if ( atmocare_is_visible( 'profile_visible', $atmocare_pid ) && '' !== atmocare_
 							<?php endif; ?>
 							<?php if ( $atmocare_video ) : ?>
 								<div class="profile__clip">
-									<video src="<?php echo esc_url( $atmocare_video ); ?>"<?php echo $atmocare_poster ? ' poster="' . esc_url( (string) wp_get_attachment_image_url( $atmocare_poster, 'medium_large' ) ) . '"' : ''; ?> autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+									<video src="<?php echo esc_url( $atmocare_video ); ?>"<?php echo $atmocare_poster ? ' poster="' . esc_url( (string) wp_get_attachment_image_url( $atmocare_poster, 'medium_large' ) ) . '"' : ''; ?> muted loop playsinline preload="<?php echo $atmocare_poster ? 'none' : 'metadata'; ?>" data-play-visible aria-hidden="true"></video>
 									<button class="profile__clip-btn" type="button" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: video description */ __( 'Play video: %s', 'atmocare' ), $atmocare_vlabel ) ); ?>" data-clip-video="<?php echo esc_url( $atmocare_video ); ?>"><span class="profile__clip-play"><?php echo atmocare_icon( 'i-play' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span></button>
 								</div>
 							<?php endif; ?>

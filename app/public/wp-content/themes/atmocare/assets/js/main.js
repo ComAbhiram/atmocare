@@ -625,6 +625,14 @@
     }
   }
 
+  /* ---------- muted background clips (home and about): load and play only while on screen ---------- */
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const seen = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
+      if (isIntersecting) target.play().catch(() => {}); else target.pause();
+    }), { threshold: .15 });
+    $$('[data-play-visible]').forEach(v => seen.observe(v));
+  }
+
   /* ---------- clip expand (about page): the muted preview opens large in a dialog with sound and controls ---------- */
   const clipPlayer = $('[data-clip-player]');
   if (clipPlayer && clipPlayer.showModal) {

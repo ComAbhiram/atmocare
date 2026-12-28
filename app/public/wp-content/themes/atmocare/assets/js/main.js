@@ -62,6 +62,20 @@
     toggle.addEventListener('click', () => setFloats(!floats.classList.contains('is-open')));
     document.addEventListener('click', e => { if (!floats.contains(e.target)) setFloats(false); });
     floats.addEventListener('keydown', e => { if (e.key === 'Escape') { setFloats(false); toggle.focus(); } });
+    // The folded button steps aside while it would cover product text or product buttons (photos are fine).
+    let checking = false;
+    const checkCover = () => {
+      checking = false;
+      const r = toggle.getBoundingClientRect(); // empty on large screens, where the buttons stand in the page margin
+      const covers = r.width > 0 && [[r.left, r.top], [r.right, r.top], [r.left, r.bottom], [r.right, r.bottom], [r.left + r.width / 2, r.top + r.height / 2]].some(([x, y]) => {
+        const under = document.elementsFromPoint(x, y);
+        return under.some(el => el.matches('.shop-card__body, .shop-card__actions, .pd')) && !under.some(el => el.matches('.pd-gallery'));
+      });
+      floats.classList.toggle('is-covering', covers);
+    };
+    const queueCheck = () => { if (!checking) { checking = true; requestAnimationFrame(checkCover); } };
+    ['scroll', 'resize', 'load'].forEach(type => window.addEventListener(type, queueCheck, { passive: true }));
+    queueCheck();
   }
 
   /* ---------- header dropdowns "Shop by Category" and "Services" (disclosure: click/Enter toggles, hover opens on mouse devices, Esc and

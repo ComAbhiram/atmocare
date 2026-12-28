@@ -295,6 +295,15 @@ main > .woocommerce-notices-wrapper:not(:empty), main > .woocommerce > .woocomme
 /* floating contact buttons on small screens: folded into one button; pages whose fields and amounts they would cover
    (cart, checkout, contact) go without: the header has the cart and the page or footer the contact details */
 .float-actions__toggle { display: none; }
+/* larger screens: small enough to stand in the page margin, beside the content instead of over it */
+@media (min-width: 64.0625rem) {
+  .float-actions { right: calc((var(--pad-inline) - 2.25rem) / 2); }
+  .float-actions__btn { width: 2.25rem; height: 2.25rem; }
+  .float-actions__btn .icon { width: 1.125rem; height: 1.125rem; }
+}
+/* small screens have no such margin: main.js hides the button while product text or product buttons are under it */
+.float-actions { transition: opacity .2s, visibility .2s; }
+.float-actions.is-covering:not(.is-open, :has(:focus-visible)) { opacity: 0; visibility: hidden; }
 @media (max-width: 64rem) {
   .float-actions__toggle { display: grid; order: 9; }
   .float-actions__toggle .icon { transition: transform .25s var(--ease); }

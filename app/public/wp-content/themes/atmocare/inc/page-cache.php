@@ -60,42 +60,40 @@ add_action(
 
 // Building a page takes seconds on shared hosting. After the cache is emptied, and hourly for expired pages, the site
 // opens its own pages in the background, so visitors get stored copies.
-foreach ( array( 'cache_enabler_complete_cache_cleared', 'cache_enabler_site_cache_cleared', 'cache_enabler_clear_expired_cache' ) as $atmocare_hook ) {
+foreach ( array( 'cache_enabler_clear_complete_cache', 'cache_enabler_complete_cache_cleared', 'cache_enabler_site_cache_cleared', 'cache_enabler_clear_expired_cache' ) as $atmocare_hook ) {
 	add_action( $atmocare_hook, static fn() => wp_schedule_single_event( time(), 'atmocare_warm_cache', array( 0 ) ), 20, 0 );
 }
 unset( $atmocare_hook );
 
-add_action( 'atmocare_warm_cache', 'atmocare_warm_cache' );
+// Opens the public pages one after another, home and product lists first, and continues in a new run after about a minute.
+// Closures only in this file: a named function would be declared twice, because the file is loaded twice.
+add_action(
+	'atmocare_warm_cache',
+	static function ( $offset = 0 ) {
+		$skip  = function_exists( 'wc_get_page_id' ) ? array_map( 'wc_get_page_id', array( 'cart', 'checkout', 'myaccount' ) ) : array();
+		$terms = taxonomy_exists( 'product_cat' ) ? get_terms( array( 'taxonomy' => 'product_cat' ) ) : array();
+		$posts = get_posts(
+			array(
+				'post_type'    => array( 'page', 'product', 'post' ),
+				'numberposts'  => 300,
+				'orderby'      => array( 'type' => 'ASC', 'ID' => 'ASC' ),
+				'post__not_in' => $skip, // phpcs:ignore WordPressVIPMinimum -- three IDs.
+				'has_password' => false,
+				'fields'       => 'ids',
+			)
+		);
+		$urls  = array_values( array_unique( array_filter( array_merge( array( home_url( '/' ) ), array_map( 'get_term_link', is_array( $terms ) ? $terms : array() ), array_map( 'get_permalink', $posts ) ), 'is_string' ) ) );
 
-/**
- * Open the public pages one after another, home and product lists first, continuing in a new run after about a minute.
- *
- * @param int $offset Position in the list to start from.
- */
-function atmocare_warm_cache( $offset = 0 ): void {
-	$skip  = function_exists( 'wc_get_page_id' ) ? array_map( 'wc_get_page_id', array( 'cart', 'checkout', 'myaccount' ) ) : array();
-	$terms = taxonomy_exists( 'product_cat' ) ? get_terms( array( 'taxonomy' => 'product_cat' ) ) : array();
-	$posts = get_posts(
-		array(
-			'post_type'    => array( 'page', 'product', 'post' ),
-			'numberposts'  => 300,
-			'orderby'      => array( 'type' => 'ASC', 'ID' => 'ASC' ),
-			'post__not_in' => $skip, // phpcs:ignore WordPressVIPMinimum -- three IDs.
-			'has_password' => false,
-			'fields'       => 'ids',
-		)
-	);
-	$urls  = array_values( array_unique( array_filter( array_merge( array( home_url( '/' ) ), array_map( 'get_term_link', is_array( $terms ) ? $terms : array() ), array_map( 'get_permalink', $posts ) ), 'is_string' ) ) );
-
-	$start = time();
-	$count = count( $urls );
-	for ( $i = max( 0, (int) $offset ); $i < $count; $i++ ) {
-		// Over 60 seconds: WordPress lets a new cron run start only after its one-minute lock ends.
-		if ( time() - $start > 62 ) {
-			wp_schedule_single_event( time(), 'atmocare_warm_cache', array( $i ) );
-			wp_remote_get( site_url( 'wp-cron.php' ), array( 'blocking' => false, 'timeout' => 1 ) );
-			return;
+		$start = time();
+		$count = count( $urls );
+		for ( $i = max( 0, (int) $offset ); $i < $count; $i++ ) {
+			// Over 60 seconds: WordPress lets a new cron run start only after its one-minute lock ends.
+			if ( time() - $start > 62 ) {
+				wp_schedule_single_event( time(), 'atmocare_warm_cache', array( $i ) );
+				wp_remote_get( site_url( 'wp-cron.php' ), array( 'blocking' => false, 'timeout' => 1 ) );
+				return;
+			}
+			wp_remote_get( $urls[ $i ], array( 'timeout' => 20, 'headers' => array( 'Accept' => 'text/html' ) ) );
 		}
-		wp_remote_get( $urls[ $i ], array( 'timeout' => 20, 'headers' => array( 'Accept' => 'text/html' ) ) );
 	}
-}
+);

@@ -196,6 +196,9 @@ main > .woocommerce-notices-wrapper:not(:empty), main > .woocommerce > .woocomme
 .shop-track:not(.swiper-initialized) .swiper-wrapper { display: grid; grid-auto-flow: column; grid-auto-columns: var(--card-w); gap: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .shop-track:not(.swiper-initialized) .swiper-slide { scroll-snap-align: start; }
 .shop-track .swiper-slide { width: var(--card-w); height: auto; }
+/* Fewer cards than fit: centre the row. "safe" keeps a longer row starting at the first card. */
+.shop-track .swiper-wrapper { justify-content: safe center; }
+.shop-track .swiper-slide:last-child { margin-right: 0 !important; } /* Swiper sets the gap inline, also after the last card. */
 .shop-slider .swiper-button-disabled { opacity: .35; cursor: default; }
 .shop-slider .swiper-button-lock { display: none; }
 

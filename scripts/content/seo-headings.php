@@ -14,7 +14,8 @@ $product = static function ( string $slug ): int {
 $changed = 0;
 $set     = static function ( string $key, $value, $where ) use ( &$changed ) {
 	$field = acf_get_field( $key ) ?: WP_CLI::error( "Field not found: $key" );
-	if ( get_field( $field['name'], $where, false ) != $value ) { // phpcs:ignore Universal.Operators.StrictComparisons -- stored IDs are strings.
+	$now   = get_field( $field['name'], $where, false );
+	if ( null === $now || $now != $value ) { // phpcs:ignore Universal.Operators.StrictComparisons -- stored IDs are strings.
 		update_field( $key, $value, $where );
 		WP_CLI::log( "$where: {$field['name']}" );
 		++$changed;

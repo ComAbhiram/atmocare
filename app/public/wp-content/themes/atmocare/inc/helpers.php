@@ -268,6 +268,23 @@ function atmocare_section_heading( string $prefix, string $id, string $class = '
 }
 
 /**
+ * Descriptive product card title for diffusers and oils: name + size or collection + type, built from the "Product line"
+ * field. "Mistral" with "Scent Diffuser · Lobby" gives "Mistral Lobby Scent Diffuser". Other products keep their name.
+ *
+ * @param string $name Product name.
+ * @param string $line Product line, "type · size".
+ */
+function atmocare_card_title( string $name, string $line ): string {
+	$parts = array_map( 'trim', explode( '·', $line, 2 ) );
+	$type  = preg_replace( array( '/^Aromatic Oils?$/i', '/Diffusers$/i' ), array( 'Aroma Oil', 'Diffuser' ), $parts[0] );
+	if ( ! preg_match( '/(Diffuser|Aroma Oil)$/i', $type ) || false !== stripos( $name, $type ) ) {
+		return $name;
+	}
+	$size = str_ireplace( array( ' Collection', ' and ' ), array( '', ' & ' ), $parts[1] ?? '' );
+	return implode( ' ', array_filter( array( $name, $size, $type ) ) );
+}
+
+/**
  * Render product cards (the shared WooCommerce card) for a list of product IDs, skipping anything not published.
  *
  * @param int[] $ids Product IDs in display order.

@@ -41,7 +41,7 @@ $atmocare_legal       = atmocare_is_visible( 'footer_legal_visible', 'option' ) 
 				<?php if ( $atmocare_social ) : ?>
 					<div class="footer-follow">
 						<?php if ( $atmocare_follow ) : ?>
-							<h2 class="footer-follow__title"><?php echo esc_html( $atmocare_follow ); ?></h2>
+							<p class="footer-follow__title"><?php echo esc_html( $atmocare_follow ); ?></p>
 						<?php endif; ?>
 						<ul class="footer-follow__list" aria-label="<?php esc_attr_e( 'Social media', 'atmocare' ); ?>">
 							<?php foreach ( $atmocare_social as $atmocare_row ) : ?>
@@ -64,7 +64,7 @@ $atmocare_legal       = atmocare_is_visible( 'footer_legal_visible', 'option' ) 
 				?>
 				<nav class="footer-col"<?php echo $atmocare_title ? ' aria-labelledby="' . esc_attr( $atmocare_id ) . '"' : ' aria-label="' . esc_attr__( 'Footer links', 'atmocare' ) . '"'; ?>>
 					<?php if ( $atmocare_title ) : ?>
-						<h2 class="footer-col__title" id="<?php echo esc_attr( $atmocare_id ); ?>"><?php echo esc_html( $atmocare_title ); ?></h2>
+						<p class="footer-col__title" id="<?php echo esc_attr( $atmocare_id ); ?>"><?php echo esc_html( $atmocare_title ); ?></p>
 					<?php endif; ?>
 					<ul><?php atmocare_menu_list( $atmocare_location ); ?></ul>
 				</nav>
@@ -73,7 +73,7 @@ $atmocare_legal       = atmocare_is_visible( 'footer_legal_visible', 'option' ) 
 			<?php if ( is_string( $atmocare_address ) && '' !== trim( $atmocare_address ) ) : ?>
 				<div class="footer-col">
 					<?php if ( atmocare_text( 'address_title', 'option' ) ) : ?>
-						<h2 class="footer-col__title"><?php echo esc_html( atmocare_text( 'address_title', 'option' ) ); ?></h2>
+						<p class="footer-col__title"><?php echo esc_html( atmocare_text( 'address_title', 'option' ) ); ?></p>
 					<?php endif; ?>
 					<address><?php echo wp_kses( $atmocare_address, array( 'br' => array() ) ); ?></address>
 				</div>
@@ -82,12 +82,12 @@ $atmocare_legal       = atmocare_is_visible( 'footer_legal_visible', 'option' ) 
 			<?php if ( $atmocare_groups ) : ?>
 				<div class="footer-col">
 					<?php if ( atmocare_text( 'contact_title', 'option' ) ) : ?>
-						<h2 class="footer-col__title"><?php echo esc_html( atmocare_text( 'contact_title', 'option' ) ); ?></h2>
+						<p class="footer-col__title"><?php echo esc_html( atmocare_text( 'contact_title', 'option' ) ); ?></p>
 					<?php endif; ?>
 					<?php foreach ( $atmocare_groups as $atmocare_group ) : ?>
 						<div class="footer-col__group">
 							<?php if ( ! empty( $atmocare_group['title'] ) ) : ?>
-								<h3 class="footer-col__sub"><?php echo esc_html( $atmocare_group['title'] ); ?></h3>
+								<p class="footer-col__sub"><?php echo esc_html( $atmocare_group['title'] ); ?></p>
 							<?php endif; ?>
 							<ul>
 								<?php

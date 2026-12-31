@@ -133,7 +133,7 @@
       <div class="cart-drawer__backdrop" data-cart-close></div>
       <aside class="cart-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title">
         <div class="cart-drawer__head">
-          <h2 class="cart-drawer__title" id="cart-drawer-title">${esc(t.yourCart)} <span data-cd-count></span></h2>
+          <p class="cart-drawer__title" id="cart-drawer-title">${esc(t.yourCart)} <span data-cd-count></span></p>
           <button class="icon-btn" type="button" aria-label="${esc(t.close)}" data-cart-close>${svg(ICON.close)}</button>
         </div>
         <ul class="cart-drawer__list" data-cd-list></ul>

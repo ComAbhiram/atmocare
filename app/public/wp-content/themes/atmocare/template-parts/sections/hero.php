@@ -62,15 +62,18 @@ if ( 1 === count( array_unique( $atmocare_copy, SORT_REGULAR ) ) ) {
 	<div class="container hero__inner">
 		<?php echo count( $atmocare_copy ) > 1 ? '<div class="hero__contents">' : ''; ?>
 		<?php foreach ( $atmocare_copy as $atmocare_i => $atmocare_text ) : ?>
-			<?php $atmocare_first = 0 === $atmocare_i; ?>
+			<?php
+			$atmocare_first = 0 === $atmocare_i;
+			$atmocare_long  = mb_strlen( $atmocare_text['title'] ) > 32 ? ' hero__title--long' : ''; // A full sentence gets smaller letters.
+			?>
 			<div class="hero__content<?php echo $atmocare_first ? ' is-active' : ''; ?>"<?php echo $atmocare_first ? '' : ' inert'; ?>>
 				<?php if ( $atmocare_text['eyebrow'] ) : ?>
 					<p class="hero__eyebrow"><?php echo esc_html( $atmocare_text['eyebrow'] ); ?></p>
 				<?php endif; ?>
 				<?php if ( $atmocare_first ) : ?>
-					<h1 class="hero__title" id="hero-title"><?php echo esc_html( $atmocare_text['title'] ); ?></h1>
+					<h1 class="hero__title<?php echo $atmocare_long; ?>" id="hero-title"><?php echo esc_html( $atmocare_text['title'] ); ?></h1>
 				<?php else : ?>
-					<h2 class="hero__title"><?php echo esc_html( $atmocare_text['title'] ); ?></h2>
+					<p class="hero__title<?php echo $atmocare_long; ?>"><?php echo esc_html( $atmocare_text['title'] ); ?></p>
 				<?php endif; ?>
 				<?php if ( $atmocare_text['text'] ) : ?>
 					<p class="hero__text"><?php echo esc_html( $atmocare_text['text'] ); ?></p>

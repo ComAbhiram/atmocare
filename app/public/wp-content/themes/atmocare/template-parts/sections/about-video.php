@@ -16,6 +16,7 @@ $atmocare_poster = atmocare_image_id( atmocare_field( 'about_poster', $atmocare_
 $atmocare_label  = atmocare_text( 'about_media_label', $atmocare_pid );
 $atmocare_num    = atmocare_text( 'about_stat_number', $atmocare_pid );
 $atmocare_text   = atmocare_text( 'about_body', $atmocare_pid );
+$atmocare_more   = atmocare_text( 'about_more', $atmocare_pid );
 ?>
 <section class="section" id="about" aria-labelledby="about-title">
 	<div class="container">
@@ -24,6 +25,12 @@ $atmocare_text   = atmocare_text( 'about_body', $atmocare_pid );
 				<?php atmocare_section_heading( 'about', 'about-title', '', $atmocare_pid ); ?>
 				<?php if ( $atmocare_text ) : ?>
 					<p class="about__text"><?php echo esc_html( $atmocare_text ); ?></p>
+				<?php endif; ?>
+				<?php if ( $atmocare_more ) : ?>
+					<details class="about__more">
+						<summary><?php esc_html_e( 'Read more', 'atmocare' ); ?></summary>
+						<p class="about__text"><?php echo esc_html( $atmocare_more ); ?></p>
+					</details>
 				<?php endif; ?>
 				<?php atmocare_button( atmocare_field( 'about_button', $atmocare_pid ), 'btn btn--primary' ); ?>
 			</div>

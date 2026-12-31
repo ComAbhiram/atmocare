@@ -19,7 +19,7 @@ $atmocare_text = atmocare_text( 'promo_text', $atmocare_pid );
 		<div class="promo reveal">
 			<?php echo atmocare_image( atmocare_field( 'promo_image', $atmocare_pid ), 'full', array( 'class' => 'promo__img', 'loading' => 'lazy', 'sizes' => '(max-width: 90rem) 100vw, 90rem' ) ); ?>
 			<div class="promo__content">
-				<h2 class="section-heading__title promo__title" id="promo-title"><?php echo esc_html( $atmocare_title ); ?></h2>
+				<p class="section-heading__title promo__title" id="promo-title"><?php echo esc_html( $atmocare_title ); ?></p>
 				<?php if ( $atmocare_text ) : ?>
 					<p class="promo__text"><?php echo esc_html( $atmocare_text ); ?></p>
 				<?php endif; ?>

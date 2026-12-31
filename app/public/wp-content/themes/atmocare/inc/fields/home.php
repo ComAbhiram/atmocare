@@ -72,7 +72,7 @@ atmocare_page_fields(
 			atmocare_f_tab( $g, 'best', __( 'Best Sellers', 'atmocare' ) ),
 			atmocare_f_visible( $g, 'best', __( 'Best Sellers', 'atmocare' ) ),
 		),
-		atmocare_f_heading( $g, 'best' ),
+		atmocare_f_heading( $g, 'best', true ),
 		array(
 			atmocare_f(
 				$g,
@@ -103,7 +103,7 @@ atmocare_page_fields(
 			atmocare_f_tab( $g, 'featured', __( 'Featured', 'atmocare' ) ),
 			atmocare_f_visible( $g, 'featured', __( 'Featured', 'atmocare' ) ),
 		),
-		atmocare_f_heading( $g, 'featured' ),
+		atmocare_f_heading( $g, 'featured', true ),
 		array(
 			atmocare_f_link( $g, 'featured_button', __( 'Button beside the heading', 'atmocare' ) ),
 			atmocare_f(
@@ -130,6 +130,7 @@ atmocare_page_fields(
 		atmocare_f_heading( $g, 'about' ),
 		array(
 			atmocare_f( $g, 'textarea', 'about_body', __( 'Text', 'atmocare' ), array( 'rows' => 5, 'new_lines' => '' ) ),
+			atmocare_f( $g, 'textarea', 'about_more', __( 'More text behind "Read more"', 'atmocare' ), array( 'rows' => 5, 'new_lines' => '', 'instructions' => __( 'Optional. Opens under the text when a visitor presses "Read more". Empty hides the link.', 'atmocare' ) ) ),
 			atmocare_f_link( $g, 'about_button', __( 'Button', 'atmocare' ) ),
 			atmocare_f( $g, 'file', 'about_video', __( 'Video', 'atmocare' ), array( 'return_format' => 'id', 'mime_types' => 'mp4,webm', 'instructions' => __( 'Optional. Silent looping MP4 (H.264), portrait 4:5, about 1080 × 1350 px, under 6 MB. Plays muted. Empty = the poster photo is shown.', 'atmocare' ) ) ),
 			atmocare_f_image( $g, 'about_poster', __( 'Poster photo', 'atmocare' ), __( 'Recommended 1080 × 1350 px (4:5 portrait). JPEG or WebP under 200 KB. Shown before the video loads, or instead of it.', 'atmocare' ) ),
@@ -253,6 +254,30 @@ atmocare_page_fields(
 					'max'           => 6,
 					'return_format' => 'id',
 					'instructions'  => __( 'Optional. Empty = the three newest articles.', 'atmocare' ),
+				)
+			),
+		),
+		// FAQ.
+		array(
+			atmocare_f_tab( $g, 'faq', __( 'FAQ', 'atmocare' ) ),
+			atmocare_f_visible( $g, 'faq', __( 'FAQ', 'atmocare' ) ),
+		),
+		atmocare_f_heading( $g, 'faq', true ),
+		array(
+			atmocare_f(
+				$g,
+				'repeater',
+				'faq_items',
+				__( 'Questions', 'atmocare' ),
+				array(
+					'layout'       => 'block',
+					'max'          => 20,
+					'button_label' => __( 'Add question', 'atmocare' ),
+					'instructions' => __( 'Each question opens to show its answer. With no questions the section is hidden.', 'atmocare' ),
+					'sub_fields'   => array(
+						atmocare_f( 'home_faq', 'text', 'question', __( 'Question', 'atmocare' ), array( 'required' => 1 ) ),
+						atmocare_f( 'home_faq', 'textarea', 'answer', __( 'Answer', 'atmocare' ), array( 'rows' => 3, 'new_lines' => '', 'required' => 1 ) ),
+					),
 				)
 			),
 		),

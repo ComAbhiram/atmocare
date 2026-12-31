@@ -60,7 +60,7 @@ if ( str_contains( $atmocare_price, '<ins' ) ) {
 		</div>
 	</div>
 	<div class="shop-card__body">
-		<h3 class="shop-card__title"><a href="<?php echo esc_url( $product->get_permalink() ); ?>"><?php echo esc_html( $product->get_name() ); ?></a></h3>
+		<h3 class="shop-card__title"><a href="<?php echo esc_url( $product->get_permalink() ); ?>"><?php echo esc_html( atmocare_card_title( $product->get_name(), $atmocare_subtitle ) ); ?></a></h3>
 		<?php if ( $atmocare_subtitle ) : ?><p class="shop-card__type"><?php echo esc_html( $atmocare_subtitle ); ?></p><?php endif; ?>
 		<?php if ( wc_review_ratings_enabled() && $product->get_rating_count() ) : ?>
 			<p class="rating" data-rating="<?php echo esc_attr( $product->get_average_rating() ); ?>" data-count="<?php echo esc_attr( $product->get_review_count() ); ?>" style="--rating: <?php echo esc_attr( (float) $product->get_average_rating() ); ?>">

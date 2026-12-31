@@ -31,6 +31,9 @@ function atmocare_mega_categories(): array {
 			)
 		);
 		foreach ( is_array( $terms ) ? $terms : array() as $term ) {
+			if ( ! atmocare_is_visible( 'menu_visible', 'term_' . $term->term_id ) ) {
+				continue;
+			}
 			$cached[] = array(
 				'id'       => $term->term_id,
 				'products' => wc_get_products(

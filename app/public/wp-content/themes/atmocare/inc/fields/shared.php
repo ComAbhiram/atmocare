@@ -66,7 +66,7 @@ acf_add_local_field_group(
 				),
 				atmocare_f_tab( $g, 'clients', __( 'Client logos', 'atmocare' ) ),
 			),
-			atmocare_f_heading( $g, 'clients' ),
+			atmocare_f_heading( $g, 'clients', true ),
 			array(
 				atmocare_f(
 					$g,

@@ -121,7 +121,9 @@ acf_add_local_field_group(
 			atmocare_f_image( 'pcat', 'banner_image', __( 'Banner image', 'atmocare' ), __( 'Recommended 2560 × 800 px (16:5), minimum 1600 px wide. JPEG or WebP under 350 KB. Shown full width at the top of this category; the sides crop on phones, so keep the subject in the centre.', 'atmocare' ) ),
 			atmocare_f( 'pcat', 'text', 'banner_title', __( 'Banner heading', 'atmocare' ), array( 'instructions' => __( 'Large heading on the banner of this category page. Empty = the category name.', 'atmocare' ) ) ),
 			atmocare_f( 'pcat', 'text', 'banner_text', __( 'Banner text', 'atmocare' ), array( 'instructions' => __( 'One short line under the shop heading on this category. Leave empty to hide it.', 'atmocare' ) ) ),
-			atmocare_f( 'pcat', 'textarea', 'intro', __( 'Category introduction', 'atmocare' ), array( 'rows' => 6, 'new_lines' => 'wpautop', 'instructions' => __( 'Shown below the product grid. Separate paragraphs with an empty line.', 'atmocare' ) ) ),
+			atmocare_f( 'pcat', 'text', 'list_title', __( 'Heading above the products', 'atmocare' ), array( 'instructions' => __( 'e.g. "Shop All Aroma Oils". Empty = the category name, shown only when the banner heading is different.', 'atmocare' ) ) ),
+			atmocare_f( 'pcat', 'textarea', 'intro', __( 'Category introduction', 'atmocare' ), array( 'rows' => 6, 'new_lines' => 'wpautop', 'instructions' => __( 'Shown below the product grid, on the first page of the list only. Separate paragraphs with an empty line.', 'atmocare' ) ) ),
+			atmocare_f( 'pcat', 'true_false', 'menu_visible', __( 'Show in the Shop by Category menu', 'atmocare' ), array( 'default_value' => 1, 'ui' => 1, 'instructions' => __( 'Switch off to leave this category out of the menu, e.g. until its products are ready.', 'atmocare' ) ) ),
 			atmocare_f_image( 'pcat', 'menu_image', __( 'Menu image', 'atmocare' ), __( 'Recommended 800 × 940 px (portrait, about 6:7), JPG or WebP under 200 KB. Shown in the Shop by Category menu (wide screens). Empty = the banner image.', 'atmocare' ) ),
 		),
 	)

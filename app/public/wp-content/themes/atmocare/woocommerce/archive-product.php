@@ -80,7 +80,6 @@ remove_action( 'woocommerce_no_products_found', 'wc_no_products_found', 10 );
 	<?php if ( atmocare_is_visible( 'products_visible', $atmocare_context ) ) : ?>
 		<section class="section shop" aria-labelledby="shop-title" data-shop>
 			<div class="container">
-				<h2 class="visually-hidden" id="shop-title"><?php esc_html_e( 'Products', 'atmocare' ); ?></h2>
 				<?php do_action( 'woocommerce_before_shop_loop' ); ?>
 				<div class="shop-bar" data-shop-bar>
 					<div class="shop-bar__start">
@@ -103,8 +102,13 @@ remove_action( 'woocommerce_no_products_found', 'wc_no_products_found', 10 );
 				<div class="shop-layout" data-shop-layout>
 					<?php get_template_part( 'template-parts/shop/filters' ); ?>
 					<div class="shop-results">
-						<?php if ( ! $atmocare_has_banner || $atmocare_title !== $atmocare_heading ) : // Not twice when the banner already says it. ?>
-							<h2 class="shop-results__title" data-shop-heading><?php echo esc_html( $atmocare_heading ); ?></h2>
+						<?php
+						$atmocare_list_title = $atmocare_term && '' === $atmocare_search ? atmocare_text( 'list_title', $atmocare_context ) : '';
+						if ( $atmocare_list_title || ! $atmocare_has_banner || $atmocare_title !== $atmocare_heading ) : // Not twice when the banner already says it.
+							?>
+							<h2 class="shop-results__title" id="shop-title" data-shop-heading><?php echo esc_html( $atmocare_list_title ?: $atmocare_heading ); ?></h2>
+						<?php else : ?>
+							<h2 class="visually-hidden" id="shop-title"><?php esc_html_e( 'Products', 'atmocare' ); ?></h2>
 						<?php endif; ?>
 						<?php get_template_part( 'template-parts/shop/chips' ); ?>
 						<?php if ( have_posts() ) : ?>
@@ -139,7 +143,7 @@ remove_action( 'woocommerce_no_products_found', 'wc_no_products_found', 10 );
 							$atmocare_intro = atmocare_text( 'intro', wc_get_page_id( 'shop' ) );
 						}
 						// Shop All has no introduction in the approved HTML: an empty fallback stays absent.
-						if ( $atmocare_intro && atmocare_is_visible( 'intro_visible', $atmocare_context ) ) :
+						if ( $atmocare_intro && 1 === $atmocare_page && atmocare_is_visible( 'intro_visible', $atmocare_context ) ) :
 							?>
 							<div class="shop-intro is-open" data-shop-intro>
 								<div class="shop-intro__text" id="shop-intro-text" data-shop-intro-text><?php echo wp_kses_post( wpautop( $atmocare_intro ) ); ?></div>
